@@ -1,0 +1,20 @@
+/*
+ * Image: the "Polaroid" block style registered in inc/overrides.php.
+ *
+ * Loaded only on pages with an Image block, and in the editor.
+ */
+.wp-block-image.is-style-praxis-child-polaroid {
+	width: fit-content;
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);
+	background-color: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--md);
+}
+
+.wp-block-image.is-style-praxis-child-polaroid img {
+	border-radius: 0;
+}
+
+.wp-block-image.is-style-praxis-child-polaroid figcaption {
+	margin-block-end: 0;
+	text-align: center;
+}

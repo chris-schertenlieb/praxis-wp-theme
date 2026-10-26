@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"custom": {
+			"callout": {
+				"tip": "#6d28d9"
+			},
+			"quote": {
+				"rule": "var(--wp--preset--color--primary)"
+			}
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/button": {
+				"border": {
+					"radius": "var:preset|border-radius|sm"
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|small",
+					"letterSpacing": "0.08em",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontStyle": "italic"
+				}
+			},
+			"praxis/callout": {
+				"border": {
+					"radius": "var:preset|border-radius|lg"
+				},
+				"shadow": "var:preset|shadow|sm"
+			}
+		}
+	}
+}

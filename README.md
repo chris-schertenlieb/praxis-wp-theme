@@ -156,6 +156,34 @@ Core blocks cover the rest. Accordion, Tabs, Icon and Time to Read (shown in the
 
 Blocks live in `praxis/src/blocks/<block-name>/` and are auto-registered from the compiled `praxis/build/blocks/` directory via a block manifest. Dynamic blocks render with a `render.php` next to their `block.json`. To add a block, create a new folder alongside `callout/` with a `block.json` and rebuild.
 
+## Child themes
+
+Build sites on **Praxis Child** (`praxis-child/`) rather than editing Praxis, so Praxis can be updated. The child can restyle any core or Praxis block, replace templates, parts and patterns, add block styles, and even replace a Praxis block's `render.php`, all without a build step. [praxis-child/README.md](praxis-child/README.md) explains each mechanism and the order in which they apply, and `praxis-child/examples/` has a working, switched-off example of each.
+
+The child theme is distributed as its own zip, because WordPress installs one theme per uploaded zip.
+
+## Hooks
+
+Filters:
+
+| Filter | Value | Use it to |
+|---|---|---|
+| `praxis_install_sample_content` | `bool` | Turn the starter content on or off (default: only on an empty site) |
+| `praxis_starter_pages` | `array` of pages keyed by name, each with `title` and `pattern` | Drop, rename or rebuild the starter pages |
+| `praxis_block_accents` | `bool` | Force block accents on or off, whatever the settings page says |
+| `praxis_accent_blocks` | `string[]` block names | Choose which blocks get the Accent color setting |
+| `praxis_preload_fonts` | `string[]` font URLs | Change the preloaded fonts (empty array: no preloading) |
+| `praxis_block_metadata` | `array` block.json data, plus the block name | Change a Praxis block's supports or attributes before it's registered |
+| `praxis_block_render_template` | `string` path (`''` = the block's own), plus the block name | Render a dynamic Praxis block from another `render.php` (a child theme's `blocks/<name>/render.php` is picked up without it) |
+
+Actions:
+
+| Action | Arguments | Fires |
+|---|---|---|
+| `praxis_starter_content_installed` | `$starter` (IDs of the sample pages and menus), `$reset` | After the starter content is installed or reset, e.g. to add your own sample content |
+
+Core's hooks work as usual, for example `render_block_praxis/callout` to tweak the Callout's HTML.
+
 ## Accessibility, performance & translations
 
 - **Accessibility:** aims for WCAG 2.2 AA in every style variation and color preset: text and focus rings meet contrast on light and Inverse sections, every interactive element has a visible keyboard focus ring, form fields follow the palette, and motion stops when visitors ask for reduced motion. Core adds the "Skip to content" link, which jumps to each template's `main`.

@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Child theme guide (`praxis-child/README.md`) covering every way to override core and Praxis blocks, templates, parts and patterns, and the order they apply in. `praxis-child/examples/` has a switched-off example of each: restyled Button, Quote and Callout, a Soft button style, a Polaroid image style, a `single.html` with a Table of Contents, a Callout `render.php` with a visible label, and PHP and JS filter examples.
+- A child theme's `blocks/<name>/render.php` replaces a dynamic Praxis block's own. Filter: `praxis_block_render_template`.
+- `praxis_block_metadata` filter to change a Praxis block's `block.json` (supports, attributes) before registration.
+- Per-block CSS in a child theme: `assets/css/blocks/core-<name>.css` and `praxis-<name>.css` load only on pages with that block, after Praxis's own.
+- `praxis_starter_pages` filter and `praxis_starter_content_installed` action for the starter content.
+- A Hooks reference in the README.
+
 - Font preloading: the regular latin face of the active body and heading fonts is preloaded, following the style variation or fonts picked in Styles. Filter: `praxis_preload_fonts`.
 - Form fields (search, comments) use the palette instead of the browser default, so they read well in Dark and other variations.
 - A visible focus ring for form fields, checkboxes, menu buttons and other controls not styled by `theme.json`.

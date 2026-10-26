@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T14:59:03+00:00\n"
+"POT-Creation-Date: 2026-10-26T15:27:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
 
 #. Theme Name of the theme
 #: style.css:2
-#: inc/blocks.php:86
+#: inc/blocks.php:155
 #: inc/settings.php:110
 #: inc/settings.php:111
 #: inc/settings.php:126
@@ -69,19 +69,19 @@ msgstr ""
 msgid "On this page"
 msgstr ""
 
-#: inc/blocks.php:53
+#: inc/blocks.php:122
 msgid "Sticky header"
 msgstr ""
 
-#: inc/blocks.php:61
+#: inc/blocks.php:130
 msgid "Pills"
 msgstr ""
 
-#: inc/blocks.php:69
+#: inc/blocks.php:138
 msgid "Checklist"
 msgstr ""
 
-#: inc/blocks.php:104
+#: inc/blocks.php:173
 msgid "Praxis: custom blocks have not been built. Run `npm install && npm run build` in the theme directory."
 msgstr ""
 
@@ -179,39 +179,39 @@ msgstr ""
 msgid "Praxis theme settings."
 msgstr ""
 
-#: inc/starter-content.php:50
-#: inc/starter-content.php:142
+#: inc/starter-content.php:54
+#: inc/starter-content.php:154
 msgid "Home"
 msgstr ""
 
-#: inc/starter-content.php:54
+#: inc/starter-content.php:58
 msgid "About"
 msgstr ""
 
-#: inc/starter-content.php:58
+#: inc/starter-content.php:62
 msgid "Blog"
 msgstr ""
 
-#: inc/starter-content.php:62
+#: inc/starter-content.php:66
 #: patterns/contact.php:32
 msgid "Contact"
 msgstr ""
 
-#: inc/starter-content.php:66
+#: inc/starter-content.php:70
 #: patterns/page-demo.php:26
 msgid "Pattern demo"
 msgstr ""
 
-#: inc/starter-content.php:129
+#: inc/starter-content.php:141
 msgid "Footer"
 msgstr ""
 
-#: inc/starter-content.php:133
+#: inc/starter-content.php:145
 #: patterns/showcase-bento.php:81
 msgid "Primary"
 msgstr ""
 
-#: inc/starter-content.php:171
+#: inc/starter-content.php:183
 msgid "A site built with the Praxis block theme"
 msgstr ""
 

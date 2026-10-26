@@ -42,10 +42,14 @@ add_action( 'after_switch_theme', 'praxis_maybe_install_sample_content' );
 /**
  * Returns the sample pages, keyed by the name stored in the option.
  *
+ * Filtered by `praxis_starter_pages`, so a child theme can drop pages, change
+ * their titles or build them from its own page patterns. Pages other than
+ * home, about, blog, contact and demo are created but not added to the menus.
+ *
  * @return array[] Each with a 'title' and the 'pattern' its content comes from.
  */
 function praxis_starter_pages() {
-	return array(
+	$pages = array(
 		'home'    => array(
 			'title'   => __( 'Home', 'praxis' ),
 			'pattern' => 'praxis/page-landing',
@@ -67,6 +71,14 @@ function praxis_starter_pages() {
 			'pattern' => 'praxis/page-demo',
 		),
 	);
+
+	/**
+	 * Filters the sample pages created by the starter content.
+	 *
+	 * @param array[] $pages Pages keyed by name, each with a 'title' and a
+	 *                       'pattern' slug ('' for an empty page).
+	 */
+	return (array) apply_filters( 'praxis_starter_pages', $pages );
 }
 
 /**
@@ -172,6 +184,15 @@ function praxis_install_starter_content( $reset = false ) {
 	}
 
 	update_option( PRAXIS_STARTER_OPTION, $starter );
+
+	/**
+	 * Fires after the starter content is installed or reset.
+	 *
+	 * @param array $starter IDs of the sample pages and menus, under 'pages'
+	 *                       and 'navigation', keyed by name.
+	 * @param bool  $reset   Whether existing sample content was reset.
+	 */
+	do_action( 'praxis_starter_content_installed', $starter, $reset );
 
 	return $starter;
 }

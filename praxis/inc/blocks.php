@@ -39,6 +39,75 @@ function praxis_register_blocks() {
 add_action( 'init', 'praxis_register_blocks' );
 
 /**
+ * Lets themes and plugins change a Praxis block's block.json before it's
+ * registered, e.g. to turn off a support or add an attribute.
+ *
+ * The editor reads supports and attributes from the server, so changes made
+ * here show up there too.
+ *
+ * @param array $metadata Block metadata read from block.json.
+ * @return array
+ */
+function praxis_filter_block_metadata( $metadata ) {
+	if ( empty( $metadata['name'] ) || 0 !== strpos( $metadata['name'], 'praxis/' ) ) {
+		return $metadata;
+	}
+
+	/**
+	 * Filters a Praxis block's metadata (its block.json) before registration.
+	 *
+	 * @param array  $metadata Block metadata.
+	 * @param string $name     Block name, e.g. 'praxis/callout'.
+	 */
+	return (array) apply_filters( 'praxis_block_metadata', $metadata, $metadata['name'] );
+}
+add_filter( 'block_type_metadata', 'praxis_filter_block_metadata' );
+
+/**
+ * Renders dynamic Praxis blocks from a child theme's copy of render.php.
+ *
+ * A child theme overrides praxis/<name> by adding blocks/<name>/render.php.
+ * The copy gets the same $attributes, $content and $block variables, and the
+ * block's styles, scripts and saved content stay as they are.
+ *
+ * @param array $settings Block type settings.
+ * @param array $metadata Block metadata read from block.json.
+ * @return array
+ */
+function praxis_block_render_template( $settings, $metadata ) {
+	if ( empty( $metadata['render'] ) || empty( $metadata['name'] ) || 0 !== strpos( $metadata['name'], 'praxis/' ) ) {
+		return $settings;
+	}
+
+	$slug     = substr( $metadata['name'], strlen( 'praxis/' ) );
+	$template = is_child_theme() ? locate_template( 'blocks/' . $slug . '/render.php' ) : '';
+
+	/**
+	 * Filters the file that renders a dynamic Praxis block.
+	 *
+	 * @param string $template Path to a render.php that replaces the block's
+	 *                         own, or '' to keep it.
+	 * @param string $name     Block name, e.g. 'praxis/callout'.
+	 */
+	$template = (string) apply_filters( 'praxis_block_render_template', $template, $metadata['name'] );
+
+	if ( '' === $template || ! is_readable( $template ) ) {
+		return $settings;
+	}
+
+	// Same as core's callback for "render": "file:./render.php". The template
+	// reads $attributes, $content and $block.
+	$settings['render_callback'] = static function ( $attributes, $content, $block ) use ( $template ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter
+		ob_start();
+		require $template;
+		return ob_get_clean();
+	};
+
+	return $settings;
+}
+add_filter( 'block_type_metadata_settings', 'praxis_block_render_template', 10, 2 );
+
+/**
  * Registers block styles for core blocks.
  *
  * Their CSS lives in assets/css/theme.css, or in assets/css/blocks/ when it
@@ -107,25 +176,40 @@ function praxis_missing_build_notice() {
 add_action( 'admin_notices', 'praxis_missing_build_notice' );
 
 /**
- * Enqueues per-block stylesheets for core blocks from assets/css/blocks/.
+ * Enqueues per-block stylesheets from assets/css/blocks/.
  *
- * A file named core-<block>.css is loaded only on pages that contain that
- * block, and in the editor. Use it for the few rules theme.json can't express.
+ * A file named core-<block>.css or praxis-<block>.css is loaded only on pages
+ * that contain core/<block> or praxis/<block>, and in the editor. Use it for
+ * the few rules theme.json can't express. A child theme's own
+ * assets/css/blocks/ works the same way and loads after the parent's.
  */
 function praxis_enqueue_block_styles() {
-	foreach ( glob( PRAXIS_DIR . '/assets/css/blocks/core-*.css' ) as $file ) {
-		$slug = basename( $file, '.css' );
-		$name = 'core/' . substr( $slug, strlen( 'core-' ) );
+	$themes = array(
+		'praxis' => array( PRAXIS_DIR, PRAXIS_URI, PRAXIS_VERSION ),
+	);
+	if ( is_child_theme() ) {
+		$themes['praxis-child'] = array( get_stylesheet_directory(), get_stylesheet_directory_uri(), wp_get_theme()->get( 'Version' ) );
+	}
 
-		wp_enqueue_block_style(
-			$name,
-			array(
-				'handle' => 'praxis-' . $slug,
-				'src'    => PRAXIS_URI . '/assets/css/blocks/' . $slug . '.css',
-				'path'   => $file,
-				'ver'    => PRAXIS_VERSION,
-			)
-		);
+	foreach ( $themes as $prefix => $theme ) {
+		list( $dir, $uri, $version ) = $theme;
+
+		foreach ( (array) glob( $dir . '/assets/css/blocks/*.css' ) as $file ) {
+			$slug = basename( $file, '.css' );
+			if ( ! preg_match( '/^(core|praxis)-(.+)$/', $slug, $block ) ) {
+				continue;
+			}
+
+			wp_enqueue_block_style(
+				$block[1] . '/' . $block[2],
+				array(
+					'handle' => $prefix . '-' . $slug,
+					'src'    => $uri . '/assets/css/blocks/' . $slug . '.css',
+					'path'   => $file,
+					'ver'    => $version,
+				)
+			);
+		}
 	}
 }
 add_action( 'init', 'praxis_enqueue_block_styles' );
