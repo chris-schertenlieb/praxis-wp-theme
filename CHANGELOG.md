@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Appearance → Praxis now also lists the sample pages with a button to install or reset them (with a confirmation; same as `wp praxis starter-content --force`), shortcuts to the Site Editor's Styles, Templates, Patterns and Navigation, links to the docs and child theme guide, and the Praxis, child theme and WordPress versions. Each section keeps its own notices, and the Save button sits with the Block accents settings it saves.
+
 - Child theme guide (`praxis-child/README.md`) covering every way to override core and Praxis blocks, templates, parts and patterns, and the order they apply in. `praxis-child/examples/` has a switched-off example of each: restyled Button, Quote and Callout, a Soft button style, a Polaroid image style, a `single.html` with a Table of Contents, a Callout `render.php` with a visible label, and PHP and JS filter examples.
 - A child theme's `blocks/<name>/render.php` replaces a dynamic Praxis block's own. Filter: `praxis_block_render_template`.
 - `praxis_block_metadata` filter to change a Praxis block's `block.json` (supports, attributes) before registration.

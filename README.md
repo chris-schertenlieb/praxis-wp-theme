@@ -124,7 +124,12 @@ Page patterns appear in the **Choose a pattern** dialog when you add a new page.
 
 ## Theme settings & block accents
 
-**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**.
+**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has four sections:
+
+- **Block accents:** see below.
+- **Sample content:** lists the sample pages that still exist, with view and edit links, and has a button to install or reset them. Resetting does the same as `wp praxis starter-content --force`: the sample pages and menus go back to the theme's current patterns (edits to them are lost), missing ones are recreated and Home becomes the front page. Nothing else on the site changes. It asks for confirmation first.
+- **Site Editor and docs:** shortcuts to Styles, Templates, Patterns and Navigation, plus links to this README and the [child theme guide](praxis-child/README.md).
+- **Versions:** Praxis, the active child theme (if any) and WordPress.
 
 ### Block accents
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T15:27:45+00:00\n"
+"POT-Creation-Date: 2026-11-07T15:57:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
@@ -17,9 +17,9 @@ msgstr ""
 #. Theme Name of the theme
 #: style.css:2
 #: inc/blocks.php:155
-#: inc/settings.php:110
-#: inc/settings.php:111
-#: inc/settings.php:126
+#: inc/settings.php:112
+#: inc/settings.php:113
+#: inc/settings.php:128
 msgid "Praxis"
 msgstr ""
 
@@ -175,8 +175,42 @@ msgstr ""
 msgid "© %1$s %2$s. Built with Praxis."
 msgstr ""
 
-#: inc/settings.php:53
+#: inc/settings.php:55
 msgid "Praxis theme settings."
+msgstr ""
+
+#. translators: %s: Child theme name.
+#: inc/settings.php:185
+#, php-format
+msgid "%s (child theme)"
+msgstr ""
+
+#: inc/settings.php:191
+msgid "WordPress"
+msgstr ""
+
+#: inc/settings.php:207
+msgid "Styles"
+msgstr ""
+
+#: inc/settings.php:211
+msgid "Templates"
+msgstr ""
+
+#: inc/settings.php:215
+msgid "Patterns"
+msgstr ""
+
+#: inc/settings.php:219
+msgid "Navigation"
+msgstr ""
+
+#: inc/settings.php:229
+msgid "Praxis documentation"
+msgstr ""
+
+#: inc/settings.php:233
+msgid "Child theme guide"
 msgstr ""
 
 #: inc/starter-content.php:54
@@ -1437,6 +1471,112 @@ msgstr ""
 
 #: build/js/settings.js:2
 msgid "Save changes"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Sample content"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Praxis created these sample pages:"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "(no title)"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "(front page)"
+msgstr ""
+
+#. translators: %s: Page title.
+#: build/js/settings.js:3
+#, js-format
+msgid "Edit “%s”"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Edit"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "The sample pages have been deleted, or this site already had content when Praxis was activated."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "No sample content has been installed on this site."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Sample pages: Home (the landing page, set as the front page), About, Blog, Contact and Pattern demo, plus the Primary and Footer menus. Other pages, posts and menus are never touched."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Reset sample content…"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Install sample content…"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Reset sample content?"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Install sample content?"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "The sample pages and menus go back to the theme’s current patterns, so any changes you made to them are lost. Missing ones are recreated, and Home becomes the front page."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "This creates the sample pages and menus, and makes Home the front page."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Cancel"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Sample content reset."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Sample content installed."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Reset"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Install"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Site Editor and docs"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Colors, fonts, templates, patterns and menus are all edited in the Site Editor."
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Open the Site Editor"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Documentation"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/js/settings.js:3
+msgid "Versions"
 msgstr ""
 
 #: build/blocks/callout/block.json

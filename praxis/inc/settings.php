@@ -3,9 +3,11 @@
  * Theme settings and the Appearance → Praxis page.
  *
  * Settings are one option, `praxis_settings`, registered with show_in_rest
- * so the React page in src/admin/settings.js reads and saves it through the
+ * so the React page in src/js/settings.js reads and saves it through the
  * core /wp/v2/settings endpoint. Design settings stay in Styles; this page is
- * for theme behaviour that the Site Editor has no place for.
+ * for theme behaviour that the Site Editor has no place for, plus version
+ * info, the sample content reset (POST praxis/v1/starter-content) and links
+ * to the Site Editor and the docs.
  *
  * @package Praxis
  */
@@ -117,7 +119,7 @@ function praxis_add_settings_page() {
 add_action( 'admin_menu', 'praxis_add_settings_page' );
 
 /**
- * Prints the settings page shell. The React app in src/admin/settings.js
+ * Prints the settings page shell. The React app in src/js/settings.js
  * renders into it.
  */
 function praxis_render_settings_page() {
@@ -152,6 +154,9 @@ function praxis_enqueue_settings_page( $hook_suffix ) {
 			array(
 				'palette'  => praxis_get_palette(),
 				'defaults' => praxis_default_settings(),
+				'versions' => praxis_get_versions(),
+				'links'    => praxis_get_settings_links(),
+				'starter'  => praxis_get_starter_content_status(),
 			)
 		) . ';',
 		'before'
@@ -159,3 +164,142 @@ function praxis_enqueue_settings_page( $hook_suffix ) {
 	wp_enqueue_style( 'wp-components' );
 }
 add_action( 'admin_enqueue_scripts', 'praxis_enqueue_settings_page' );
+
+/**
+ * Returns the versions shown on the settings page.
+ *
+ * @return array[] List of rows with a 'label' and a 'version'.
+ */
+function praxis_get_versions() {
+	$versions = array(
+		array(
+			'label'   => wp_get_theme( get_template() )->get( 'Name' ),
+			'version' => PRAXIS_VERSION,
+		),
+	);
+
+	if ( is_child_theme() ) {
+		$child      = wp_get_theme();
+		$versions[] = array(
+			/* translators: %s: Child theme name. */
+			'label'   => sprintf( __( '%s (child theme)', 'praxis' ), $child->get( 'Name' ) ),
+			'version' => $child->get( 'Version' ),
+		);
+	}
+
+	$versions[] = array(
+		'label'   => __( 'WordPress', 'praxis' ),
+		'version' => get_bloginfo( 'version' ),
+	);
+
+	return $versions;
+}
+
+/**
+ * Returns the Site Editor and documentation links shown on the settings page.
+ *
+ * @return array With 'siteEditor' (URL), and 'editor' and 'docs', each a
+ *               list of 'label' and 'url'.
+ */
+function praxis_get_settings_links() {
+	$editor = array(
+		array(
+			'label' => __( 'Styles', 'praxis' ),
+			'url'   => admin_url( 'site-editor.php?p=%2Fstyles' ),
+		),
+		array(
+			'label' => __( 'Templates', 'praxis' ),
+			'url'   => admin_url( 'site-editor.php?p=%2Ftemplate' ),
+		),
+		array(
+			'label' => __( 'Patterns', 'praxis' ),
+			'url'   => admin_url( 'site-editor.php?p=%2Fpattern' ),
+		),
+		array(
+			'label' => __( 'Navigation', 'praxis' ),
+			'url'   => admin_url( 'site-editor.php?p=%2Fnavigation' ),
+		),
+	);
+
+	$repo = untrailingslashit( wp_get_theme( get_template() )->get( 'ThemeURI' ) );
+	$docs = array();
+
+	if ( $repo ) {
+		$docs[] = array(
+			'label' => __( 'Praxis documentation', 'praxis' ),
+			'url'   => $repo . '#readme',
+		);
+		$docs[] = array(
+			'label' => __( 'Child theme guide', 'praxis' ),
+			'url'   => $repo . '/blob/main/praxis-child/README.md',
+		);
+	}
+
+	return array(
+		'siteEditor' => admin_url( 'site-editor.php' ),
+		'editor'     => $editor,
+		'docs'       => $docs,
+	);
+}
+
+/**
+ * Returns the sample pages that still exist, for the settings page.
+ *
+ * @return array With 'installed' (whether starter content has run) and
+ *               'pages', a list of 'key', 'title', 'url', 'editUrl' and
+ *               'isFrontPage'.
+ */
+function praxis_get_starter_content_status() {
+	$starter = get_option( PRAXIS_STARTER_OPTION );
+	$ids     = is_array( $starter ) && ! empty( $starter['pages'] ) ? $starter['pages'] : array();
+	$pages   = array();
+
+	foreach ( $ids as $key => $page_id ) {
+		if ( ! praxis_sample_post_exists( $ids, $key, 'page' ) ) {
+			continue;
+		}
+
+		$pages[] = array(
+			'key'         => $key,
+			'title'       => get_post_field( 'post_title', $page_id ),
+			'url'         => get_permalink( $page_id ),
+			'editUrl'     => get_edit_post_link( $page_id, 'raw' ),
+			'isFrontPage' => 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === (int) $page_id,
+		);
+	}
+
+	return array(
+		'installed' => false !== $starter,
+		'pages'     => $pages,
+	);
+}
+
+/**
+ * Registers the route the settings page uses to install or reset the
+ * starter content. It does the same as `wp praxis starter-content --force`.
+ */
+function praxis_register_settings_routes() {
+	register_rest_route(
+		'praxis/v1',
+		'/starter-content',
+		array(
+			'methods'             => WP_REST_Server::CREATABLE,
+			'callback'            => 'praxis_rest_reset_starter_content',
+			'permission_callback' => function () {
+				return current_user_can( 'manage_options' );
+			},
+		)
+	);
+}
+add_action( 'rest_api_init', 'praxis_register_settings_routes' );
+
+/**
+ * Installs or resets the starter content.
+ *
+ * @return WP_REST_Response The new starter content status.
+ */
+function praxis_rest_reset_starter_content() {
+	praxis_install_starter_content( true );
+
+	return rest_ensure_response( praxis_get_starter_content_status() );
+}
