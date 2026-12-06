@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
 ### Added
 
 - Release tooling. `npm run release` builds the theme and writes installable `praxis-<version>.zip` and `praxis-child-<version>.zip` files to `dist/`, leaving out whatever each theme's `.distignore` lists. `npm run bump -- <major|minor|patch|x.y.z>` sets the version in both `style.css` headers, both `readme.txt` files, `package.json`, the `.pot` header and this changelog at once. Pushing a `v<version>` tag publishes a GitHub Release with both zips, through a new GitHub Actions workflow.
@@ -110,5 +112,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Praxis Child starter theme.
 - npm workspace with `@wordpress/scripts` build and `@wordpress/env` local environment.
 
-[Unreleased]: https://github.com/chris-schertenlieb/praxis-wp-theme/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/chris-schertenlieb/praxis-wp-theme/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/chris-schertenlieb/praxis-wp-theme/releases/tag/v0.3.0
 [0.1.0]: https://github.com/chris-schertenlieb/praxis-wp-theme/releases/tag/v0.1.0

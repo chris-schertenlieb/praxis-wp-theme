@@ -3,7 +3,7 @@ Contributors: chrisschertenlieb
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ Requires the Praxis parent theme to be installed.
 2. Upload praxis-child-x.y.z.zip the same way and activate Praxis Child.
 
 == Changelog ==
+
+= 0.3.0 =
+* Released 2026-12-05. Full notes: https://github.com/chris-schertenlieb/praxis-wp-theme/blob/v0.3.0/CHANGELOG.md
 
 = 0.1.0 =
 * Initial starter child theme.
