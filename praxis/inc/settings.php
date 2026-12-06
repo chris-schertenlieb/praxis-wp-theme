@@ -25,8 +25,12 @@ const PRAXIS_SETTINGS_OPTION = 'praxis_settings';
  */
 function praxis_default_settings() {
 	return array(
-		'blockAccents' => true,
-		'accentColor'  => 'primary',
+		'blockAccents'          => true,
+		'accentColor'           => 'primary',
+		// Off by default, so updating Praxis never changes existing pages.
+		'headerOverlay'         => false,
+		// Post types left out; anything not listed (new ones included) is on.
+		'headerOverlayExcluded' => array(),
 	);
 }
 
@@ -60,8 +64,13 @@ function praxis_register_settings() {
 					'type'                 => 'object',
 					'additionalProperties' => false,
 					'properties'           => array(
-						'blockAccents' => array( 'type' => 'boolean' ),
-						'accentColor'  => array( 'type' => 'string' ),
+						'blockAccents'          => array( 'type' => 'boolean' ),
+						'accentColor'           => array( 'type' => 'string' ),
+						'headerOverlay'         => array( 'type' => 'boolean' ),
+						'headerOverlayExcluded' => array(
+							'type'  => 'array',
+							'items' => array( 'type' => 'string' ),
+						),
 					),
 				),
 			),
@@ -87,9 +96,15 @@ function praxis_sanitize_settings( $value ) {
 		$accent = $defaults['accentColor'];
 	}
 
+	// Only keep post types that exist and can use the overlay.
+	$excluded = isset( $value['headerOverlayExcluded'] ) ? array_map( 'sanitize_key', (array) $value['headerOverlayExcluded'] ) : array();
+	$excluded = array_values( array_intersect( array_unique( $excluded ), array_keys( praxis_overlay_public_post_types() ) ) );
+
 	return array(
-		'blockAccents' => isset( $value['blockAccents'] ) ? (bool) $value['blockAccents'] : $defaults['blockAccents'],
-		'accentColor'  => $accent,
+		'blockAccents'          => isset( $value['blockAccents'] ) ? (bool) $value['blockAccents'] : $defaults['blockAccents'],
+		'accentColor'           => $accent,
+		'headerOverlay'         => isset( $value['headerOverlay'] ) ? (bool) $value['headerOverlay'] : $defaults['headerOverlay'],
+		'headerOverlayExcluded' => $excluded,
 	);
 }
 
@@ -152,11 +167,22 @@ function praxis_enqueue_settings_page( $hook_suffix ) {
 		'praxis-settings',
 		'window.praxisSettingsPage = ' . wp_json_encode(
 			array(
-				'palette'  => praxis_get_palette(),
-				'defaults' => praxis_default_settings(),
-				'versions' => praxis_get_versions(),
-				'links'    => praxis_get_settings_links(),
-				'starter'  => praxis_get_starter_content_status(),
+				'palette'   => praxis_get_palette(),
+				'defaults'  => praxis_default_settings(),
+				'postTypes' => array_values(
+					array_map(
+						function ( $type ) {
+							return array(
+								'slug'  => $type->name,
+								'label' => $type->labels->name,
+							);
+						},
+						praxis_overlay_public_post_types()
+					)
+				),
+				'versions'  => praxis_get_versions(),
+				'links'     => praxis_get_settings_links(),
+				'starter'   => praxis_get_starter_content_status(),
 			)
 		) . ';',
 		'before'

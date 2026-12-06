@@ -1,8 +1,8 @@
 /**
  * Appearance → Praxis: the theme settings page (inc/settings.php).
  *
- * Reads and saves the `praxis_settings` option through the core
- * /wp/v2/settings endpoint, and installs or resets the sample content
+ * Reads and saves the `praxis_settings` option (block accents, the overlay
+ * header) through the core /wp/v2/settings endpoint, and installs or resets the sample content
  * through praxis/v1/starter-content. Versions, links and the sample content
  * status come from window.praxisSettingsPage.
  */
@@ -14,9 +14,11 @@ import {
 	CardBody,
 	CardFooter,
 	CardHeader,
+	CheckboxControl,
 	ColorPalette,
 	Modal,
 	Notice,
+	PanelBody,
 	Spinner,
 	ToggleControl,
 	VisuallyHidden,
@@ -27,6 +29,7 @@ import { __, sprintf } from '@wordpress/i18n';
 const {
 	palette = [],
 	defaults = {},
+	postTypes = [],
 	versions = [],
 	links = {},
 	starter = { installed: false, pages: [] },
@@ -63,32 +66,48 @@ function CardNotice( { notice, onRemove } ) {
 	);
 }
 
-function BlockAccents() {
-	const [ settings, setSettings ] = useState( null );
+/**
+ * A card that edits some of the settings and saves them on its own. Saving
+ * sends the whole option (the REST schema replaces it), built from the last
+ * saved settings plus this card's changes, so cards never undo each other.
+ *
+ * @param {Object}   props
+ * @param {string}   props.title     Card title.
+ * @param {string[]} props.keys      Setting names this card edits.
+ * @param {?Object}  props.settings  Last saved settings, or null while loading.
+ * @param {?string}  props.loadError Error message if loading failed.
+ * @param {Function} props.onSave    Saves changes, resolving to the new settings.
+ * @param {Function} props.children  Renders the controls: ( draft, update ).
+ */
+function SettingsCard( {
+	title,
+	keys,
+	settings,
+	loadError,
+	onSave,
+	children,
+} ) {
+	const pick = ( source ) =>
+		Object.fromEntries( keys.map( ( key ) => [ key, source[ key ] ] ) );
+	const [ draft, setDraft ] = useState( null );
 	const [ isSaving, setIsSaving ] = useState( false );
 	const [ notice, setNotice ] = useState( null );
 
 	useEffect( () => {
-		apiFetch( { path: '/wp/v2/settings' } )
-			.then( ( response ) =>
-				setSettings( { ...defaults, ...response.praxis_settings } )
-			)
-			.catch( ( error ) =>
-				setNotice( { status: 'error', message: error.message } )
-			);
-	}, [] );
+		if ( settings && ! draft ) {
+			setDraft( pick( settings ) );
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [ settings ] );
 
-	if ( ! settings ) {
+	if ( ! draft ) {
 		return (
 			<Card>
-				<CardTitle>{ __( 'Block accents', 'praxis' ) }</CardTitle>
+				<CardTitle>{ title }</CardTitle>
 				<CardBody>
-					{ notice ? (
-						<Notice
-							status={ notice.status }
-							isDismissible={ false }
-						>
-							{ notice.message }
+					{ loadError ? (
+						<Notice status="error" isDismissible={ false }>
+							{ loadError }
 						</Notice>
 					) : (
 						<Spinner />
@@ -98,21 +117,12 @@ function BlockAccents() {
 		);
 	}
 
-	const update = ( changes ) => setSettings( { ...settings, ...changes } );
-	const accent = palette.find(
-		( color ) => color.slug === settings.accentColor
-	);
-
 	const save = () => {
 		setIsSaving( true );
 		setNotice( null );
-		apiFetch( {
-			path: '/wp/v2/settings',
-			method: 'POST',
-			data: { praxis_settings: settings },
-		} )
-			.then( ( response ) => {
-				setSettings( { ...defaults, ...response.praxis_settings } );
+		onSave( draft )
+			.then( ( saved ) => {
+				setDraft( pick( saved ) );
 				setNotice( {
 					status: 'success',
 					message: __( 'Settings saved.', 'praxis' ),
@@ -126,59 +136,14 @@ function BlockAccents() {
 
 	return (
 		<Card>
-			<CardTitle>{ __( 'Block accents', 'praxis' ) }</CardTitle>
+			<CardTitle>{ title }</CardTitle>
 			<CardBody>
 				<CardNotice
 					notice={ notice }
 					onRemove={ () => setNotice( null ) }
 				/>
-
-				<ToggleControl
-					__nextHasNoMarginBottom
-					label={ __( 'Add accent colors to core blocks', 'praxis' ) }
-					help={ __(
-						'Quote and pullquote rules, separators, list markers, table header rules, accordion and details toggles, the selected tab, code edges and link underlines take a palette color. Text colors don’t change. Each block can pick its own accent in its Styles settings.',
-						'praxis'
-					) }
-					checked={ !! settings.blockAccents }
-					onChange={ ( blockAccents ) => update( { blockAccents } ) }
-				/>
-
-				{ settings.blockAccents && (
-					<div style={ { marginTop: '1.5rem' } }>
-						<BaseControl
-							__nextHasNoMarginBottom
-							id="praxis-accent-color"
-							label={ __( 'Default accent color', 'praxis' ) }
-							help={
-								accent
-									? sprintf(
-											/* translators: %s: Palette color name. */
-											__(
-												'Blocks use %s unless they pick their own accent.',
-												'praxis'
-											),
-											accent.name
-									  )
-									: __( 'Pick a palette color.', 'praxis' )
-							}
-						>
-							<ColorPalette
-								colors={ palette }
-								value={ accent?.color }
-								disableCustomColors
-								clearable={ false }
-								onChange={ ( color ) => {
-									const match = palette.find(
-										( entry ) => entry.color === color
-									);
-									if ( match ) {
-										update( { accentColor: match.slug } );
-									}
-								} }
-							/>
-						</BaseControl>
-					</div>
+				{ children( draft, ( changes ) =>
+					setDraft( { ...draft, ...changes } )
 				) }
 			</CardBody>
 			<CardFooter>
@@ -193,6 +158,185 @@ function BlockAccents() {
 				</Button>
 			</CardFooter>
 		</Card>
+	);
+}
+
+function BlockAccents( props ) {
+	return (
+		<SettingsCard
+			{ ...props }
+			title={ __( 'Block accents', 'praxis' ) }
+			keys={ [ 'blockAccents', 'accentColor' ] }
+		>
+			{ ( settings, update ) => {
+				const accent = palette.find(
+					( color ) => color.slug === settings.accentColor
+				);
+
+				return (
+					<>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Add accent colors to core blocks',
+								'praxis'
+							) }
+							help={ __(
+								'Quote and pullquote rules, separators, list markers, table header rules, accordion and details toggles, the selected tab, code edges and link underlines take a palette color. Text colors don’t change. Each block can pick its own accent in its Styles settings.',
+								'praxis'
+							) }
+							checked={ !! settings.blockAccents }
+							onChange={ ( blockAccents ) =>
+								update( { blockAccents } )
+							}
+						/>
+
+						{ settings.blockAccents && (
+							<div style={ { marginTop: '1.5rem' } }>
+								<BaseControl
+									__nextHasNoMarginBottom
+									id="praxis-accent-color"
+									label={ __(
+										'Default accent color',
+										'praxis'
+									) }
+									help={
+										accent
+											? sprintf(
+													/* translators: %s: Palette color name. */
+													__(
+														'Blocks use %s unless they pick their own accent.',
+														'praxis'
+													),
+													accent.name
+											  )
+											: __(
+													'Pick a palette color.',
+													'praxis'
+											  )
+									}
+								>
+									<ColorPalette
+										colors={ palette }
+										value={ accent?.color }
+										disableCustomColors
+										clearable={ false }
+										onChange={ ( color ) => {
+											const match = palette.find(
+												( entry ) =>
+													entry.color === color
+											);
+											if ( match ) {
+												update( {
+													accentColor: match.slug,
+												} );
+											}
+										} }
+									/>
+								</BaseControl>
+							</div>
+						) }
+					</>
+				);
+			} }
+		</SettingsCard>
+	);
+}
+
+function HeaderSettings( props ) {
+	return (
+		<SettingsCard
+			{ ...props }
+			title={ __( 'Header', 'praxis' ) }
+			keys={ [ 'headerOverlay', 'headerOverlayExcluded' ] }
+		>
+			{ ( settings, update ) => {
+				const excluded = settings.headerOverlayExcluded || [];
+
+				return (
+					<>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Overlay the header on pages that open with a hero',
+								'praxis'
+							) }
+							help={ __(
+								'When a page opens with a full-width Cover, or a full-width Group with a background color, gradient, image or the Inverse style, the header floats on top of it, with light or dark text to match. Each page and post gets an Overlay header switch in the editor to turn it off. Templates that start with the title, like the default Page and Single templates, keep the normal header.',
+								'praxis'
+							) }
+							checked={ !! settings.headerOverlay }
+							onChange={ ( headerOverlay ) =>
+								update( { headerOverlay } )
+							}
+						/>
+
+						{ settings.headerOverlay && postTypes.length > 0 && (
+							<div style={ { marginTop: '1.5rem' } }>
+								<PanelBody
+									title={ sprintf(
+										/* translators: 1: Number of post types using the overlay, 2: Number of post types. */
+										__(
+											'Post types (%1$d of %2$d)',
+											'praxis'
+										),
+										postTypes.filter(
+											( type ) =>
+												! excluded.includes( type.slug )
+										).length,
+										postTypes.length
+									) }
+									initialOpen={ false }
+								>
+									<p style={ { marginTop: 0 } }>
+										{ __(
+											'Untick a post type to keep the normal header on all of its posts and hide the switch from its editor.',
+											'praxis'
+										) }
+									</p>
+									<div
+										style={ {
+											display: 'grid',
+											gap: '0.75rem',
+										} }
+									>
+										{ postTypes.map( ( type ) => (
+											<CheckboxControl
+												__nextHasNoMarginBottom
+												key={ type.slug }
+												label={ type.label }
+												checked={
+													! excluded.includes(
+														type.slug
+													)
+												}
+												onChange={ ( isOn ) =>
+													update( {
+														headerOverlayExcluded:
+															isOn
+																? excluded.filter(
+																		(
+																			slug
+																		) =>
+																			slug !==
+																			type.slug
+																  )
+																: [
+																		...excluded,
+																		type.slug,
+																  ],
+													} )
+												}
+											/>
+										) ) }
+									</div>
+								</PanelBody>
+							</div>
+						) }
+					</>
+				);
+			} }
+		</SettingsCard>
 	);
 }
 
@@ -441,6 +585,30 @@ function Versions() {
 }
 
 function SettingsPage() {
+	const [ settings, setSettings ] = useState( null );
+	const [ loadError, setLoadError ] = useState( null );
+
+	useEffect( () => {
+		apiFetch( { path: '/wp/v2/settings' } )
+			.then( ( response ) =>
+				setSettings( { ...defaults, ...response.praxis_settings } )
+			)
+			.catch( ( error ) => setLoadError( error.message ) );
+	}, [] );
+
+	const onSave = ( changes ) =>
+		apiFetch( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { praxis_settings: { ...settings, ...changes } },
+		} ).then( ( response ) => {
+			const saved = { ...defaults, ...response.praxis_settings };
+			setSettings( saved );
+			return saved;
+		} );
+
+	const cardProps = { settings, loadError, onSave };
+
 	return (
 		<div
 			style={ {
@@ -450,7 +618,8 @@ function SettingsPage() {
 				marginTop: '1rem',
 			} }
 		>
-			<BlockAccents />
+			<BlockAccents { ...cardProps } />
+			<HeaderSettings { ...cardProps } />
 			<SampleContent />
 			<Links />
 			<Versions />

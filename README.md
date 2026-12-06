@@ -67,6 +67,7 @@ To make your own, go to **Appearance → Editor → Patterns → Template Parts 
 Besides the default templates, pages and posts can pick one of these in the editor's **Template** panel:
 
 - **Page (No Title)**: the default page without its title.
+- **Hero**: opens with a full-width Cover showing the featured image (a plain dark band without one) and the title, then the content. Made for the overlay header.
 - **Landing (No Header or Footer)**: just the content, for pages that bring their own hero and call to action.
 - **Wide**: the content column widens to the theme's wide size.
 - **With Sidebar**: content beside a sidebar (search, recent posts, topics). The sidebar is its own template part, so it can be edited in the Site Editor.
@@ -124,9 +125,10 @@ Page patterns appear in the **Choose a pattern** dialog when you add a new page.
 
 ## Theme settings & block accents
 
-**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has four sections:
+**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has five sections:
 
 - **Block accents:** see below.
+- **Header:** the overlay header, see below.
 - **Sample content:** lists the sample pages that still exist, with view and edit links, and has a button to install or reset them. Resetting does the same as `wp praxis starter-content --force`: the sample pages and menus go back to the theme's current patterns (edits to them are lost), missing ones are recreated and Home becomes the front page. Nothing else on the site changes. It asks for confirmation first.
 - **Site Editor and docs:** shortcuts to Styles, Templates, Patterns and Navigation, plus links to this README and the [child theme guide](praxis-child/README.md).
 - **Versions:** Praxis, the active child theme (if any) and WordPress.
@@ -145,6 +147,20 @@ Text colors never change, so readability doesn't depend on the accent. The **Def
 Turn accents off and blocks go back to the theme's plain styling; per-block choices are kept but ignored until you turn accents back on. Block choices are stored only in the block's settings, never in its HTML, so content stays valid if you switch themes.
 
 For developers: everything reads the `--praxis-accent` CSS custom property (`praxis/inc/accents.php`, `praxis/assets/css/accents.css`). Filters: `praxis_block_accents` (bool, on/off) and `praxis_accent_blocks` (the block names that get the setting).
+
+### Overlay header
+
+Turn on **Overlay the header on pages that open with a hero** (off by default) and the header floats on top of a page's opening section instead of sitting above it. There's nothing else to set up, with any header design: the theme looks at what each page opens with and decides.
+
+- **What counts as a hero:** a full-width Cover, or a full-width Group with a background color, gradient or image, or the Inverse style. The template's opening block is checked first; the Hero template, for example, opens with its Cover. When the template starts with the post content, as Page (No Title) does, the post's first block decides. Empty paragraphs are skipped, and plain wrapper Groups and patterns are looked inside. Templates that open with the title, like the default Page and Single templates, keep the normal header.
+- **Light or dark text:** the header's text and button follow the hero. A dark Cover, a dark background or the Inverse style gives light text; a light Cover or background gives dark text. A soft scrim behind the header keeps it readable over busy images.
+- **Sticky header style:** the header starts transparent over the hero and fades into its normal frosted bar over the first 40% of the screen. Browsers without scroll-driven animations get a header that scrolls away instead, never a transparent one over the page content.
+- **Per page:** every page and post gets a **Header** panel in the editor's sidebar with an **Overlay header** switch (on by default) and a note saying what will happen and why, for example "make the first block a full-width Cover…". If the overlay doesn't suit a page, turn the switch off or change the first block.
+- **Per post type:** the **Post types** list under the setting covers every public post type, all ticked to start. Untick one to keep the normal header on all of its posts and hide the switch from its editor.
+
+While the setting is off, the editor panel is hidden. Contrast over photos depends on the photo: the scrim helps, but check busy or mid-tone images, or raise the Cover's overlay opacity.
+
+For developers: the body gets `has-overlay-header` plus `has-overlay-header--dark` or `--light` (`praxis/inc/overlay-header.php`, the overlay section at the end of `praxis/assets/css/theme.css`). The per-post switch is the `praxis_header_overlay` post meta (boolean, default `true`, in the REST API). The `praxis_header_overlay` filter has the final say for each page view.
 
 ## Custom blocks
 
@@ -177,6 +193,7 @@ Filters:
 | `praxis_starter_pages` | `array` of pages keyed by name, each with `title` and `pattern` | Drop, rename or rebuild the starter pages |
 | `praxis_block_accents` | `bool` | Force block accents on or off, whatever the settings page says |
 | `praxis_accent_blocks` | `string[]` block names | Choose which blocks get the Accent color setting |
+| `praxis_header_overlay` | `'dark'`, `'light'` or `null`, plus the `WP_Post` (or `null`) | Force the overlay header on (`'dark'`: light text, `'light'`: dark text) or off (`null`) for a page view |
 | `praxis_preload_fonts` | `string[]` font URLs | Change the preloaded fonts (empty array: no preloading) |
 | `praxis_block_metadata` | `array` block.json data, plus the block name | Change a Praxis block's supports or attributes before it's registered |
 | `praxis_block_render_template` | `string` path (`''` = the block's own), plus the block name | Render a dynamic Praxis block from another `render.php` (a child theme's `blocks/<name>/render.php` is picked up without it) |

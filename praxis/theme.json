@@ -395,6 +395,7 @@
 	],
 	"customTemplates": [
 		{ "name": "page-no-title", "title": "Page (No Title)", "postTypes": [ "page" ] },
+		{ "name": "hero", "title": "Hero", "postTypes": [ "page", "post" ] },
 		{ "name": "landing", "title": "Landing (No Header or Footer)", "postTypes": [ "page" ] },
 		{ "name": "wide", "title": "Wide", "postTypes": [ "page", "post" ] },
 		{ "name": "with-sidebar", "title": "With Sidebar", "postTypes": [ "page", "post" ] }

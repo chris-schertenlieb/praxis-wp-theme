@@ -245,3 +245,152 @@ header.wp-block-template-part .wp-block-navigation__responsive-container.is-menu
 		transform: none;
 	}
 }
+
+/*
+ * Overlay header (inc/overlay-header.php). On pages that open with a hero,
+ * the body gets `has-overlay-header` plus `--dark` (light header text) or
+ * `--light` (dark header text), and the header floats over the hero, with
+ * any header design. A soft scrim keeps its text readable over busy images.
+ * Nothing above the header (.wp-site-blocks, body) may be positioned.
+ */
+@property --praxis-header-fg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #fff;
+}
+
+@property --praxis-header-button-bg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #fff;
+}
+
+@property --praxis-header-button-fg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: #0b1220;
+}
+
+.has-overlay-header--dark {
+	--praxis-header-fg: #fff;
+	--praxis-header-button-bg: #fff;
+	--praxis-header-button-fg: #0b1220;
+	--praxis-header-scrim: rgb(0 0 0 / 40%);
+}
+
+.has-overlay-header--light {
+	--praxis-header-fg: #0b1220;
+	--praxis-header-button-bg: #0b1220;
+	--praxis-header-button-fg: #fff;
+	--praxis-header-scrim: rgb(255 255 255 / 55%);
+}
+
+.has-overlay-header .wp-site-blocks > header {
+	position: absolute;
+	top: var(--wp-admin--admin-bar--height, 0);
+	inset-inline: 0;
+	z-index: 100;
+}
+
+/* The hero starts at the very top, under the header (overlay pages only). */
+/* stylelint-disable-next-line no-descending-specificity */
+.has-overlay-header .wp-site-blocks > main {
+	margin-block-start: 0;
+}
+
+.has-overlay-header .wp-site-blocks > header::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 -2rem;
+	z-index: -1;
+	background: linear-gradient(var(--praxis-header-scrim), transparent);
+	pointer-events: none;
+}
+
+/* Beats the header group's preset text color, which is !important. */
+.has-overlay-header .wp-site-blocks > header > .wp-block-group {
+	color: var(--praxis-header-fg) !important;
+}
+
+/* Header links only inherit: the open mobile menu keeps its own colors. */
+/* stylelint-disable-next-line no-descending-specificity */
+.has-overlay-header .wp-site-blocks > header a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+
+.has-overlay-header .wp-site-blocks > header .wp-element-button {
+	background-color: var(--praxis-header-button-bg);
+	color: var(--praxis-header-button-fg);
+}
+
+.has-overlay-header .wp-site-blocks > header .wp-element-button:hover {
+	background-color: color-mix(in srgb, var(--praxis-header-button-bg) 85%, var(--praxis-header-button-fg));
+}
+
+.has-overlay-header .wp-site-blocks > header :focus-visible {
+	outline-color: var(--praxis-header-fg);
+}
+
+.has-overlay-header .is-style-praxis-sticky::before {
+	opacity: 0;
+}
+
+/*
+ * With the Sticky header style, the header stays fixed and fades from the
+ * overlay look to its normal frosted bar over the first 40% of the screen.
+ * Browsers without scroll-driven animations get a header that scrolls away
+ * instead, never a transparent one over the page content.
+ */
+@supports (animation-timeline: scroll()) {
+
+	.has-overlay-header .wp-site-blocks > header:has(> .is-style-praxis-sticky) {
+		position: fixed;
+		animation: praxis-header-solid linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 40vh;
+	}
+
+	.has-overlay-header .wp-site-blocks > header:has(> .is-style-praxis-sticky)::before,
+	.has-overlay-header .is-style-praxis-sticky::before {
+		animation: praxis-header-fade linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 40vh;
+	}
+
+	/* The scrim fades out as the bar fades in. */
+	.has-overlay-header .wp-site-blocks > header:has(> .is-style-praxis-sticky)::before {
+		animation-direction: reverse;
+	}
+
+	@media (max-width: 600px) {
+
+		.has-overlay-header .wp-site-blocks > header:has(> .is-style-praxis-sticky) {
+			top: 0;
+		}
+	}
+}
+
+@keyframes praxis-header-solid {
+
+	to {
+		--praxis-header-fg: var(--wp--preset--color--contrast);
+		--praxis-header-button-bg: var(--wp--preset--color--primary);
+		--praxis-header-button-fg: var(--wp--preset--color--base);
+	}
+}
+
+@keyframes praxis-header-fade {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Hero template: without a featured image, the cover is a solid dark band. */
+.wp-block-cover.praxis-hero:not(:has(> .wp-block-cover__image-background)) > .wp-block-cover__background {
+	opacity: 1;
+}
