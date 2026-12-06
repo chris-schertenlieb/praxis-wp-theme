@@ -197,7 +197,19 @@ Core's hooks work as usual, for example `render_block_praxis/callout` to tweak t
 
 ## Releasing
 
-`praxis/build/` is git-ignored, so run `npm run build` before zipping the theme for distribution.
+Each release ships two installable zips, attached to a [GitHub Release](https://github.com/chris-schertenlieb/praxis-wp-theme/releases): `praxis-<version>.zip` and `praxis-child-<version>.zip`. They're separate because WordPress installs one theme per uploaded zip.
+
+```bash
+npm run release      # build, then write both zips to dist/
+npm run zip          # zips only, from the current praxis/build/
+npm run bump -- minor   # or major, patch, or an exact version such as 0.3.0
+```
+
+- **What goes in a zip:** everything in the theme folder except what its `.distignore` lists (gitignore syntax; `wp dist-archive` reads the same file). The parent ships the compiled `build/` but not `src/`, `node_modules/` or `package.json`. The child ships its `README.md` and `examples/`. `npm run zip` refuses to run without a build, or when the two themes' versions differ.
+- **Versions:** `npm run bump` updates every place the version is written, so they never disagree: the `Version` header in both `style.css` files, `Stable tag` and a changelog entry in both `readme.txt` files, `praxis/package.json` and its `package-lock.json` entry, and the `.pot` header. In `CHANGELOG.md` it turns **Unreleased** into the new version, dated today, and updates the links at the bottom. It only edits files, so review the diff and commit it yourself.
+- **Publishing:** push a tag that matches the version (`git tag v0.3.0`, then `git push origin v0.3.0`). The [Release workflow](.github/workflows/release.yml) checks that the tag matches both `style.css` headers, runs `npm ci`, lint and `npm run release`, and publishes a GitHub Release with both zips and that version's `CHANGELOG.md` section as its notes. Tags with a suffix (`v1.0.0-rc.1`) are published as pre-releases.
+
+To check a zip before you tag, install it on a test site from **Appearance → Themes → Add New → Upload Theme**.
 
 ## License
 

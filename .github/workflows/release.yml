@@ -1,0 +1,60 @@
+# Publishes a GitHub Release with both theme zips when a version tag is
+# pushed. Cut a release with:
+#
+#   npm run bump -- <major|minor|patch|x.y.z>   (then commit)
+#   git tag v<version>
+#   git push origin v<version>
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Check the tag matches the theme version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for theme in praxis praxis-child; do
+            found="$(sed -n 's/^[[:space:]]*Version:[[:space:]]*//p' "$theme/style.css" | tr -d '\r')"
+            if [ "$found" != "$version" ]; then
+              echo "::error file=$theme/style.css::Version is $found but the tag is $GITHUB_REF_NAME. Run npm run bump -- $version and tag again."
+              exit 1
+            fi
+          done
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run release
+
+      - name: Write the release notes from CHANGELOG.md
+        run: node bin/release-notes.mjs "$VERSION" > release-notes.md
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/praxis-$VERSION.zip" \
+            "dist/praxis-child-$VERSION.zip" \
+            --title "Praxis $VERSION" \
+            --notes-file release-notes.md \
+            --verify-tag $prerelease

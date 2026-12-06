@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Release tooling. `npm run release` builds the theme and writes installable `praxis-<version>.zip` and `praxis-child-<version>.zip` files to `dist/`, leaving out whatever each theme's `.distignore` lists. `npm run bump -- <major|minor|patch|x.y.z>` sets the version in both `style.css` headers, both `readme.txt` files, `package.json`, the `.pot` header and this changelog at once. Pushing a `v<version>` tag publishes a GitHub Release with both zips, through a new GitHub Actions workflow.
+- Theme screenshots (`screenshot.png`, 1200×900) for the parent and child themes.
+- Both `readme.txt` files now cover installation, an FAQ, and credits and licenses for the bundled fonts, images, screenshot and compiled scripts.
+
 - Appearance → Praxis now also lists the sample pages with a button to install or reset them (with a confirmation; same as `wp praxis starter-content --force`), shortcuts to the Site Editor's Styles, Templates, Patterns and Navigation, links to the docs and child theme guide, and the Praxis, child theme and WordPress versions. Each section keeps its own notices, and the Save button sits with the Block accents settings it saves.
 
 - Child theme guide (`praxis-child/README.md`) covering every way to override core and Praxis blocks, templates, parts and patterns, and the order they apply in. `praxis-child/examples/` has a switched-off example of each: restyled Button, Quote and Callout, a Soft button style, a Polaroid image style, a `single.html` with a Table of Contents, a Callout `render.php` with a visible label, and PHP and JS filter examples.

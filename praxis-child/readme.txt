@@ -1,4 +1,5 @@
 === Praxis Child ===
+Contributors: chrisschertenlieb
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -24,3 +25,25 @@ The examples/ folder holds a working example of each, switched off. README.md
 explains every mechanism and the order in which they apply.
 
 Requires the Praxis parent theme to be installed.
+
+== Installation ==
+
+1. Install the parent first: upload praxis-x.y.z.zip under
+   Appearance → Themes → Add New → Upload Theme (no need to activate it).
+2. Upload praxis-child-x.y.z.zip the same way and activate Praxis Child.
+
+== Changelog ==
+
+= 0.1.0 =
+* Initial starter child theme.
+
+Full release notes are in CHANGELOG.md: https://github.com/chris-schertenlieb/praxis-wp-theme/blob/main/CHANGELOG.md
+
+== Copyright ==
+
+Praxis Child WordPress Theme, (C) 2026 Chris Schertenlieb
+Praxis Child is distributed under the terms of the GNU GPL v2 or later.
+
+== Resources ==
+
+screenshot.png shows the Praxis Landing page pattern, (C) 2026 Chris Schertenlieb, CC0.

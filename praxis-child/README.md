@@ -93,7 +93,7 @@ Changing an attribute's default also changes existing blocks that never set it. 
 
 ### Your own `render.php`
 
-The Callout and Table of Contents are dynamic: their HTML is built by `render.php` on every page view. Copy `praxis/src/blocks/<name>/render.php` to `blocks/<name>/render.php` here and Praxis uses your copy instead. It gets the same `$attributes`, `$content` and `$block` variables. Saved content, block styles and the editor are unchanged, so you can switch back by deleting the file.
+The Callout and Table of Contents are dynamic: their HTML is built by `render.php` on every page view. Copy `praxis/src/blocks/<name>/render.php` (in an installed release zip, `praxis/build/blocks/<name>/render.php`) to `blocks/<name>/render.php` here and Praxis uses your copy instead. It gets the same `$attributes`, `$content` and `$block` variables. Saved content, block styles and the editor are unchanged, so you can switch back by deleting the file.
 
 After a Praxis update, compare your copy with the new `render.php` and carry over any fixes. For small changes, the `render_block_praxis/<name>` filter is easier to maintain. The `praxis_block_render_template` filter picks the file from a plugin instead.
 

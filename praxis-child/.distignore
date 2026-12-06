@@ -1,0 +1,7 @@
+# Files left out of the release zip (gitignore syntax, as read by
+# bin/zip.mjs and `wp dist-archive`). examples/ and README.md ship on
+# purpose: they're the child theme's documentation.
+.distignore
+node_modules/
+.DS_Store
+Thumbs.db

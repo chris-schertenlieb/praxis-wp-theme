@@ -9,9 +9,14 @@
 	"scripts": {
 		"build": "npm run build --workspace=praxis",
 		"start": "npm run start --workspace=praxis",
-		"lint": "npm run lint --workspace=praxis"
+		"lint": "npm run lint --workspace=praxis",
+		"zip": "node bin/zip.mjs",
+		"release": "npm run build && npm run zip",
+		"bump": "node bin/bump.mjs"
 	},
 	"devDependencies": {
+		"adm-zip": "^0.5.18",
+		"ignore": "^5.3.2",
 		"typescript": "^5.0.0"
 	},
 	"overrides": {

@@ -1,0 +1,11 @@
+# Files left out of the release zip (gitignore syntax, as read by
+# bin/zip.mjs and `wp dist-archive`). The zip ships the compiled build/,
+# not the sources it's built from.
+.distignore
+node_modules/
+src/
+package.json
+package-lock.json
+*.map
+.DS_Store
+Thumbs.db
