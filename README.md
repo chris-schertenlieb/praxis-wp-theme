@@ -177,6 +177,27 @@ Core blocks cover the rest. Accordion, Tabs, Icon and Time to Read (shown in the
 
 Blocks live in `praxis/src/blocks/<block-name>/` and are auto-registered from the compiled `praxis/build/blocks/` directory via a block manifest. Dynamic blocks render with a `render.php` next to their `block.json`. To add a block, create a new folder alongside `callout/` with a `block.json` and rebuild.
 
+## Search with Typesense
+
+Praxis doesn't ship its own search engine. For fast, typo-tolerant search with filters, install the free [Search with Typesense](https://wordpress.org/plugins/search-with-typesense/) plugin by CodeManas. Praxis detects it and fits it into the theme. Without the plugin, core search works as before.
+
+Setup, all in wp-admin under **Typesense**:
+
+1. **Settings:** enter your Typesense server's protocol, host and port, plus two API keys: the **admin key** and a **search-only key**. The search key is printed in every page, so never paste the admin key into the search-key field. Create a search-only key with the `documents:search` action in Typesense Cloud or the Typesense API.
+2. **Search config:** tick the post types to index. Praxis lists every public post type here, custom ones included. Then index each one. Taxonomies and custom fields of custom post types still need the plugin's own filters.
+3. Pick **Instant search** (a popup that opens when a Search block is clicked) or **Autocomplete** (suggestions under each Search block). **Appearance → Customize → Typesense Search** picks which post types the popup searches.
+
+What Praxis adjusts:
+
+- **Privacy:** the plugin indexes password-protected posts in full and keeps posts made private in the index, and anyone can query the index with the public search key. Praxis keeps password-protected, private and scheduled posts out of it, both on save and during bulk indexing (the settings screen and `wp typesense index`). If you indexed before activating Praxis, delete and re-index each post type once.
+- **Look:** the popup, instant search and autocomplete use the theme's palette, fonts and radii, so they follow Styles and every style variation (`praxis/assets/css/typesense.css`).
+- **Accessibility:** the popup is a modal dialog that keeps focus inside and returns it on close, and the filter panels' collapse buttons are named.
+- **Search results page:** the Search template's results area becomes the plugin's instant search, prefilled with the visitor's query, with post-type tabs, filters and sorting. Core's results stay inside `<noscript>`. The template marks that area with a Group with the `praxis-search` class: remove the class in the Site Editor (Advanced → Additional CSS class(es)) to keep core results, or use the `praxis_typesense_search_page` filter.
+
+Collection names are the post type slugs (`post`, `page`, …). If several sites share one Typesense server, give each its own server or cluster, or rename collections with the plugin's `cm_typesense_schema` filter.
+
+The code is `praxis/inc/typesense.php`. Each part uses the plugin's own filters or checks the plugin is set up first, so nothing runs without it.
+
 ## Child themes
 
 Build sites on **Praxis Child** (`praxis-child/`) rather than editing Praxis, so Praxis can be updated. The child can restyle any core or Praxis block, replace templates, parts and patterns, add block styles, and even replace a Praxis block's `render.php`, all without a build step. [praxis-child/README.md](praxis-child/README.md) explains each mechanism and the order in which they apply, and `praxis-child/examples/` has a working, switched-off example of each.
@@ -194,6 +215,7 @@ Filters:
 | `praxis_block_accents` | `bool` | Force block accents on or off, whatever the settings page says |
 | `praxis_accent_blocks` | `string[]` block names | Choose which blocks get the Accent color setting |
 | `praxis_header_overlay` | `'dark'`, `'light'` or `null`, plus the `WP_Post` (or `null`) | Force the overlay header on (`'dark'`: light text, `'light'`: dark text) or off (`null`) for a page view |
+| `praxis_typesense_search_page` | `bool` | Turn off Typesense instant search on the search results page (default: on when Search with Typesense is set up) |
 | `praxis_preload_fonts` | `string[]` font URLs | Change the preloaded fonts (empty array: no preloading) |
 | `praxis_block_metadata` | `array` block.json data, plus the block name | Change a Praxis block's supports or attributes before it's registered |
 | `praxis_block_render_template` | `string` path (`''` = the block's own), plus the block name | Render a dynamic Praxis block from another `render.php` (a child theme's `blocks/<name>/render.php` is picked up without it) |

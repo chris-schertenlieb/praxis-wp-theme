@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T04:54:49+00:00\n"
+"POT-Creation-Date: 2026-12-07T20:19:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
@@ -253,6 +253,22 @@ msgstr ""
 msgid "A site built with the Praxis block theme"
 msgstr ""
 
+#: inc/typesense.php:157
+#: inc/typesense.php:313
+#: patterns/404.php:26
+#: patterns/sidebar.php:14
+msgid "Search"
+msgstr ""
+
+#: inc/typesense.php:158
+msgid "Close search"
+msgstr ""
+
+#: inc/typesense.php:307
+#: patterns/sidebar.php:14
+msgid "Search…"
+msgstr ""
+
 #: patterns/404.php:3
 msgctxt "Pattern title"
 msgid "404"
@@ -273,11 +289,6 @@ msgstr ""
 
 #: patterns/404.php:23
 msgid "The page you were looking for has moved or no longer exists. Try a search, or head back home."
-msgstr ""
-
-#: patterns/404.php:26
-#: patterns/sidebar.php:14
-msgid "Search"
 msgstr ""
 
 #: patterns/404.php:26
@@ -1199,10 +1210,6 @@ msgstr ""
 #: patterns/sidebar.php:6
 msgctxt "Pattern description"
 msgid "Search, recent posts and topics, used by the sidebar template part."
-msgstr ""
-
-#: patterns/sidebar.php:14
-msgid "Search…"
 msgstr ""
 
 #: patterns/stats.php:3

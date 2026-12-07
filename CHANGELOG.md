@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Overlay header. A new **Header** section in Appearance → Praxis turns it on (off by default). On pages that open with a full-width Cover, or a full-width Group with a background color, gradient, image or the Inverse style, the header floats over that section, with light or dark text to match. The Sticky header fades into its solid bar as you scroll. Each page and post gets an **Overlay header** switch in a new Header panel in the editor, which also says why the header will or won't overlay. A Post types accordion on the settings page turns it off for whole post types. Filter: `praxis_header_overlay`.
 - **Hero** template for pages and posts: a full-width Cover with the featured image and the title, then the content.
 - The settings page's sections each save their own settings.
+- Support for the free Search with Typesense plugin (CodeManas). Password-protected, private and scheduled posts stay out of the search index, which the plugin's public search key would otherwise expose. Every public post type is offered for indexing, with no code needed. The popup, instant search and autocomplete use the theme's palette, fonts and radii in every style variation. The popup is an accessible modal dialog. The search results page becomes the plugin's instant search, keeping core results for visitors without JavaScript. Filter: `praxis_typesense_search_page`.
 
 ## [0.3.0] - 2026-12-05
 
