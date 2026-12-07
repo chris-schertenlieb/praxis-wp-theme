@@ -271,10 +271,56 @@ JS;
  */
 
 /**
- * Replaces the search template's results area (the Group with the
- * `praxis-search` class) with the plugin's instant search, prefilled with the
- * query. Core's results stay inside <noscript> for visitors without
- * JavaScript. Remove the class in the Site Editor, or return false from the
+ * Whether a parsed block is the search template's results area: a Group with
+ * the `praxis-search` class.
+ *
+ * @param array $block Parsed block.
+ * @return bool
+ */
+function praxis_typesense_is_search_area( $block ) {
+	return 'core/group' === $block['blockName']
+		&& false !== strpos( ' ' . ( $block['attrs']['className'] ?? '' ) . ' ', ' praxis-search ' );
+}
+
+/**
+ * Tracks where rendering is: inside the search area, and how deep inside
+ * Query blocks. render_block_data runs for a block before its inner blocks
+ * render and render_block after, so together they bracket the inner blocks.
+ *
+ * @param array $parsed_block Parsed block.
+ * @return array
+ */
+function praxis_typesense_enter_block( $parsed_block ) {
+	global $praxis_typesense_state;
+
+	if ( empty( $praxis_typesense_state['area'] ) && praxis_typesense_is_search_area( $parsed_block ) ) {
+		$praxis_typesense_state = array(
+			'area'  => is_search()
+				&& praxis_typesense_is_ready()
+				/**
+				 * Filters whether the search results page uses Typesense instant search.
+				 *
+				 * @param bool $enabled Default true when Search with Typesense is set up.
+				 */
+				&& apply_filters( 'praxis_typesense_search_page', true ),
+			'query' => 0,
+			'done'  => false,
+		);
+	} elseif ( ! empty( $praxis_typesense_state['area'] ) && 'core/query' === $parsed_block['blockName'] ) {
+		++$praxis_typesense_state['query'];
+	}
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'praxis_typesense_enter_block' );
+
+/**
+ * Turns the search results page into the plugin's instant search, prefilled
+ * with the query, while keeping the template's own blocks. Inside the Group
+ * with the `praxis-search` class, the first Query block (the results) becomes
+ * instant search, and the Search block (instant search brings its own box) is
+ * kept for visitors without JavaScript, like core's results. The Group, the
+ * Query Title and anything else in the template render as designed in the
+ * Site Editor. Remove the class there, or return false from the
  * `praxis_typesense_search_page` filter, to keep core search.
  *
  * @param string $block_content Rendered block.
@@ -282,37 +328,47 @@ JS;
  * @return string
  */
 function praxis_typesense_search_page( $block_content, $block ) {
-	static $done = false;
+	global $praxis_typesense_state;
 
-	if (
-		$done
-		|| 'core/group' !== $block['blockName']
-		|| ! is_search()
-		|| false === strpos( ' ' . ( $block['attrs']['className'] ?? '' ) . ' ', ' praxis-search ' )
-		|| ! praxis_typesense_is_ready()
-		/**
-		 * Filters whether the search results page uses Typesense instant search.
-		 *
-		 * @param bool $enabled Default true when Search with Typesense is set up.
-		 */
-		|| ! apply_filters( 'praxis_typesense_search_page', true )
-	) {
+	if ( empty( $praxis_typesense_state['area'] ) ) {
 		return $block_content;
 	}
-	$done = true;
+	$state = &$praxis_typesense_state;
 
-	$search = do_shortcode(
-		sprintf(
-			'[cm_typesense_search columns="1" per_page="10" pagination="show" filter="show" sortby="show" placeholder="%s"]',
-			esc_attr( __( 'Search…', 'praxis' ) )
-		)
-	);
+	if ( praxis_typesense_is_search_area( $block ) ) {
+		$done  = $state['done'];
+		$state = array();
+		if ( ! $done ) {
+			return $block_content;
+		}
+		$tags = new WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag() ) {
+			$tags->add_class( 'praxis-search--typesense' );
+		}
+		return $tags->get_updated_html();
+	}
 
-	return sprintf(
-		'<div class="wp-block-group alignwide praxis-search praxis-search--typesense"><h1 class="wp-block-query-title">%1$s</h1>%2$s<noscript>%3$s</noscript></div>',
-		esc_html__( 'Search', 'praxis' ),
-		$search,
-		$block_content
-	);
+	if ( 'core/query' === $block['blockName'] ) {
+		--$state['query'];
+		if ( $state['done'] || 0 !== $state['query'] ) {
+			return $block_content;
+		}
+		$state['done'] = true;
+
+		$search = do_shortcode(
+			sprintf(
+				'[cm_typesense_search columns="1" per_page="10" pagination="show" filter="show" sortby="show" placeholder="%s"]',
+				esc_attr( __( 'Search…', 'praxis' ) )
+			)
+		);
+		return $search . '<noscript>' . $block_content . '</noscript>';
+	}
+
+	// A Search block outside the results (one inside a Query is already in <noscript>).
+	if ( 'core/search' === $block['blockName'] && 0 === $state['query'] ) {
+		return '<noscript>' . $block_content . '</noscript>';
+	}
+
+	return $block_content;
 }
 add_filter( 'render_block', 'praxis_typesense_search_page', 20, 2 );

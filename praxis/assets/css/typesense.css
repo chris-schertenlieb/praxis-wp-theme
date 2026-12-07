@@ -270,11 +270,7 @@
 	color: var(--wp--preset--color--contrast);
 }
 
-/* Search page (.praxis-search--typesense, wide): give the results room. */
-.praxis-search--typesense .wp-block-query-title {
-	margin-block-end: var(--wp--preset--spacing--40);
-}
-
+/* Search page: the template's spacing decides the gap above the results. */
 .praxis-search--typesense .cmswt-InstantSearch {
 	margin-block-start: 0;
 }
