@@ -116,12 +116,12 @@ Page patterns appear in the **Choose a pattern** dialog when you add a new page.
 ### Styles used by the patterns
 
 - **Card** (Group, Column) and **Eyebrow** (Paragraph) block styles, defined as JSON in `praxis/styles/blocks/` so they can be restyled in **Styles → Blocks**.
-- **Checklist** block style for the List block.
-- Two optional CSS classes, added under **Advanced → Additional CSS class(es)**:
-  - `praxis-aurora` on a full-width Group: slowly drifting color glows and a faint grid. Pair it with the Inverse section style.
-  - `praxis-reveal` on a section: its contents fade and rise in as they scroll into view. This is pure CSS and only runs in browsers that support scroll-driven animations.
+- **Checklist** block style for the List block, and **Plain list** for Categories and Latest Posts (no bullets, tight spacing).
+- An **Effects** panel in the Styles tab of Groups and Columns:
+  - **Animate on scroll** (Groups and Columns): the contents fade and rise in as they scroll into view on the published site. This is pure CSS and only runs in browsers that support scroll-driven animations.
+  - **Aurora background** (Groups): slowly drifting color glows and a faint grid. Made for full-width sections with the Inverse section style.
 
-  Both stop moving for visitors who prefer reduced motion.
+  Both stop moving for visitors who prefer reduced motion. The switches add the `praxis-reveal` and `praxis-aurora` classes, so typing those under Advanced → Additional CSS class(es) still works.
 
 ## Theme settings & block accents
 

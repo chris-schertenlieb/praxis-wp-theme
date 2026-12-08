@@ -18,7 +18,7 @@
 		<!-- wp:heading {"level":2,"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em","fontWeight":"600"}},"textColor":"muted","fontSize":"x-small"} -->
 		<h2 class="wp-block-heading has-muted-color has-text-color has-x-small-font-size" style="font-weight:600;letter-spacing:0.12em;text-transform:uppercase"><?php esc_html_e( 'Recent posts', 'praxis' ); ?></h2>
 		<!-- /wp:heading -->
-		<!-- wp:latest-posts {"postsToShow":4,"displayPostDate":true,"className":"praxis-plain-list","fontSize":"small"} /-->
+		<!-- wp:latest-posts {"postsToShow":4,"displayPostDate":true,"className":"is-style-praxis-plain-list","fontSize":"small"} /-->
 	</div>
 	<!-- /wp:group -->
 
@@ -27,7 +27,7 @@
 		<!-- wp:heading {"level":2,"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.12em","fontWeight":"600"}},"textColor":"muted","fontSize":"x-small"} -->
 		<h2 class="wp-block-heading has-muted-color has-text-color has-x-small-font-size" style="font-weight:600;letter-spacing:0.12em;text-transform:uppercase"><?php esc_html_e( 'Topics', 'praxis' ); ?></h2>
 		<!-- /wp:heading -->
-		<!-- wp:categories {"showPostCounts":true,"className":"praxis-plain-list","fontSize":"small"} /-->
+		<!-- wp:categories {"showPostCounts":true,"className":"is-style-praxis-plain-list","fontSize":"small"} /-->
 	</div>
 	<!-- /wp:group -->
 </aside>

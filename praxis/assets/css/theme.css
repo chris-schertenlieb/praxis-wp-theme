@@ -75,9 +75,10 @@ html:has(.wp-site-blocks > header > .is-style-praxis-sticky) {
 }
 
 /*
- * Reveal on scroll: add the `praxis-reveal` class to a section (Advanced →
- * Additional CSS class) and its direct children fade and rise into view as
- * they enter the screen. Pure CSS (scroll-driven animations), front end only.
+ * Reveal on scroll: the "Animate on scroll" switch in the Effects panel of a
+ * Group or Columns (src/js/block-effects.js) adds the `praxis-reveal` class,
+ * and its direct children fade and rise into view as they enter the screen.
+ * Pure CSS (scroll-driven animations), front end only.
  * Browsers without support, and visitors who prefer reduced motion, see the
  * content straight away.
  */

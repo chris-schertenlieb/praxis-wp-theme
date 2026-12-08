@@ -1,22 +1,22 @@
 /*
- * Plain list: add the `praxis-plain-list` class (Advanced → Additional CSS
- * class) for no bullets and tight spacing, as in the footer and sidebar
- * patterns.
+ * "Plain list" block style (inc/blocks.php): no bullets and tight spacing,
+ * as in the footer and sidebar patterns. The `praxis-plain-list` class from
+ * earlier versions still works.
  */
-.wp-block-categories.praxis-plain-list {
+.wp-block-categories:is(.is-style-praxis-plain-list, .praxis-plain-list) {
 	padding-inline-start: 0;
 	list-style: none;
 }
 
-.wp-block-categories.praxis-plain-list li + li {
+.wp-block-categories:is(.is-style-praxis-plain-list, .praxis-plain-list) li + li {
 	margin-top: var(--wp--preset--spacing--20);
 }
 
-.wp-block-categories.praxis-plain-list a {
+.wp-block-categories:is(.is-style-praxis-plain-list, .praxis-plain-list) a {
 	text-decoration: none;
 }
 
-.wp-block-categories.praxis-plain-list a:hover,
-.wp-block-categories.praxis-plain-list a:focus-visible {
+.wp-block-categories:is(.is-style-praxis-plain-list, .praxis-plain-list) a:hover,
+.wp-block-categories:is(.is-style-praxis-plain-list, .praxis-plain-list) a:focus-visible {
 	text-decoration: underline;
 }

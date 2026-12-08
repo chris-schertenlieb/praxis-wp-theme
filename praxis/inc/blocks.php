@@ -138,8 +138,33 @@ function praxis_register_block_styles() {
 			'label' => __( 'Checklist', 'praxis' ),
 		)
 	);
+
+	register_block_style(
+		array( 'core/categories', 'core/latest-posts' ),
+		array(
+			'name'  => 'praxis-plain-list',
+			'label' => __( 'Plain list', 'praxis' ),
+		)
+	);
 }
 add_action( 'init', 'praxis_register_block_styles' );
+
+/**
+ * Adds the Effects panel (Animate on scroll, Aurora background) to Groups
+ * and Columns in the editor. See src/js/block-effects.js.
+ */
+function praxis_enqueue_block_effects() {
+	$asset_file = PRAXIS_DIR . '/build/js/block-effects.asset.php';
+	if ( ! file_exists( $asset_file ) ) {
+		return;
+	}
+
+	$asset = require $asset_file;
+
+	wp_enqueue_script( 'praxis-block-effects', PRAXIS_URI . '/build/js/block-effects.js', $asset['dependencies'], $asset['version'], true );
+	wp_set_script_translations( 'praxis-block-effects', 'praxis', PRAXIS_DIR . '/languages' );
+}
+add_action( 'enqueue_block_editor_assets', 'praxis_enqueue_block_effects' );
 
 /**
  * Adds a "Praxis" category to the block inserter.

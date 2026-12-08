@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The settings page's sections each save their own settings.
 - Support for the free Search with Typesense plugin (CodeManas). Password-protected, private and scheduled posts stay out of the search index, which the plugin's public search key would otherwise expose. Every public post type is offered for indexing, with no code needed. The popup, instant search and autocomplete use the theme's palette, fonts and radii in every style variation. The popup is an accessible modal dialog. The search results page becomes the plugin's instant search, keeping core results for visitors without JavaScript. Filter: `praxis_typesense_search_page`.
 - **Recommended plugins** section in Appearance → Praxis: a curated list of plugins for a new site, with each one's status and WordPress.org link. Tick the ones you want, and one click installs and activates them through core's plugins REST endpoint, which respects capabilities and `DISALLOW_FILE_MODS`. Filter: `praxis_recommended_plugins`.
+- **Effects** panel in the Styles tab of Groups and Columns, with **Animate on scroll** and (Groups only) **Aurora background** switches, so these effects no longer need class names typed under Advanced. Blocks that already have the `praxis-reveal` or `praxis-aurora` class show the switch on.
+- **Plain list** block style for Categories and Latest Posts, used by the footer and sidebar patterns. The `praxis-plain-list` class still works.
 
 ### Changed
 

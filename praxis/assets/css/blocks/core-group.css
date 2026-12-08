@@ -1,8 +1,8 @@
 /*
- * Aurora: add the `praxis-aurora` class to a full-width Group (Advanced →
- * Additional CSS class) for slowly drifting color glows and a faint grid
- * behind its content. Pair it with the Inverse section style. Motion stops
- * when the visitor prefers reduced motion.
+ * Aurora: the "Aurora background" switch in a Group's Effects panel (Styles
+ * tab; src/js/block-effects.js) adds the `praxis-aurora` class, for slowly
+ * drifting color glows and a faint grid behind its content. Pair it with the
+ * Inverse section style. Motion stops when the visitor prefers reduced motion.
  */
 .wp-block-group.praxis-aurora {
 	position: relative;
