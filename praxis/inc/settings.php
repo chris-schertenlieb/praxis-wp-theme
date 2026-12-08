@@ -150,9 +150,11 @@ add_action( 'admin_menu', 'praxis_add_settings_page' );
  * renders into it.
  */
 function praxis_render_settings_page() {
+	// The notice shows only if the settings app doesn't load (it replaces it).
 	printf(
-		'<div class="wrap"><h1>%s</h1><div id="praxis-settings"></div></div>',
-		esc_html__( 'Praxis', 'praxis' )
+		'<div class="wrap"><h1>%1$s</h1><div id="praxis-settings"><div class="notice notice-warning inline"><p>%2$s</p></div></div></div>',
+		esc_html__( 'Praxis', 'praxis' ),
+		esc_html__( 'The settings page could not load. If you installed Praxis from its source code, run npm run build in the theme folder, or install it from a release zip instead.', 'praxis' )
 	);
 }
 
@@ -260,17 +262,23 @@ function praxis_get_settings_links() {
 		),
 	);
 
+	// Docs for the installed version, not whatever is on main.
 	$repo = untrailingslashit( wp_get_theme( get_template() )->get( 'ThemeURI' ) );
+	$tree = $repo . '/blob/v' . PRAXIS_VERSION;
 	$docs = array();
 
 	if ( $repo ) {
 		$docs[] = array(
-			'label' => __( 'Praxis documentation', 'praxis' ),
-			'url'   => $repo . '#readme',
+			'label' => __( 'Designer guide', 'praxis' ),
+			'url'   => $tree . '/docs/designer-guide.md',
+		);
+		$docs[] = array(
+			'label' => __( 'Developer docs', 'praxis' ),
+			'url'   => $tree . '/README.md',
 		);
 		$docs[] = array(
 			'label' => __( 'Child theme guide', 'praxis' ),
-			'url'   => $repo . '/blob/main/praxis-child/README.md',
+			'url'   => $tree . '/praxis-child/README.md',
 		);
 	}
 
@@ -278,6 +286,50 @@ function praxis_get_settings_links() {
 		'siteEditor' => admin_url( 'site-editor.php' ),
 		'editor'     => $editor,
 		'docs'       => $docs,
+		'start'      => praxis_get_getting_started_steps(),
+	);
+}
+
+/**
+ * Returns the Getting started steps shown at the top of the settings page.
+ *
+ * @return array[] Each with a 'title', 'text' and optional 'url' and
+ *                 'linkLabel'.
+ */
+function praxis_get_getting_started_steps() {
+	return array(
+		array(
+			'title'     => __( 'Pick a look', 'praxis' ),
+			'text'      => __( 'Choose a style variation, then adjust the palette and fonts. Every page follows.', 'praxis' ),
+			'url'       => admin_url( 'site-editor.php?p=%2Fstyles' ),
+			'linkLabel' => __( 'Open Styles', 'praxis' ),
+		),
+		array(
+			'title'     => __( 'Choose a header and footer', 'praxis' ),
+			'text'      => __( 'In a template, select the header or footer and choose Replace in its toolbar to try the other designs.', 'praxis' ),
+			'url'       => admin_url( 'site-editor.php?p=%2Fpattern&postType=wp_template_part' ),
+			'linkLabel' => __( 'Open template parts', 'praxis' ),
+		),
+		array(
+			'title'     => __( 'Make the pages yours', 'praxis' ),
+			'text'      => __( 'The sample pages are built from patterns: change the words and images, or start a new page from a page pattern.', 'praxis' ),
+			'url'       => admin_url( 'edit.php?post_type=page' ),
+			'linkLabel' => __( 'Open Pages', 'praxis' ),
+		),
+		array(
+			'title' => __( 'Style sections and blocks', 'praxis' ),
+			'text'  => __( 'Select a block and open the Styles tab: section styles like Inverse recolor whole bands, and Groups have Effects such as Animate on scroll.', 'praxis' ),
+		),
+		array(
+			'title'     => __( 'Set up the menus', 'praxis' ),
+			'text'      => __( 'Edit the Primary and Footer menus that the header and footer use.', 'praxis' ),
+			'url'       => admin_url( 'site-editor.php?p=%2Fnavigation' ),
+			'linkLabel' => __( 'Open Navigation', 'praxis' ),
+		),
+		array(
+			'title' => __( 'Add the plugins you need', 'praxis' ),
+			'text'  => __( 'Install any of the recommended plugins below in one click.', 'praxis' ),
+		),
 	);
 }
 

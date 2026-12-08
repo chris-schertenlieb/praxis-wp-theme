@@ -24,7 +24,7 @@ function praxis_register_pattern_categories() {
 		'praxis-features'     => array( __( 'Praxis: Features', 'praxis' ), __( 'Feature grids, media and text, and block showcases.', 'praxis' ) ),
 		'praxis-social-proof' => array( __( 'Praxis: Social proof', 'praxis' ), __( 'Testimonials, logos and stats.', 'praxis' ) ),
 		'praxis-pricing'      => array( __( 'Praxis: Pricing', 'praxis' ), __( 'Pricing tables and plans.', 'praxis' ) ),
-		'praxis-faq'          => array( __( 'Praxis: FAQ', 'praxis' ), __( 'Frequently asked questions built with the Details block.', 'praxis' ) ),
+		'praxis-faq'          => array( __( 'Praxis: FAQ', 'praxis' ), __( 'Frequently asked questions built with the Accordion block.', 'praxis' ) ),
 		'praxis-team'         => array( __( 'Praxis: Team', 'praxis' ), __( 'Team members and bios.', 'praxis' ) ),
 		'praxis-contact'      => array( __( 'Praxis: Contact', 'praxis' ), __( 'Contact details and ways to get in touch.', 'praxis' ) ),
 		'praxis-cta'          => array( __( 'Praxis: Calls to action', 'praxis' ), __( 'Sections that ask the reader to take the next step.', 'praxis' ) ),

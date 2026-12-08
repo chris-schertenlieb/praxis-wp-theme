@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PRAXIS_VERSION', wp_get_theme( 'praxis' )->get( 'Version' ) );
+define( 'PRAXIS_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
 define( 'PRAXIS_DIR', get_template_directory() );
 define( 'PRAXIS_URI', get_template_directory_uri() );
 

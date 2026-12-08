@@ -2,11 +2,15 @@
 
 Open source WordPress block theme. Built entirely on Gutenberg (Full Site Editing) with a set of custom blocks.
 
+**Designing a site with Praxis?** Read the [designer guide](docs/designer-guide.md): it covers everything you can change in wp-admin, with no code. This README is for developers.
+
 ## Repository layout
 
 ```
 praxis/         Parent block theme (templates, theme.json, custom blocks)
 praxis-child/   Starter child theme for site-specific customisation
+docs/           Designer guide
+tests/php/      PHP unit tests
 ```
 
 ## Requirements
@@ -68,7 +72,7 @@ To make your own, go to **Appearance → Editor → Patterns → Template Parts 
 Besides the default templates, pages and posts can pick one of these in the editor's **Template** panel:
 
 - **Page (No Title)**: the default page without its title.
-- **Hero**: opens with a full-width Cover showing the featured image (a plain dark band without one) and the title, then the content. Made for the overlay header.
+- **Hero**: opens with a full-width Cover showing the featured image (a solid band in the palette's Contrast color without one) and the title, then the content. Made for the overlay header.
 - **Landing (No Header or Footer)**: just the content, for pages that bring their own hero and call to action.
 - **Wide**: the content column widens to the theme's wide size.
 - **With Sidebar**: content beside a sidebar (search, recent posts, topics). The sidebar is its own template part, so it can be edited in the Site Editor.
@@ -126,13 +130,14 @@ Page patterns appear in the **Choose a pattern** dialog when you add a new page.
 
 ## Theme settings & block accents
 
-**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has six sections:
+**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has seven sections:
 
+- **Getting started:** six short steps for a new site, with links, and a link to the [designer guide](docs/designer-guide.md).
 - **Block accents:** see below.
 - **Header:** the overlay header, see below.
 - **Sample content:** lists the sample pages that still exist, with view and edit links, and has a button to install or reset them. Resetting does the same as `wp praxis starter-content --force`: the sample pages and menus go back to the theme's current patterns (edits to them are lost), missing ones are recreated and Home becomes the front page. Nothing else on the site changes. It asks for confirmation first.
 - **Recommended plugins:** see below.
-- **Site Editor and docs:** shortcuts to Styles, Templates, Patterns and Navigation, plus links to this README and the [child theme guide](praxis-child/README.md).
+- **Site Editor and docs:** shortcuts to Styles, Templates, Patterns and Navigation, plus links to the designer guide, this README and the [child theme guide](praxis-child/README.md), all for the installed version's tag.
 - **Versions:** Praxis, the active child theme (if any) and WordPress.
 
 ### Block accents

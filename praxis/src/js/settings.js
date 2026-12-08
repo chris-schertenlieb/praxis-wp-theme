@@ -861,6 +861,56 @@ function RecommendedPlugins() {
 	);
 }
 
+function GettingStarted() {
+	const { start = [], docs = [] } = links;
+	const guide = docs[ 0 ];
+
+	if ( ! start.length ) {
+		return null;
+	}
+
+	return (
+		<Card>
+			<CardTitle>{ __( 'Getting started', 'praxis' ) }</CardTitle>
+			<CardBody>
+				<ol style={ { margin: '0 0 0 1.25rem', padding: 0 } }>
+					{ start.map( ( step ) => (
+						<li
+							key={ step.title }
+							style={ { marginBottom: '0.75rem' } }
+						>
+							<strong>{ step.title }</strong>
+							<br />
+							{ step.text }
+							{ step.url && (
+								<>
+									{ ' ' }
+									<a href={ step.url }>{ step.linkLabel }</a>
+								</>
+							) }
+						</li>
+					) ) }
+				</ol>
+				{ guide && (
+					<p style={ { marginBottom: 0 } }>
+						<a
+							href={ guide.url }
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{ __( 'Read the designer guide', 'praxis' ) }
+							<span aria-hidden="true"> ↗</span>
+							<VisuallyHidden as="span">
+								{ __( '(opens in a new tab)', 'praxis' ) }
+							</VisuallyHidden>
+						</a>
+					</p>
+				) }
+			</CardBody>
+		</Card>
+	);
+}
+
 function Links() {
 	const { siteEditor, editor = [], docs = [] } = links;
 
@@ -986,6 +1036,7 @@ function SettingsPage() {
 				marginTop: '1rem',
 			} }
 		>
+			<GettingStarted />
 			<BlockAccents { ...cardProps } />
 			<HeaderSettings { ...cardProps } />
 			<SampleContent />

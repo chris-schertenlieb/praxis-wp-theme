@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Recommended plugins** section in Appearance → Praxis: a curated list of plugins for a new site, with each one's status and WordPress.org link. Tick the ones you want, and one click installs and activates them through core's plugins REST endpoint, which respects capabilities and `DISALLOW_FILE_MODS`. Filter: `praxis_recommended_plugins`.
 - **Effects** panel in the Styles tab of Groups and Columns, with **Animate on scroll** and (Groups only) **Aurora background** switches, so these effects no longer need class names typed under Advanced. Blocks that already have the `praxis-reveal` or `praxis-aurora` class show the switch on.
 - **Plain list** block style for Categories and Latest Posts, used by the footer and sidebar patterns. The `praxis-plain-list` class still works.
+- **Designer guide** (`docs/designer-guide.md`) covering everything that can be changed in wp-admin, with no code: style variations and the palette, header and footer designs, the overlay header, pages and patterns, section and block styles, effects, accents, the Praxis blocks and plugins.
+- **Getting started** section at the top of Appearance → Praxis: six short steps for a new site, with links to Styles, template parts, Pages and Navigation, and to the designer guide.
 - CI workflow (`.github/workflows/ci.yml`) that lints and builds the JS and CSS, lints the PHP and runs the unit tests on every push to `main` or a `feature/*` branch and on pull requests.
 - PHP unit tests (`composer test`, PHPUnit with Brain Monkey, no WordPress install needed) for overlay header hero detection, heading ids and the Table of Contents list, and settings sanitization.
 
@@ -40,6 +42,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The Search with Typesense integration checks for the plugin's settings methods, not just its class, so a plugin update that renames them turns the integration off instead of breaking search pages. Its popup and filter-panel scripts are now built and linted files (`src/js/typesense-popup.js`, `typesense-facets.js`) instead of inline PHP strings, and still load only where the plugin uses its own scripts.
 - Translated attributes in the 404, Sidebar and Post navigation patterns are encoded properly, so a translation with quotes or other special characters can't break the block.
 - `inc/plugins.php` and `inc/typesense.php` can no longer be loaded directly.
+- The settings page's documentation links point at the installed version's tag instead of `main`, so they never describe unreleased features, and include the new designer guide.
+- The settings page shows a notice instead of a blank page when its JavaScript build is missing.
+- The theme version is read from the active parent theme's folder, so a renamed Praxis folder keeps its asset cache-busting.
+- The FAQ pattern category says it uses the Accordion block, the coding standards check targets WordPress 6.9, and the theme's tags list RTL support, style variations and template editing.
 
 ## [0.3.0] - 2026-12-05
 
