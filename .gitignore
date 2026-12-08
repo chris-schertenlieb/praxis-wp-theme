@@ -27,3 +27,6 @@ Thumbs.db
 
 # Release output (`npm run zip`)
 dist/
+
+# PHPUnit
+.phpunit.result.cache
