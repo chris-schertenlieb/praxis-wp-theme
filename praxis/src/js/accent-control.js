@@ -4,7 +4,11 @@
  * The choice is saved as the `praxisAccent` attribute (a palette slug) in
  * the block comment only. inc/accents.php applies it when the block
  * renders, and here it's applied to the block in the editor canvas, so the
- * saved markup never changes. Loaded only while accents are on.
+ * saved markup never changes.
+ *
+ * Always loaded, so the attribute is registered and the editor keeps each
+ * block's choice while accents are off. The panel and the canvas preview
+ * only appear while accents are on.
  */
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
@@ -12,7 +16,11 @@ import { InspectorControls, useSettings } from '@wordpress/block-editor';
 import { ColorPalette, PanelBody } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
-const { blocks = [], defaultAccent = 'primary' } = window.praxisAccents || {};
+const {
+	blocks = [],
+	defaultAccent = 'primary',
+	enabled = false,
+} = window.praxisAccents || {};
 
 const isSupported = ( name ) => blocks.includes( name );
 
@@ -131,7 +139,9 @@ const withAccentControl = createHigherOrderComponent(
 	'withPraxisAccentControl'
 );
 
-addFilter( 'editor.BlockEdit', 'praxis/accent/control', withAccentControl );
+if ( enabled ) {
+	addFilter( 'editor.BlockEdit', 'praxis/accent/control', withAccentControl );
+}
 
 const withAccentStyle = createHigherOrderComponent(
 	( BlockListBlock ) => ( props ) => {
@@ -162,4 +172,10 @@ const withAccentStyle = createHigherOrderComponent(
 	'withPraxisAccentStyle'
 );
 
-addFilter( 'editor.BlockListBlock', 'praxis/accent/style', withAccentStyle );
+if ( enabled ) {
+	addFilter(
+		'editor.BlockListBlock',
+		'praxis/accent/style',
+		withAccentStyle
+	);
+}

@@ -153,10 +153,15 @@ add_action( 'enqueue_block_assets', 'praxis_enqueue_accents' );
 
 /**
  * Adds the "Accent color" control to the block editor.
+ *
+ * Loaded even while accents are off: the script also registers the
+ * `praxisAccent` attribute, and without it the editor would drop each
+ * block's choice the next time the post is saved. It only shows the
+ * control while accents are on.
  */
 function praxis_enqueue_accent_control() {
 	$asset_file = PRAXIS_DIR . '/build/js/accent-control.asset.php';
-	if ( ! praxis_accents_enabled() || ! file_exists( $asset_file ) ) {
+	if ( ! file_exists( $asset_file ) ) {
 		return;
 	}
 
@@ -170,6 +175,7 @@ function praxis_enqueue_accent_control() {
 			array(
 				'blocks'        => praxis_accent_blocks(),
 				'defaultAccent' => sanitize_key( praxis_get_setting( 'accentColor' ) ),
+				'enabled'       => praxis_accents_enabled(),
 			)
 		) . ';',
 		'before'
