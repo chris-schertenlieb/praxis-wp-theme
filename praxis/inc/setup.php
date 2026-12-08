@@ -17,22 +17,35 @@ function praxis_setup() {
 
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/editor.css' );
+	// Element styles (form fields, buttons) look the same in the editor canvas.
+	add_editor_style( 'assets/css/elements.css' );
 }
 add_action( 'after_setup_theme', 'praxis_setup' );
 
 /**
  * Enqueues front-end styles.
  *
- * The `path` lets WordPress print the stylesheet inline in the head, as it
- * does for block styles, instead of loading it as a render-blocking file
+ * The elements stylesheet is also an editor style (above). theme.css is
+ * page layout that only applies on the front end. Rules for a single block live in
+ * assets/css/blocks/ (see praxis_enqueue_block_styles()).
+ *
+ * The `path` lets WordPress print the stylesheets inline in the head, as it
+ * does for block styles, instead of loading them as render-blocking files
  * (see wp_maybe_inline_styles() and the styles_inline_size_limit filter).
  */
 function praxis_enqueue_styles() {
 	wp_enqueue_style(
+		'praxis-elements',
+		PRAXIS_URI . '/assets/css/elements.css',
+		array(),
+		PRAXIS_VERSION
+	);
+	wp_style_add_data( 'praxis-elements', 'path', PRAXIS_DIR . '/assets/css/elements.css' );
+
+	wp_enqueue_style(
 		'praxis-style',
 		PRAXIS_URI . '/assets/css/theme.css',
-		array(),
+		array( 'praxis-elements' ),
 		PRAXIS_VERSION
 	);
 	wp_style_add_data( 'praxis-style', 'path', PRAXIS_DIR . '/assets/css/theme.css' );

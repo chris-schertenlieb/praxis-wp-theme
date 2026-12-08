@@ -59,3 +59,34 @@
 		animation: none;
 	}
 }
+
+/*
+ * "Sticky header" block style (registered in inc/blocks.php): the frosted
+ * bar. The background lives on a pseudo-element because backdrop-filter on
+ * the group itself would trap the fixed-position mobile navigation overlay
+ * inside the header. What makes the header stick is in assets/css/theme.css.
+ */
+.is-style-praxis-sticky {
+	position: relative;
+	isolation: isolate;
+}
+
+.is-style-praxis-sticky::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: color-mix(in srgb, var(--wp--preset--color--base) 82%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast) 8%, transparent);
+	-webkit-backdrop-filter: saturate(180%) blur(12px);
+	backdrop-filter: saturate(180%) blur(12px);
+}
+
+/* Centered header: title and menu button side by side on small screens. */
+@media (max-width: 599px) {
+
+	.wp-block-group.praxis-header-centered {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+}

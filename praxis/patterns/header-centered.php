@@ -7,7 +7,7 @@
  * Description: Sticky header with the logo and site title centered above the primary navigation.
  *
  * On small screens the title and menu button sit side by side (see the
- * .praxis-header-centered rule in assets/css/theme.css).
+ * .praxis-header-centered rule in assets/css/blocks/core-group.css).
  *
  * @package Praxis
  */

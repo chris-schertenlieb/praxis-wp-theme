@@ -110,8 +110,8 @@ add_filter( 'block_type_metadata_settings', 'praxis_block_render_template', 10, 
 /**
  * Registers block styles for core blocks.
  *
- * Their CSS lives in assets/css/theme.css, or in assets/css/blocks/ when it
- * should also load in the editor. Block styles that theme.json can express
+ * Their CSS lives in assets/css/blocks/, so it loads only on pages that use
+ * the block, and in the editor. Block styles that theme.json can express
  * (Card, Eyebrow, Inverse) are JSON files in styles/ instead.
  */
 function praxis_register_block_styles() {

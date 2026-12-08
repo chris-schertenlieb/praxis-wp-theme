@@ -1,0 +1,37 @@
+/*
+ * Element styles theme.json can't express, loaded on the front end and in
+ * the editor canvas (inc/setup.php) so both look the same.
+ */
+
+/*
+ * Form fields use the palette instead of the browser's white boxes, so they
+ * stay readable in every style variation, Dark included. Blocks that style
+ * their own fields (Search, the comment form) keep their borders.
+ */
+:where(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="range"], [type="color"], [type="file"], [type="image"]), select, textarea) {
+	border: 1px solid var(--wp--preset--color--muted);
+	border-radius: var(--wp--preset--border-radius--sm);
+	background-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+:where(input, textarea)::placeholder {
+	color: var(--wp--preset--color--muted);
+	opacity: 1;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+	color: inherit;
+	accent-color: var(--wp--preset--color--primary);
+}
+
+.wp-element-button {
+	transition: background-color var(--wp--custom--transition--duration) var(--wp--custom--transition--easing), color var(--wp--custom--transition--duration) var(--wp--custom--transition--easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-element-button {
+		transition: none;
+	}
+}

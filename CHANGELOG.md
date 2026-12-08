@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Support for the free Search with Typesense plugin (CodeManas). Password-protected, private and scheduled posts stay out of the search index, which the plugin's public search key would otherwise expose. Every public post type is offered for indexing, with no code needed. The popup, instant search and autocomplete use the theme's palette, fonts and radii in every style variation. The popup is an accessible modal dialog. The search results page becomes the plugin's instant search, keeping core results for visitors without JavaScript. Filter: `praxis_typesense_search_page`.
 - **Recommended plugins** section in Appearance → Praxis: a curated list of plugins for a new site, with each one's status and WordPress.org link. Tick the ones you want, and one click installs and activates them through core's plugins REST endpoint, which respects capabilities and `DISALLOW_FILE_MODS`. Filter: `praxis_recommended_plugins`.
 
+### Changed
+
+- The editor now looks like the front end for the Sticky header's frosted bar, the header navigation's underline and mobile menu, the Pills tags, plain footer and sidebar lists, the centered header on small screens, the Hero template's solid band, and form fields. Their rules moved from `theme.css` (front end only) into per-block stylesheets in `assets/css/blocks/` and a new `assets/css/elements.css`, which load in the editor too. `theme.css` keeps only front-end page layout. The empty `editor.css` is gone.
+
 ### Fixed
 
 - Per-block accent colors are no longer lost when a post is edited and saved while block accents are turned off. The editor script that registers the `praxisAccent` attribute now always loads, and only shows the Accent color control while accents are on.

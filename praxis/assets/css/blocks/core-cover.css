@@ -1,0 +1,4 @@
+/* Hero template: without a featured image, the cover is a solid dark band. */
+.wp-block-cover.praxis-hero:not(:has(> .wp-block-cover__image-background)) > .wp-block-cover__background {
+	opacity: 1;
+}
