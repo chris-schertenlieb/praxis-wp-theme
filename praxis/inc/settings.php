@@ -31,6 +31,8 @@ function praxis_default_settings() {
 		'headerOverlay'         => false,
 		// Post types left out; anything not listed (new ones included) is on.
 		'headerOverlayExcluded' => array(),
+		// How strongly the overlay header's scrim shades the hero behind it.
+		'headerScrim'           => 'normal',
 	);
 }
 
@@ -71,6 +73,10 @@ function praxis_register_settings() {
 							'type'  => 'array',
 							'items' => array( 'type' => 'string' ),
 						),
+						'headerScrim'           => array(
+							'type' => 'string',
+							'enum' => array_keys( praxis_overlay_scrim_strengths() ),
+						),
 					),
 				),
 			),
@@ -100,11 +106,17 @@ function praxis_sanitize_settings( $value ) {
 	$excluded = isset( $value['headerOverlayExcluded'] ) ? array_map( 'sanitize_key', (array) $value['headerOverlayExcluded'] ) : array();
 	$excluded = array_values( array_intersect( array_unique( $excluded ), array_keys( praxis_overlay_public_post_types() ) ) );
 
+	$scrim = isset( $value['headerScrim'] ) ? sanitize_key( $value['headerScrim'] ) : '';
+	if ( ! array_key_exists( $scrim, praxis_overlay_scrim_strengths() ) ) {
+		$scrim = $defaults['headerScrim'];
+	}
+
 	return array(
 		'blockAccents'          => isset( $value['blockAccents'] ) ? (bool) $value['blockAccents'] : $defaults['blockAccents'],
 		'accentColor'           => $accent,
 		'headerOverlay'         => isset( $value['headerOverlay'] ) ? (bool) $value['headerOverlay'] : $defaults['headerOverlay'],
 		'headerOverlayExcluded' => $excluded,
+		'headerScrim'           => $scrim,
 	);
 }
 

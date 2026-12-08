@@ -17,6 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - The editor now looks like the front end for the Sticky header's frosted bar, the header navigation's underline and mobile menu, the Pills tags, plain footer and sidebar lists, the centered header on small screens, the Hero template's solid band, and form fields. Their rules moved from `theme.css` (front end only) into per-block stylesheets in `assets/css/blocks/` and a new `assets/css/elements.css`, which load in the editor too. `theme.css` keeps only front-end page layout. The empty `editor.css` is gone.
+- Design values that were fixed in code now come from Styles or settings:
+  - The palette has **Info**, **Warning** and **Success** colors, in every style variation, which the Callout's Tip, Warning and Success types use. Edit them in Styles → Colors → Palette. `settings.custom.callout` now points at them.
+  - The overlay header's text, button and scrim colors follow the palette's Base and Contrast (swapped when Base is the dark one, as in Dark) instead of fixed white and near-black. A new **Scrim** setting under Appearance → Praxis → Header sets its strength.
+  - The Hero template's overlay uses the Contrast color, with Base text, so it follows every style variation.
+  - Pill-shaped buttons, badges and avatars in patterns use the Pill radius preset instead of `999px`.
+  - With Search with Typesense, the search results page takes its results per page and columns from the template's Query Loop instead of fixed values.
 
 ### Fixed
 

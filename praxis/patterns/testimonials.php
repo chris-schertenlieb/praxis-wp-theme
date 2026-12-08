@@ -44,8 +44,8 @@ $praxis_testimonials = array(
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 			<div class="wp-block-group">
-				<!-- wp:image {"width":"48px","sizeSlug":"full","linkDestination":"none","style":{"border":{"radius":"999px"}}} -->
-				<figure class="wp-block-image size-full is-resized has-custom-border"><img src="<?php echo esc_url( praxis_image_url( 'avatar-placeholder.svg' ) ); ?>" alt="" style="border-radius:999px;width:48px;height:auto"/></figure>
+				<!-- wp:image {"width":"48px","sizeSlug":"full","linkDestination":"none","style":{"border":{"radius":"var:preset|border-radius|full"}}} -->
+				<figure class="wp-block-image size-full is-resized has-custom-border"><img src="<?php echo esc_url( praxis_image_url( 'avatar-placeholder.svg' ) ); ?>" alt="" style="border-radius:var(--wp--preset--border-radius--full);width:48px;height:auto"/></figure>
 				<!-- /wp:image -->
 
 				<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical"}} -->

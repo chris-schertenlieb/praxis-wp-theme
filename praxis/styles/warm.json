@@ -15,7 +15,10 @@
 				{ "slug": "muted", "name": "Muted", "color": "#675d53" },
 				{ "slug": "contrast", "name": "Contrast", "color": "#211c17" },
 				{ "slug": "primary", "name": "Primary", "color": "#a8401b" },
-				{ "slug": "accent", "name": "Accent", "color": "#2f5d50" }
+				{ "slug": "accent", "name": "Accent", "color": "#2f5d50" },
+				{ "slug": "info", "name": "Info", "color": "#1d4ed8" },
+				{ "slug": "warning", "name": "Warning", "color": "#b45309" },
+				{ "slug": "success", "name": "Success", "color": "#15803d" }
 			]
 		},
 		"typography": {

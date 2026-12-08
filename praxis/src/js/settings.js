@@ -21,6 +21,7 @@ import {
 	Modal,
 	Notice,
 	PanelBody,
+	SelectControl,
 	Spinner,
 	ToggleControl,
 	VisuallyHidden,
@@ -251,7 +252,7 @@ function HeaderSettings( props ) {
 		<SettingsCard
 			{ ...props }
 			title={ __( 'Header', 'praxis' ) }
-			keys={ [ 'headerOverlay', 'headerOverlayExcluded' ] }
+			keys={ [ 'headerOverlay', 'headerOverlayExcluded', 'headerScrim' ] }
 		>
 			{ ( settings, update ) => {
 				const excluded = settings.headerOverlayExcluded || [];
@@ -273,6 +274,42 @@ function HeaderSettings( props ) {
 								update( { headerOverlay } )
 							}
 						/>
+
+						{ settings.headerOverlay && (
+							<div style={ { marginTop: '1.5rem' } }>
+								<SelectControl
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+									label={ __( 'Scrim', 'praxis' ) }
+									help={ __(
+										'A soft shade behind the header that keeps its text readable over busy images. Its color follows the palette.',
+										'praxis'
+									) }
+									value={ settings.headerScrim || 'normal' }
+									options={ [
+										{
+											value: 'none',
+											label: __( 'None', 'praxis' ),
+										},
+										{
+											value: 'light',
+											label: __( 'Light', 'praxis' ),
+										},
+										{
+											value: 'normal',
+											label: __( 'Normal', 'praxis' ),
+										},
+										{
+											value: 'strong',
+											label: __( 'Strong', 'praxis' ),
+										},
+									] }
+									onChange={ ( headerScrim ) =>
+										update( { headerScrim } )
+									}
+								/>
+							</div>
+						) }
 
 						{ settings.headerOverlay && postTypes.length > 0 && (
 							<div style={ { marginTop: '1.5rem' } }>

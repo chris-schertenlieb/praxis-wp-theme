@@ -328,6 +328,57 @@ function praxis_overlay_body_class( $classes ) {
 add_filter( 'body_class', 'praxis_overlay_body_class' );
 
 /**
+ * Returns the Scrim setting's choices and how strongly each shades the hero
+ * behind the overlay header (1 is the theme's normal scrim).
+ *
+ * @return array<string, string> Choice => CSS multiplier.
+ */
+function praxis_overlay_scrim_strengths() {
+	return array(
+		'none'   => '0',
+		'light'  => '0.5',
+		'normal' => '1',
+		'strong' => '1.6',
+	);
+}
+
+/**
+ * Gives the overlay header its colors from the palette.
+ *
+ * Header text on a dark hero uses the lighter of Base and Contrast, and on a
+ * light hero the darker, so the overlay follows the palette, style
+ * variations (Dark swaps them) and colors edited in Styles. Also passes the
+ * Scrim setting to assets/css/theme.css.
+ *
+ * Block themes render the template before wp_head(), so the tone is known
+ * by the time styles are enqueued.
+ */
+function praxis_overlay_inline_style() {
+	if ( ! praxis_overlay_current_tone() ) {
+		return;
+	}
+
+	$base     = praxis_overlay_resolve_color( 'base' );
+	$contrast = praxis_overlay_resolve_color( 'contrast' );
+	$swap     = $base && $contrast && praxis_overlay_is_dark( $base ) && ! praxis_overlay_is_dark( $contrast );
+
+	$strengths = praxis_overlay_scrim_strengths();
+	$scrim     = praxis_get_setting( 'headerScrim' );
+	$scrim     = isset( $strengths[ $scrim ] ) ? $strengths[ $scrim ] : $strengths['normal'];
+
+	wp_add_inline_style(
+		'praxis-style',
+		sprintf(
+			'.has-overlay-header{--praxis-header-light:var(--wp--preset--color--%1$s);--praxis-header-dark:var(--wp--preset--color--%2$s);--praxis-header-scrim-strength:%3$s;}',
+			$swap ? 'contrast' : 'base',
+			$swap ? 'base' : 'contrast',
+			$scrim
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'praxis_overlay_inline_style', 20 );
+
+/**
  * Returns what each template opens with, for the editor's hint.
  *
  * @return array Keyed by template slug, each a praxis_overlay_scan() result.

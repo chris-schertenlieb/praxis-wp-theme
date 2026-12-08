@@ -1,6 +1,6 @@
 // Front-end and editor styles.
-// Each type sets an accent color (settings.custom.callout in theme.json, so
-// style variations can retune them; Note also follows block accents) and
+// Each type sets an accent color (the Info, Warning and Success palette
+// colors, editable in Styles; Note uses Primary and follows block accents) and
 // an icon, drawn as a CSS mask so it takes the accent color. The defaults
 // sit in :where() so the block's own color, border and spacing settings
 // always win.

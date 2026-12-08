@@ -19,8 +19,8 @@
 <div class="wp-block-group alignfull is-style-section-inverse praxis-aurora" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 	<div class="wp-block-group">
-		<!-- wp:group {"style":{"border":{"radius":"999px","width":"1px","style":"solid","color":"color-mix(in srgb, currentColor 28%, transparent)"},"spacing":{"padding":{"top":"0.4em","bottom":"0.4em","left":"1.1em","right":"1.1em"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
-		<div class="wp-block-group has-border-color" style="border-color:color-mix(in srgb, currentColor 28%, transparent);border-style:solid;border-width:1px;border-radius:999px;padding-top:0.4em;padding-right:1.1em;padding-bottom:0.4em;padding-left:1.1em">
+		<!-- wp:group {"style":{"border":{"radius":"var:preset|border-radius|full","width":"1px","style":"solid","color":"color-mix(in srgb, currentColor 28%, transparent)"},"spacing":{"padding":{"top":"0.4em","bottom":"0.4em","left":"1.1em","right":"1.1em"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
+		<div class="wp-block-group has-border-color" style="border-color:color-mix(in srgb, currentColor 28%, transparent);border-style:solid;border-width:1px;border-radius:var(--wp--preset--border-radius--full);padding-top:0.4em;padding-right:1.1em;padding-bottom:0.4em;padding-left:1.1em">
 			<!-- wp:paragraph {"style":{"typography":{"fontWeight":"500"}},"fontSize":"x-small"} -->
 			<p class="has-x-small-font-size" style="font-weight:500"><?php esc_html_e( '✦ Free, open source and built for the Site Editor', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
@@ -37,12 +37,12 @@
 
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--30)">
-			<!-- wp:button {"style":{"border":{"radius":"999px"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#features" style="border-radius:999px;padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Explore the theme', 'praxis' ); ?></a></div>
+			<!-- wp:button {"style":{"border":{"radius":"var:preset|border-radius|full"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#features" style="border-radius:var(--wp--preset--border-radius--full);padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Explore the theme', 'praxis' ); ?></a></div>
 			<!-- /wp:button -->
 
-			<!-- wp:button {"className":"is-style-outline","style":{"border":{"radius":"999px"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
-			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'contact' ) ); ?>" style="border-radius:999px;padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Get in touch', 'praxis' ); ?></a></div>
+			<!-- wp:button {"className":"is-style-outline","style":{"border":{"radius":"var:preset|border-radius|full"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
+			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'contact' ) ); ?>" style="border-radius:var(--wp--preset--border-radius--full);padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Get in touch', 'praxis' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

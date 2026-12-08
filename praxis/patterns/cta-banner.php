@@ -25,12 +25,12 @@
 
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--30)">
-			<!-- wp:button {"style":{"border":{"radius":"999px"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
-			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'contact' ) ); ?>" style="border-radius:999px;padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Get in touch', 'praxis' ); ?></a></div>
+			<!-- wp:button {"style":{"border":{"radius":"var:preset|border-radius|full"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
+			<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'contact' ) ); ?>" style="border-radius:var(--wp--preset--border-radius--full);padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Get in touch', 'praxis' ); ?></a></div>
 			<!-- /wp:button -->
 
-			<!-- wp:button {"className":"is-style-outline","style":{"border":{"radius":"999px"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
-			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'about' ) ); ?>" style="border-radius:999px;padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Learn more', 'praxis' ); ?></a></div>
+			<!-- wp:button {"className":"is-style-outline","style":{"border":{"radius":"var:preset|border-radius|full"},"spacing":{"padding":{"top":"0.9em","bottom":"0.9em","left":"1.75em","right":"1.75em"}}}} -->
+			<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( praxis_pattern_link( 'about' ) ); ?>" style="border-radius:var(--wp--preset--border-radius--full);padding-top:0.9em;padding-right:1.75em;padding-bottom:0.9em;padding-left:1.75em"><?php esc_html_e( 'Learn more', 'praxis' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

@@ -27,7 +27,10 @@
 				{ "slug": "muted", "name": "Muted", "color": "#526070" },
 				{ "slug": "contrast", "name": "Contrast", "color": "#0b1220" },
 				{ "slug": "primary", "name": "Primary", "color": "#003d3d" },
-				{ "slug": "accent", "name": "Accent", "color": "#bef264" }
+				{ "slug": "accent", "name": "Accent", "color": "#bef264" },
+				{ "slug": "info", "name": "Info", "color": "#1d4ed8" },
+				{ "slug": "warning", "name": "Warning", "color": "#b45309" },
+				{ "slug": "success", "name": "Success", "color": "#15803d" }
 			],
 			"gradients": [
 				{
@@ -167,9 +170,9 @@
 			},
 			"callout": {
 				"note": "var(--wp--preset--color--primary)",
-				"tip": "#1d4ed8",
-				"warning": "#b45309",
-				"success": "#15803d"
+				"tip": "var(--wp--preset--color--info, #1d4ed8)",
+				"warning": "var(--wp--preset--color--warning, #b45309)",
+				"success": "var(--wp--preset--color--success, #15803d)"
 			}
 		}
 	},

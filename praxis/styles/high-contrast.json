@@ -12,16 +12,14 @@
 				{ "slug": "muted", "name": "Muted", "color": "#2e2e2e" },
 				{ "slug": "contrast", "name": "Contrast", "color": "#000000" },
 				{ "slug": "primary", "name": "Primary", "color": "#002929" },
-				{ "slug": "accent", "name": "Accent", "color": "#d9f99d" }
+				{ "slug": "accent", "name": "Accent", "color": "#d9f99d" },
+				{ "slug": "info", "name": "Info", "color": "#1e3a8a" },
+				{ "slug": "warning", "name": "Warning", "color": "#7c2d12" },
+				{ "slug": "success", "name": "Success", "color": "#14532d" }
 			]
 		},
 		"custom": {
-			"quote": { "rule": "var(--wp--preset--color--contrast)" },
-			"callout": {
-				"tip": "#1e3a8a",
-				"warning": "#7c2d12",
-				"success": "#14532d"
-			}
+			"quote": { "rule": "var(--wp--preset--color--contrast)" }
 		}
 	},
 	"styles": {

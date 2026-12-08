@@ -314,6 +314,29 @@ function praxis_typesense_enter_block( $parsed_block ) {
 add_filter( 'render_block_data', 'praxis_typesense_enter_block' );
 
 /**
+ * Reads the results layout from the Query block that instant search replaces,
+ * so it's set in the Site Editor: results per page from the Query (or
+ * Settings → Reading when it inherits the query) and the number of columns
+ * from its Post Template's grid.
+ *
+ * @param array $block Parsed core/query block.
+ * @return int[] Results per page and columns.
+ */
+function praxis_typesense_query_layout( $block ) {
+	$query    = isset( $block['attrs']['query'] ) ? (array) $block['attrs']['query'] : array();
+	$per_page = ( ! empty( $query['inherit'] ) || empty( $query['perPage'] ) ) ? (int) get_option( 'posts_per_page' ) : (int) $query['perPage'];
+	$columns  = 1;
+
+	foreach ( isset( $block['innerBlocks'] ) ? $block['innerBlocks'] : array() as $inner ) {
+		if ( 'core/post-template' === $inner['blockName'] && isset( $inner['attrs']['layout']['type'] ) && 'grid' === $inner['attrs']['layout']['type'] ) {
+			$columns = isset( $inner['attrs']['layout']['columnCount'] ) ? (int) $inner['attrs']['layout']['columnCount'] : 3;
+		}
+	}
+
+	return array( max( 1, min( 100, $per_page ) ), max( 1, min( 6, $columns ) ) );
+}
+
+/**
  * Turns the search results page into the plugin's instant search, prefilled
  * with the query, while keeping the template's own blocks. Inside the Group
  * with the `praxis-search` class, the first Query block (the results) becomes
@@ -355,9 +378,13 @@ function praxis_typesense_search_page( $block_content, $block ) {
 		}
 		$state['done'] = true;
 
+		list( $per_page, $columns ) = praxis_typesense_query_layout( $block );
+
 		$search = do_shortcode(
 			sprintf(
-				'[cm_typesense_search columns="1" per_page="10" pagination="show" filter="show" sortby="show" placeholder="%s"]',
+				'[cm_typesense_search columns="%1$d" per_page="%2$d" pagination="show" filter="show" sortby="show" placeholder="%3$s"]',
+				$columns,
+				$per_page,
 				esc_attr( __( 'Search…', 'praxis' ) )
 			)
 		);
