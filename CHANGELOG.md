@@ -27,6 +27,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - The Hero template's overlay uses the Contrast color, with Base text, so it follows every style variation.
   - Pill-shaped buttons, badges and avatars in patterns use the Pill radius preset instead of `999px`.
   - With Search with Typesense, the search results page takes its results per page and columns from the template's Query Loop instead of fixed values.
+- Sample content and patterns are ready for client sites:
+  - The footer's copyright line is bound to a new **Site info** block bindings source (`praxis/site-info`, keys `copyright` and `year`), so its year stays current after the footer is saved in the Site Editor. It no longer says "Built with Praxis".
+  - The Pattern demo page is created as a private page and is no longer in the Footer menu.
+  - Sample content no longer sets the site tagline.
+  - Pattern copy that described the theme (heroes, features, stats, FAQ, calls to action) is now neutral placeholder copy for a small studio.
+  - The Block showcase and Style variations showcase patterns move to a new **Praxis: Demo** category and from the Landing page to the Pattern demo page. The Landing page shows the Image and checklist section in their place. The Pattern demo page pattern is no longer offered when creating a new page.
 
 ### Fixed
 

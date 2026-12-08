@@ -9,17 +9,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T00:59:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T17:53:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
 
 #. Theme Name of the theme
 #: style.css:2
-#: inc/blocks.php:155
-#: inc/settings.php:127
-#: inc/settings.php:128
-#: inc/settings.php:143
+#: inc/blocks.php:180
+#: inc/settings.php:139
+#: inc/settings.php:140
+#: inc/settings.php:155
 msgid "Praxis"
 msgstr ""
 
@@ -81,7 +81,11 @@ msgstr ""
 msgid "Checklist"
 msgstr ""
 
-#: inc/blocks.php:173
+#: inc/blocks.php:146
+msgid "Plain list"
+msgstr ""
+
+#: inc/blocks.php:198
 msgid "Praxis: custom blocks have not been built. Run `npm install && npm run build` in the theme directory."
 msgstr ""
 
@@ -169,158 +173,170 @@ msgstr ""
 msgid "Full page layouts to start a new page from."
 msgstr ""
 
-#: inc/patterns.php:140
+#: inc/patterns.php:33
+msgid "Praxis: Demo"
+msgstr ""
+
+#: inc/patterns.php:33
+msgid "Showcases of the theme itself, with placeholder content. Handy for exploring Praxis, not for client pages."
+msgstr ""
+
+#: inc/patterns.php:141
 msgid "Default"
 msgstr ""
 
 #. translators: 1: Current year, 2: Site name.
-#: inc/patterns.php:190
-#, php-format
-msgid "© %1$s %2$s. Built with Praxis."
+#: inc/patterns.php:191
+#: build/js/site-info.js:2
+#, php-format,js-format
+msgid "© %1$s %2$s"
 msgstr ""
 
-#: inc/plugins.php:22
+#: inc/patterns.php:211
+#: build/js/site-info.js:2
+msgid "Site info"
+msgstr ""
+
+#: inc/plugins.php:26
 msgid "Blocks comment spam without CAPTCHAs or an outside account."
 msgstr ""
 
-#: inc/plugins.php:27
+#: inc/plugins.php:31
 msgid "Cookie consent and privacy documents, for sites with analytics or embeds."
 msgstr ""
 
-#: inc/plugins.php:32
+#: inc/plugins.php:36
 msgid "Contact forms."
 msgstr ""
 
-#: inc/plugins.php:37
+#: inc/plugins.php:41
 msgid "Saves Contact Form 7 messages in wp-admin."
 msgstr ""
 
-#: inc/plugins.php:42
+#: inc/plugins.php:46
 msgid "Shows which environment (local, staging or production) you’re working in."
 msgstr ""
 
-#: inc/plugins.php:48
+#: inc/plugins.php:52
 msgid "Manages redirects and logs pages that aren’t found."
 msgstr ""
 
-#: inc/plugins.php:53
+#: inc/plugins.php:57
 msgid "Fast, typo-tolerant search, styled by Praxis. Needs a Typesense server (Typesense Cloud or self-hosted)."
 msgstr ""
 
-#: inc/plugins.php:58
+#: inc/plugins.php:62
 msgid "Compresses images and creates WebP and AVIF versions."
 msgstr ""
 
-#: inc/plugins.php:63
+#: inc/plugins.php:67
 msgid "Logs who changed what in wp-admin."
 msgstr ""
 
-#: inc/plugins.php:68
+#: inc/plugins.php:72
 msgid "A dismissible announcement bar at the top of the site, with scheduling."
 msgstr ""
 
-#: inc/plugins.php:73
+#: inc/plugins.php:77
 msgid "Firewall, malware scanner and login security."
 msgstr ""
 
-#: inc/plugins.php:78
+#: inc/plugins.php:82
 msgid "Sends site email through an SMTP or email service, so it arrives."
 msgstr ""
 
-#: inc/plugins.php:83
+#: inc/plugins.php:87
 msgid "Copies posts and pages, or rewrites and republishes them."
 msgstr ""
 
-#: inc/plugins.php:88
+#: inc/plugins.php:92
 msgid "SEO titles and descriptions, XML sitemaps and structured data."
 msgstr ""
 
-#: inc/settings.php:59
+#: inc/settings.php:61
 msgid "Praxis theme settings."
 msgstr ""
 
 #. translators: %s: Child theme name.
-#: inc/settings.php:212
+#: inc/settings.php:224
 #, php-format
 msgid "%s (child theme)"
 msgstr ""
 
-#: inc/settings.php:218
+#: inc/settings.php:230
 msgid "WordPress"
 msgstr ""
 
-#: inc/settings.php:234
+#: inc/settings.php:246
 msgid "Styles"
 msgstr ""
 
-#: inc/settings.php:238
+#: inc/settings.php:250
 msgid "Templates"
 msgstr ""
 
-#: inc/settings.php:242
+#: inc/settings.php:254
 msgid "Patterns"
 msgstr ""
 
-#: inc/settings.php:246
+#: inc/settings.php:258
 msgid "Navigation"
 msgstr ""
 
-#: inc/settings.php:256
+#: inc/settings.php:268
 msgid "Praxis documentation"
 msgstr ""
 
-#: inc/settings.php:260
+#: inc/settings.php:272
 msgid "Child theme guide"
 msgstr ""
 
-#: inc/starter-content.php:54
-#: inc/starter-content.php:154
+#: inc/starter-content.php:56
+#: inc/starter-content.php:159
 msgid "Home"
 msgstr ""
 
-#: inc/starter-content.php:58
+#: inc/starter-content.php:60
 msgid "About"
 msgstr ""
 
-#: inc/starter-content.php:62
+#: inc/starter-content.php:64
 msgid "Blog"
 msgstr ""
 
-#: inc/starter-content.php:66
+#: inc/starter-content.php:68
 #: patterns/contact.php:32
 msgid "Contact"
 msgstr ""
 
-#: inc/starter-content.php:70
-#: patterns/page-demo.php:26
+#: inc/starter-content.php:72
+#: patterns/page-demo.php:27
 msgid "Pattern demo"
 msgstr ""
 
-#: inc/starter-content.php:141
+#: inc/starter-content.php:146
 msgid "Footer"
 msgstr ""
 
-#: inc/starter-content.php:145
+#: inc/starter-content.php:150
 #: patterns/showcase-bento.php:81
 msgid "Primary"
 msgstr ""
 
-#: inc/starter-content.php:183
-msgid "A site built with the Praxis block theme"
-msgstr ""
-
-#: inc/typesense.php:157
-#: patterns/404.php:26
-#: patterns/sidebar.php:14
+#: inc/typesense.php:192
+#: patterns/404.php:13
+#: patterns/404.php:16
+#: patterns/sidebar.php:13
+#: patterns/sidebar.php:16
 msgid "Search"
 msgstr ""
 
-#: inc/typesense.php:158
+#: inc/typesense.php:193
 msgid "Close search"
 msgstr ""
 
-#: inc/typesense.php:361
-#: patterns/sidebar.php:14
+#: inc/typesense.php:324
+#: patterns/sidebar.php:15
 msgid "Search…"
 msgstr ""
 
@@ -335,22 +351,22 @@ msgid "Content for the 404 template."
 msgstr ""
 
 #: patterns/404.php:15
-msgid "Error 404"
-msgstr ""
-
-#: patterns/404.php:19
-msgid "Page not found"
-msgstr ""
-
-#: patterns/404.php:23
-msgid "The page you were looking for has moved or no longer exists. Try a search, or head back home."
-msgstr ""
-
-#: patterns/404.php:26
 msgid "Search this site…"
 msgstr ""
 
+#: patterns/404.php:23
+msgid "Error 404"
+msgstr ""
+
+#: patterns/404.php:27
+msgid "Page not found"
+msgstr ""
+
 #: patterns/404.php:31
+msgid "The page you were looking for has moved or no longer exists. Try a search, or head back home."
+msgstr ""
+
+#: patterns/404.php:39
 msgid "Back to home"
 msgstr ""
 
@@ -421,7 +437,7 @@ msgid "Talk to a real person"
 msgstr ""
 
 #: patterns/contact.php:40
-msgid "Questions about a project, a plan or the theme itself? We usually reply within one working day."
+msgid "Questions about a project, a quote or how we work? We usually reply within one working day."
 msgstr ""
 
 #: patterns/contact.php:68
@@ -455,7 +471,7 @@ msgid "Ready when you are."
 msgstr ""
 
 #: patterns/cta-banner.php:23
-msgid "Start with a pattern, make it yours, and publish today."
+msgid "Tell us about your project and we’ll get back to you within a working day."
 msgstr ""
 
 #: patterns/cta-banner.php:29
@@ -510,43 +526,43 @@ msgid "A heading and short intro beside a list of questions that open to show th
 msgstr ""
 
 #: patterns/faq.php:14
-msgid "Do I need to know how to code?"
+msgid "How long does a project take?"
 msgstr ""
 
 #: patterns/faq.php:14
-msgid "No. Pages, templates, headers, footers, colors and fonts are all edited visually in the Site Editor. Code is there if you want it, never required."
+msgid "Most projects take six to ten weeks from kickoff to launch. We agree a timeline with you before any work begins."
 msgstr ""
 
 #: patterns/faq.php:15
-msgid "Will it work with my plugins?"
+msgid "How much does it cost?"
 msgstr ""
 
 #: patterns/faq.php:15
-msgid "Praxis uses standard WordPress blocks and templates, so plugins that support block themes work as expected, including forms, SEO and e-commerce."
+msgid "Every project is different, so we quote after a short call. You get a fixed price for the agreed scope, with no surprise extras."
 msgstr ""
 
 #: patterns/faq.php:16
-msgid "Can I change the colors and fonts?"
+msgid "Can we update the site ourselves afterwards?"
 msgstr ""
 
 #: patterns/faq.php:16
-msgid "Yes. Pick one of the style variations or set your own colors and fonts in Appearance → Editor → Styles. Every page updates at once."
+msgid "Yes. You get a short training session and simple guides, so your team can edit pages, posts and images without help."
 msgstr ""
 
 #: patterns/faq.php:17
-msgid "Is it accessible?"
+msgid "Is the work accessible?"
 msgstr ""
 
 #: patterns/faq.php:17
-msgid "The default palette is checked for WCAG AA contrast, focus styles are always visible, and animations switch off for people who prefer reduced motion."
+msgid "We design and build to WCAG AA: readable contrast, visible focus states, clear structure and motion that respects visitor preferences."
 msgstr ""
 
 #: patterns/faq.php:18
-msgid "How do I customise it safely?"
+msgid "What happens after launch?"
 msgstr ""
 
 #: patterns/faq.php:18
-msgid "Use the included Praxis Child theme for code changes, so updates to Praxis never overwrite your work. Changes made in the Site Editor are kept automatically."
+msgid "We stay on hand. Support plans cover updates, backups and small changes, and you can call on us whenever something new comes up."
 msgstr ""
 
 #. translators: %s: Link to the contact page.
@@ -578,52 +594,51 @@ msgid "A centered intro above a responsive grid of six numbered feature cards."
 msgstr ""
 
 #: patterns/features-grid.php:14
-msgid "Full Site Editing"
+msgid "Strategy"
 msgstr ""
 
 #: patterns/features-grid.php:14
-msgid "Templates, headers and footers are blocks too. Change any part of the site visually, without touching code."
+msgid "We work out what matters most to you and your audience, and turn it into a clear plan."
 msgstr ""
 
 #: patterns/features-grid.php:15
-msgid "One design system"
+msgid "Design"
 msgstr ""
 
 #: patterns/features-grid.php:15
-msgid "Colors, fonts, spacing and shadows live in theme.json, so a change in Styles updates every page at once."
+msgid "Interfaces, identities and layouts that are simple to use and easy to love."
 msgstr ""
 
 #: patterns/features-grid.php:16
-msgid "Ready-made patterns"
+msgid "Content"
 msgstr ""
 
 #: patterns/features-grid.php:16
-msgid "Heroes, pricing, testimonials, FAQs and full pages. Insert one, swap the words, and you are done."
+msgid "Words, images and structure that say what you mean, written for the people you serve."
 msgstr ""
 
 #: patterns/features-grid.php:17
-#: patterns/style-variations.php:24
-msgid "Style variations"
+msgid "Development"
 msgstr ""
 
 #: patterns/features-grid.php:17
-msgid "Dark, warm and high-contrast looks, plus color and font presets, one click away in the Site Editor."
+msgid "Fast, accessible sites built on open tools you own, with no lock-in."
 msgstr ""
 
 #: patterns/features-grid.php:18
-msgid "Accessible by default"
+msgid "Accessibility"
 msgstr ""
 
 #: patterns/features-grid.php:18
-msgid "Contrast-checked colors, visible focus styles, semantic markup and respect for reduced motion."
+msgid "Readable colors, clear focus states and layouts that work for everyone who visits."
 msgstr ""
 
 #: patterns/features-grid.php:19
-msgid "Fast and lightweight"
+msgid "Support"
 msgstr ""
 
 #: patterns/features-grid.php:19
-msgid "Self-hosted fonts, per-block CSS and no jQuery. Pages load only what they actually use."
+msgid "Training, updates and a friendly hand whenever something new comes up."
 msgstr ""
 
 #: patterns/features-grid.php:27
@@ -635,7 +650,7 @@ msgid "Everything you need, nothing you don’t"
 msgstr ""
 
 #: patterns/features-grid.php:35
-msgid "A modern block theme that stays out of your way and lets the content lead."
+msgid "Six ways we help teams move from idea to launch."
 msgstr ""
 
 #: patterns/features-media.php:3
@@ -653,27 +668,27 @@ msgid "Four style variation previews in different colors and fonts."
 msgstr ""
 
 #: patterns/features-media.php:29
-msgid "Make it yours"
+msgid "How we work"
 msgstr ""
 
 #: patterns/features-media.php:33
-msgid "Restyle the whole site in minutes"
+msgid "A clear process, start to finish"
 msgstr ""
 
 #: patterns/features-media.php:37
-msgid "Pick a style variation, tweak a color or swap a font in Appearance → Editor → Styles. Every template and pattern follows along."
+msgid "Every project follows the same simple steps, so you always know what happens next and what we need from you."
 msgstr ""
 
 #: patterns/features-media.php:43
-msgid "Eight named colors that every block understands"
+msgid "A kickoff call to agree goals, budget and timeline"
 msgstr ""
 
 #: patterns/features-media.php:47
-msgid "Fluid type that scales smoothly from phone to desktop"
+msgid "Designs you review and shape before anything is built"
 msgstr ""
 
 #: patterns/features-media.php:51
-msgid "Section styles that recolor whole bands of a page"
+msgid "A launch plan, with training and support afterwards"
 msgstr ""
 
 #: patterns/footer-columns.php:3
@@ -692,12 +707,12 @@ msgid "Pages"
 msgstr ""
 
 #: patterns/footer-columns.php:60
-#: patterns/sidebar.php:28
+#: patterns/sidebar.php:38
 msgid "Topics"
 msgstr ""
 
 #: patterns/footer-columns.php:69
-#: patterns/sidebar.php:19
+#: patterns/sidebar.php:29
 msgid "Recent posts"
 msgstr ""
 
@@ -775,19 +790,19 @@ msgid "A dark, full-width hero with slowly drifting color glows, a display headl
 msgstr ""
 
 #: patterns/hero-aurora.php:25
-msgid "✦ Free, open source and built for the Site Editor"
+msgid "✦ Now booking projects for next season"
 msgstr ""
 
 #: patterns/hero-aurora.php:31
-msgid "Build beautiful sites, block by block."
+msgid "Ideas worth building, built well."
 msgstr ""
 
 #: patterns/hero-aurora.php:35
-msgid "Praxis gives you polished templates, dozens of patterns and a design system you control from Styles. No page builder, no lock-in, just WordPress."
+msgid "We turn rough ideas into clear plans, thoughtful design and work that lasts. One small team, start to finish, with no hand-offs along the way."
 msgstr ""
 
 #: patterns/hero-aurora.php:41
-msgid "Explore the theme"
+msgid "See what we do"
 msgstr ""
 
 #: patterns/hero-aurora.php:53
@@ -806,27 +821,27 @@ msgid "A two-column hero with a headline, supporting text, a short checklist and
 msgstr ""
 
 #: patterns/hero-split.php:21
-msgid "Design without the busywork"
+msgid "Strategy, design, delivery"
 msgstr ""
 
 #: patterns/hero-split.php:25
-msgid "Your site, your rules."
+msgid "Clear work, done right."
 msgstr ""
 
 #: patterns/hero-split.php:29
-msgid "Change colors, fonts and layouts from one place and watch every page follow. Patterns get you started; the Site Editor takes it from there."
+msgid "We start by listening, then plan, design and build with you at every step, so the result fits how you actually work."
 msgstr ""
 
 #: patterns/hero-split.php:35
-msgid "Edit everything visually, no code needed"
+msgid "A plan you can see before work begins"
 msgstr ""
 
 #: patterns/hero-split.php:39
-msgid "Switch the whole look with one click"
+msgid "Regular check-ins, never surprises"
 msgstr ""
 
 #: patterns/hero-split.php:43
-msgid "Fast, accessible and translation-ready"
+msgid "Accessible, fast and built to last"
 msgstr ""
 
 #: patterns/hero-split.php:51
@@ -850,7 +865,7 @@ msgid "A full-width hero with an eyebrow, a large centered headline, supporting 
 msgstr ""
 
 #: patterns/hero.php:17
-msgid "A block theme for the Site Editor"
+msgid "Design and strategy studio"
 msgstr ""
 
 #: patterns/hero.php:21
@@ -858,7 +873,7 @@ msgid "Build something worth sharing"
 msgstr ""
 
 #: patterns/hero.php:25
-msgid "Start from a pattern, make it yours in Styles, and publish. Every part of this page is a block you can edit."
+msgid "We help small teams plan, design and launch work they’re proud of, from the first sketch to the finished site."
 msgstr ""
 
 #: patterns/latest-posts.php:3
@@ -942,20 +957,20 @@ msgctxt "Pattern title"
 msgid "Pattern demo page"
 msgstr ""
 
-#: patterns/page-demo.php:10
+#: patterns/page-demo.php:9
 msgctxt "Pattern description"
-msgid "A demo page that previews the Logo wall and Testimonials patterns with placeholder content."
+msgid "A demo page that previews the Logo wall, Testimonials, block showcase and style variations patterns with placeholder content."
 msgstr ""
 
-#: patterns/page-demo.php:22
+#: patterns/page-demo.php:23
 msgid "Demo"
 msgstr ""
 
-#: patterns/page-demo.php:30
+#: patterns/page-demo.php:31
 msgid "A preview of patterns that need your own content before they go on a real page. Insert them from the block inserter under Patterns → Praxis: Social proof."
 msgstr ""
 
-#: patterns/page-demo.php:35
+#: patterns/page-demo.php:36
 msgid "Everything below is placeholder content. The logos, names and quotes are not real."
 msgstr ""
 
@@ -966,7 +981,7 @@ msgstr ""
 
 #: patterns/page-landing.php:10
 msgctxt "Pattern description"
-msgid "A complete landing page: animated hero, features, block showcase, style variations, stats, FAQ and a call to action."
+msgid "A complete landing page: animated hero, features, an image with a checklist, stats, FAQ and a call to action."
 msgstr ""
 
 #: patterns/page-services.php:3
@@ -1278,19 +1293,19 @@ msgid "Four large figures with short labels, separated by thin rules."
 msgstr ""
 
 #: patterns/stats.php:14
-msgid "of the site editable in the Site Editor"
+msgid "projects launched since we started"
 msgstr ""
 
 #: patterns/stats.php:15
-msgid "lines of jQuery on the front end"
+msgid "years helping small teams"
 msgstr ""
 
 #: patterns/stats.php:16
-msgid "contrast-checked default palette"
+msgid "of clients would work with us again"
 msgstr ""
 
 #: patterns/stats.php:17
-msgid "patterns to build pages from"
+msgid "typical time to reply"
 msgstr ""
 
 #: patterns/style-variations.php:3
@@ -1301,6 +1316,10 @@ msgstr ""
 #: patterns/style-variations.php:8
 msgctxt "Pattern description"
 msgid "A preview card for each of the theme's style variations, drawn in that variation's own colors."
+msgstr ""
+
+#: patterns/style-variations.php:24
+msgid "Style variations"
 msgstr ""
 
 #: patterns/style-variations.php:28
@@ -1505,6 +1524,26 @@ msgstr ""
 msgid "Accent color"
 msgstr ""
 
+#: build/js/block-effects.js:1
+msgid "Animate on scroll"
+msgstr ""
+
+#: build/js/block-effects.js:1
+msgid "The blocks inside fade and rise in as they scroll into view, on the published site. Visitors who prefer reduced motion see them straight away."
+msgstr ""
+
+#: build/js/block-effects.js:1
+msgid "Aurora background"
+msgstr ""
+
+#: build/js/block-effects.js:1
+msgid "Slowly drifting color glows and a faint grid behind the content. Made for full-width sections with the Inverse style."
+msgstr ""
+
+#: build/js/block-effects.js:1
+msgid "Effects"
+msgstr ""
+
 #: build/js/overlay-header.js:1
 msgid "The header floats over the opening section, with light text."
 msgstr ""
@@ -1574,6 +1613,30 @@ msgstr ""
 
 #: build/js/settings.js:2
 msgid "When a page opens with a full-width Cover, or a full-width Group with a background color, gradient, image or the Inverse style, the header floats on top of it, with light or dark text to match. Each page and post gets an Overlay header switch in the editor to turn it off. Templates that start with the title, like the default Page and Single templates, keep the normal header."
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Scrim"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "A soft shade behind the header that keeps its text readable over busy images. Its color follows the palette."
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "None"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Light"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Normal"
+msgstr ""
+
+#: build/js/settings.js:2
+msgid "Strong"
 msgstr ""
 
 #. translators: 1: Number of post types using the overlay, 2: Number of post types.
@@ -1784,6 +1847,14 @@ msgstr ""
 msgid "Versions"
 msgstr ""
 
+#: build/js/site-info.js:2
+msgid "Copyright line"
+msgstr ""
+
+#: build/js/site-info.js:2
+msgid "Current year"
+msgstr ""
+
 #: build/blocks/callout/block.json
 msgctxt "block title"
 msgid "Callout"
@@ -1962,6 +2033,36 @@ msgstr ""
 #: styles/warm.json
 msgctxt "Color name"
 msgid "Accent"
+msgstr ""
+
+#: theme.json
+#: styles/colors/indigo.json
+#: styles/colors/terracotta.json
+#: styles/dark.json
+#: styles/high-contrast.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Info"
+msgstr ""
+
+#: theme.json
+#: styles/colors/indigo.json
+#: styles/colors/terracotta.json
+#: styles/dark.json
+#: styles/high-contrast.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr ""
+
+#: theme.json
+#: styles/colors/indigo.json
+#: styles/colors/terracotta.json
+#: styles/dark.json
+#: styles/high-contrast.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Success"
 msgstr ""
 
 #: theme.json

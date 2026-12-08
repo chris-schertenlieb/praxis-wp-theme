@@ -2,7 +2,7 @@
 /**
  * Title: Style variations showcase
  * Slug: praxis/style-variations
- * Categories: praxis-features, featured
+ * Categories: praxis-demo
  * Keywords: styles, variations, colors, palette, themes, dark mode
  * Viewport Width: 1400
  * Description: A preview card for each of the theme's style variations, drawn in that variation's own colors.

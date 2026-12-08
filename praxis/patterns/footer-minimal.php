@@ -28,7 +28,7 @@ $praxis_nav_attrs = praxis_navigation_attrs(
 
 		<!-- wp:navigation <?php echo wp_json_encode( $praxis_nav_attrs ); ?> /-->
 
-		<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+		<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"praxis/site-info","args":{"key":"copyright"}}},"name":"Copyright"},"textColor":"muted","fontSize":"small"} -->
 		<p class="has-muted-color has-text-color has-small-font-size"><?php echo esc_html( praxis_copyright_text() ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>

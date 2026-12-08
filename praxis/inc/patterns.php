@@ -30,6 +30,7 @@ function praxis_register_pattern_categories() {
 		'praxis-cta'          => array( __( 'Praxis: Calls to action', 'praxis' ), __( 'Sections that ask the reader to take the next step.', 'praxis' ) ),
 		'praxis-posts'        => array( __( 'Praxis: Posts', 'praxis' ), __( 'Recent posts from the blog.', 'praxis' ) ),
 		'praxis-pages'        => array( __( 'Praxis: Pages', 'praxis' ), __( 'Full page layouts to start a new page from.', 'praxis' ) ),
+		'praxis-demo'         => array( __( 'Praxis: Demo', 'praxis' ), __( 'Showcases of the theme itself, with placeholder content. Handy for exploring Praxis, not for client pages.', 'praxis' ) ),
 	);
 
 	foreach ( $categories as $slug => $category ) {
@@ -180,15 +181,68 @@ function praxis_navigation_attrs( $location, $attrs ) {
 }
 
 /**
- * Returns the copyright line used by the footer patterns.
+ * Returns the copyright line used by the footer patterns, for this year.
  *
  * @return string
  */
 function praxis_copyright_text() {
 	return sprintf(
 		/* translators: 1: Current year, 2: Site name. */
-		__( '© %1$s %2$s. Built with Praxis.', 'praxis' ),
-		gmdate( 'Y' ),
+		__( '© %1$s %2$s', 'praxis' ),
+		wp_date( 'Y' ),
 		get_bloginfo( 'name' )
 	);
 }
+
+/**
+ * Registers the "Site info" block bindings source.
+ *
+ * The footer patterns bind their copyright Paragraph to it, so the year stays
+ * current after the footer is saved in the Site Editor. A Paragraph or
+ * Heading can be connected to it in the editor too, with the key 'copyright'
+ * (the copyright line) or 'year' (the current year). To write your own line,
+ * replace the bound Paragraph with a plain one. See src/js/site-info.js for
+ * the editor preview.
+ */
+function praxis_register_site_info_binding() {
+	register_block_bindings_source(
+		'praxis/site-info',
+		array(
+			'label'              => __( 'Site info', 'praxis' ),
+			'get_value_callback' => 'praxis_site_info_binding_value',
+		)
+	);
+}
+add_action( 'init', 'praxis_register_site_info_binding' );
+
+/**
+ * Returns a value for the "Site info" bindings source.
+ *
+ * @param array $source_args Binding arguments, with 'key'.
+ * @return string|null
+ */
+function praxis_site_info_binding_value( $source_args ) {
+	$key = isset( $source_args['key'] ) ? $source_args['key'] : 'copyright';
+
+	if ( 'year' === $key ) {
+		return wp_date( 'Y' );
+	}
+
+	return 'copyright' === $key ? esc_html( praxis_copyright_text() ) : null;
+}
+
+/**
+ * Loads the editor side of the "Site info" bindings source.
+ */
+function praxis_enqueue_site_info_binding() {
+	$asset_file = PRAXIS_DIR . '/build/js/site-info.asset.php';
+	if ( ! file_exists( $asset_file ) ) {
+		return;
+	}
+
+	$asset = require $asset_file;
+
+	wp_enqueue_script( 'praxis-site-info', PRAXIS_URI . '/build/js/site-info.js', $asset['dependencies'], $asset['version'], true );
+	wp_set_script_translations( 'praxis-site-info', 'praxis', PRAXIS_DIR . '/languages' );
+}
+add_action( 'enqueue_block_editor_assets', 'praxis_enqueue_site_info_binding' );

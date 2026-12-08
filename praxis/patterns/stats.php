@@ -11,10 +11,10 @@
  */
 
 $praxis_stats = array(
-	array( '100%', __( 'of the site editable in the Site Editor', 'praxis' ) ),
-	array( '0', __( 'lines of jQuery on the front end', 'praxis' ) ),
-	array( 'AA', __( 'contrast-checked default palette', 'praxis' ) ),
-	array( '20+', __( 'patterns to build pages from', 'praxis' ) ),
+	array( '120+', __( 'projects launched since we started', 'praxis' ) ),
+	array( '12', __( 'years helping small teams', 'praxis' ) ),
+	array( '98%', __( 'of clients would work with us again', 'praxis' ) ),
+	array( '1 day', __( 'typical time to reply', 'praxis' ) ),
 );
 ?>
 <!-- wp:group {"metadata":{"name":"Stats"},"align":"full","className":"praxis-reveal","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->

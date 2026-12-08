@@ -11,12 +11,12 @@
  */
 
 $praxis_features = array(
-	array( __( 'Full Site Editing', 'praxis' ), __( 'Templates, headers and footers are blocks too. Change any part of the site visually, without touching code.', 'praxis' ) ),
-	array( __( 'One design system', 'praxis' ), __( 'Colors, fonts, spacing and shadows live in theme.json, so a change in Styles updates every page at once.', 'praxis' ) ),
-	array( __( 'Ready-made patterns', 'praxis' ), __( 'Heroes, pricing, testimonials, FAQs and full pages. Insert one, swap the words, and you are done.', 'praxis' ) ),
-	array( __( 'Style variations', 'praxis' ), __( 'Dark, warm and high-contrast looks, plus color and font presets, one click away in the Site Editor.', 'praxis' ) ),
-	array( __( 'Accessible by default', 'praxis' ), __( 'Contrast-checked colors, visible focus styles, semantic markup and respect for reduced motion.', 'praxis' ) ),
-	array( __( 'Fast and lightweight', 'praxis' ), __( 'Self-hosted fonts, per-block CSS and no jQuery. Pages load only what they actually use.', 'praxis' ) ),
+	array( __( 'Strategy', 'praxis' ), __( 'We work out what matters most to you and your audience, and turn it into a clear plan.', 'praxis' ) ),
+	array( __( 'Design', 'praxis' ), __( 'Interfaces, identities and layouts that are simple to use and easy to love.', 'praxis' ) ),
+	array( __( 'Content', 'praxis' ), __( 'Words, images and structure that say what you mean, written for the people you serve.', 'praxis' ) ),
+	array( __( 'Development', 'praxis' ), __( 'Fast, accessible sites built on open tools you own, with no lock-in.', 'praxis' ) ),
+	array( __( 'Accessibility', 'praxis' ), __( 'Readable colors, clear focus states and layouts that work for everyone who visits.', 'praxis' ) ),
+	array( __( 'Support', 'praxis' ), __( 'Training, updates and a friendly hand whenever something new comes up.', 'praxis' ) ),
 );
 ?>
 <!-- wp:group {"metadata":{"name":"Features"},"align":"full","anchor":"features","className":"praxis-reveal","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|60"}},"layout":{"type":"constrained"}} -->
@@ -32,7 +32,7 @@ $praxis_features = array(
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"align":"center","textColor":"muted","fontSize":"large"} -->
-		<p class="has-text-align-center has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'A modern block theme that stays out of your way and lets the content lead.', 'praxis' ); ?></p>
+		<p class="has-text-align-center has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Six ways we help teams move from idea to launch.', 'praxis' ); ?></p>
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->

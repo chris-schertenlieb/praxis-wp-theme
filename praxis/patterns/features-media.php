@@ -26,29 +26,29 @@
 		<!-- wp:column {"verticalAlignment":"center","style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
 		<div class="wp-block-column is-vertically-aligned-center">
 			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Make it yours', 'praxis' ); ?></p>
+			<p class="is-style-eyebrow"><?php esc_html_e( 'How we work', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"fontSize":"xx-large"} -->
-			<h2 class="wp-block-heading has-xx-large-font-size"><?php esc_html_e( 'Restyle the whole site in minutes', 'praxis' ); ?></h2>
+			<h2 class="wp-block-heading has-xx-large-font-size"><?php esc_html_e( 'A clear process, start to finish', 'praxis' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Pick a style variation, tweak a color or swap a font in Appearance → Editor → Styles. Every template and pattern follows along.', 'praxis' ); ?></p>
+			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Every project follows the same simple steps, so you always know what happens next and what we need from you.', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:list {"className":"is-style-praxis-checklist"} -->
 			<ul class="wp-block-list is-style-praxis-checklist">
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Eight named colors that every block understands', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'A kickoff call to agree goals, budget and timeline', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Fluid type that scales smoothly from phone to desktop', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'Designs you review and shape before anything is built', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Section styles that recolor whole bands of a page', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'A launch plan, with training and support afterwards', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->

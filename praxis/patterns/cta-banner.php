@@ -20,7 +20,7 @@
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"align":"center","style":{"color":{"text":"color-mix(in srgb, currentColor 78%, transparent)"}},"fontSize":"large"} -->
-		<p class="has-text-align-center has-text-color has-large-font-size" style="color:color-mix(in srgb, currentColor 78%, transparent)"><?php esc_html_e( 'Start with a pattern, make it yours, and publish today.', 'praxis' ); ?></p>
+		<p class="has-text-align-center has-text-color has-large-font-size" style="color:color-mix(in srgb, currentColor 78%, transparent)"><?php esc_html_e( 'Tell us about your project and we’ll get back to you within a working day.', 'praxis' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","justifyContent":"center"}} -->

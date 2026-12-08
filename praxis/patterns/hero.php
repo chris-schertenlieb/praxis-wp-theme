@@ -14,7 +14,7 @@
 <!-- wp:group {"metadata":{"name":"Hero"},"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"gradient":"secondary-to-base","layout":{"type":"constrained","contentSize":"820px"}} -->
 <div class="wp-block-group alignfull has-secondary-to-base-gradient-background has-background" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 	<!-- wp:paragraph {"align":"center","className":"is-style-eyebrow"} -->
-	<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'A block theme for the Site Editor', 'praxis' ); ?></p>
+	<p class="has-text-align-center is-style-eyebrow"><?php esc_html_e( 'Design and strategy studio', 'praxis' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"textAlign":"center","level":1,"style":{"typography":{"letterSpacing":"-0.04em","lineHeight":"1"}},"fontSize":"xxx-large"} -->
@@ -22,7 +22,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"align":"center","textColor":"muted","fontSize":"large"} -->
-	<p class="has-text-align-center has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Start from a pattern, make it yours in Styles, and publish. Every part of this page is a block you can edit.', 'praxis' ); ?></p>
+	<p class="has-text-align-center has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'We help small teams plan, design and launch work they’re proud of, from the first sketch to the finished site.', 'praxis' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"flex","justifyContent":"center"}} -->

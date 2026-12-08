@@ -2,15 +2,16 @@
 /**
  * Title: Pattern demo page
  * Slug: praxis/page-demo
- * Categories: praxis-pages
+ * Categories: praxis-demo
  * Keywords: demo, sample, patterns, placeholder, showcase, page
- * Block Types: core/post-content
  * Post Types: page
  * Viewport Width: 1400
- * Description: A demo page that previews the Logo wall and Testimonials patterns with placeholder content.
+ * Description: A demo page that previews the Logo wall, Testimonials, block showcase and style variations patterns with placeholder content.
  *
- * These patterns only make sense with real logos and quotes, so they're
- * kept off the sample Home and About pages and shown here instead.
+ * These patterns only make sense with real logos and quotes, or show off
+ * the theme itself (the block showcase and style variations), so they're
+ * kept off the sample Home and About pages and shown here instead. The
+ * sample content creates this page as private.
  *
  * @package Praxis
  */
@@ -41,3 +42,7 @@
 <!-- wp:pattern {"slug":"praxis/logos"} /-->
 
 <!-- wp:pattern {"slug":"praxis/testimonials"} /-->
+
+<!-- wp:pattern {"slug":"praxis/showcase-bento"} /-->
+
+<!-- wp:pattern {"slug":"praxis/style-variations"} /-->

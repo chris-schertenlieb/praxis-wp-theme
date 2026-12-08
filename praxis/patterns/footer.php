@@ -86,7 +86,7 @@ $praxis_cta_url = praxis_get_sample_page_url( 'contact' );
 
 	<!-- wp:group {"align":"wide","style":{"border":{"top":{"color":"color-mix(in srgb, currentColor 20%, transparent)","style":"solid","width":"1px"}},"spacing":{"padding":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group alignwide" style="border-top-color:color-mix(in srgb, currentColor 20%, transparent);border-top-style:solid;border-top-width:1px;padding-top:var(--wp--preset--spacing--30)">
-		<!-- wp:paragraph {"fontSize":"small"} -->
+		<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"praxis/site-info","args":{"key":"copyright"}}},"name":"Copyright"},"fontSize":"small"} -->
 		<p class="has-small-font-size"><?php echo esc_html( praxis_copyright_text() ); ?></p>
 		<!-- /wp:paragraph -->
 

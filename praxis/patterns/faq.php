@@ -11,11 +11,11 @@
  */
 
 $praxis_questions = array(
-	array( __( 'Do I need to know how to code?', 'praxis' ), __( 'No. Pages, templates, headers, footers, colors and fonts are all edited visually in the Site Editor. Code is there if you want it, never required.', 'praxis' ) ),
-	array( __( 'Will it work with my plugins?', 'praxis' ), __( 'Praxis uses standard WordPress blocks and templates, so plugins that support block themes work as expected, including forms, SEO and e-commerce.', 'praxis' ) ),
-	array( __( 'Can I change the colors and fonts?', 'praxis' ), __( 'Yes. Pick one of the style variations or set your own colors and fonts in Appearance → Editor → Styles. Every page updates at once.', 'praxis' ) ),
-	array( __( 'Is it accessible?', 'praxis' ), __( 'The default palette is checked for WCAG AA contrast, focus styles are always visible, and animations switch off for people who prefer reduced motion.', 'praxis' ) ),
-	array( __( 'How do I customise it safely?', 'praxis' ), __( 'Use the included Praxis Child theme for code changes, so updates to Praxis never overwrite your work. Changes made in the Site Editor are kept automatically.', 'praxis' ) ),
+	array( __( 'How long does a project take?', 'praxis' ), __( 'Most projects take six to ten weeks from kickoff to launch. We agree a timeline with you before any work begins.', 'praxis' ) ),
+	array( __( 'How much does it cost?', 'praxis' ), __( 'Every project is different, so we quote after a short call. You get a fixed price for the agreed scope, with no surprise extras.', 'praxis' ) ),
+	array( __( 'Can we update the site ourselves afterwards?', 'praxis' ), __( 'Yes. You get a short training session and simple guides, so your team can edit pages, posts and images without help.', 'praxis' ) ),
+	array( __( 'Is the work accessible?', 'praxis' ), __( 'We design and build to WCAG AA: readable contrast, visible focus states, clear structure and motion that respects visitor preferences.', 'praxis' ) ),
+	array( __( 'What happens after launch?', 'praxis' ), __( 'We stay on hand. Support plans cover updates, backups and small changes, and you can call on us whenever something new comes up.', 'praxis' ) ),
 );
 
 $praxis_intro = sprintf(

@@ -18,29 +18,29 @@
 		<!-- wp:column {"verticalAlignment":"center","width":"46%","style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%">
 			<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
-			<p class="is-style-eyebrow"><?php esc_html_e( 'Design without the busywork', 'praxis' ); ?></p>
+			<p class="is-style-eyebrow"><?php esc_html_e( 'Strategy, design, delivery', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":1,"style":{"typography":{"letterSpacing":"-0.04em","lineHeight":"1"}},"fontSize":"xxx-large"} -->
-			<h1 class="wp-block-heading has-xxx-large-font-size" style="letter-spacing:-0.04em;line-height:1"><?php esc_html_e( 'Your site, your rules.', 'praxis' ); ?></h1>
+			<h1 class="wp-block-heading has-xxx-large-font-size" style="letter-spacing:-0.04em;line-height:1"><?php esc_html_e( 'Clear work, done right.', 'praxis' ); ?></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Change colors, fonts and layouts from one place and watch every page follow. Patterns get you started; the Site Editor takes it from there.', 'praxis' ); ?></p>
+			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'We start by listening, then plan, design and build with you at every step, so the result fits how you actually work.', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:list {"className":"is-style-praxis-checklist"} -->
 			<ul class="wp-block-list is-style-praxis-checklist">
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Edit everything visually, no code needed', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'A plan you can see before work begins', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Switch the whole look with one click', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'Regular check-ins, never surprises', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 
 				<!-- wp:list-item -->
-				<li><?php esc_html_e( 'Fast, accessible and translation-ready', 'praxis' ); ?></li>
+				<li><?php esc_html_e( 'Accessible, fast and built to last', 'praxis' ); ?></li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->

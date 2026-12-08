@@ -79,9 +79,8 @@ When the theme is activated on an empty site, `praxis/inc/starter-content.php` r
 
 - A **Home** page built from the Landing page pattern, set as the static front page
 - **About** and **Contact** pages built from their page patterns, and an empty **Blog** page set as the posts page
-- A **Pattern demo** page (linked in the footer menu) that previews the Logo wall and Testimonials patterns with placeholder content, so the real-looking pages don't show made-up logos or quotes
+- A private **Pattern demo** page, visible only to logged-in editors, that previews the Logo wall, Testimonials, Block showcase and Style variations patterns with placeholder content, so the real-looking pages don't show made-up logos, quotes or theme showcases
 - **Primary** and **Footer** Navigation menus, used by the header and footer
-- A sample site tagline, if the site still has the WordPress default
 
 It never runs on a site that already has content, menus or a static front page. All sample posts carry the `_praxis_sample_content` meta key so they can be found and removed later. To turn this off:
 
@@ -105,14 +104,15 @@ Praxis ships a pattern library under **Praxis: …** categories in the inserter 
 | Category | Patterns |
 |---|---|
 | Heroes | Centered, Aurora (dark, animated glows), Text and image |
-| Features | Features grid, Image and checklist, Block showcase (bento grid), Style variations showcase |
+| Features | Features grid, Image and checklist |
 | Social proof | Logo wall, Stats, Testimonials |
 | Pricing, FAQ, Team, Contact | Pricing table, FAQ (core Accordion block), Team grid, Contact details |
 | Calls to action | Banner, Split |
 | Posts | Latest posts |
-| Pages | Landing, About, Services and pricing, Contact, Pattern demo |
+| Pages | Landing, About, Services and pricing, Contact |
+| Demo | Block showcase (bento grid), Style variations showcase, Pattern demo page: showcases of the theme itself, for exploring Praxis rather than client pages |
 
-Page patterns appear in the **Choose a pattern** dialog when you add a new page. They're built from the section patterns, so every section can also be inserted on its own. Use them with the **Page (No Title)** template so the page opens with its hero. Images are bundled in `praxis/assets/images/`. The Logo wall and Testimonials patterns ship with obvious placeholders ("LOGO" boxes, "Customer name"); the Team pattern's people are fictional.
+Page patterns appear in the **Choose a pattern** dialog when you add a new page. They're built from the section patterns, so every section can also be inserted on its own. Use them with the **Page (No Title)** template so the page opens with its hero. Images are bundled in `praxis/assets/images/`. The Logo wall and Testimonials patterns ship with obvious placeholders ("LOGO" boxes, "Customer name"); the Team pattern's people are fictional. All copy is neutral placeholder text for a small studio, to be replaced. The footer patterns' copyright line ("© 2026 Site name") is bound to the **Site info** block bindings source, so its year stays current; it can also be connected to any Paragraph or Heading from the editor's Attributes panel. Replace it with a plain Paragraph to write your own line.
 
 ### Styles used by the patterns
 

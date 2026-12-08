@@ -2,7 +2,7 @@
 /**
  * Title: Block showcase (bento grid)
  * Slug: praxis/showcase-bento
- * Categories: praxis-features, featured
+ * Categories: praxis-demo
  * Keywords: bento, grid, showcase, blocks, cards, features
  * Viewport Width: 1400
  * Description: A bento-style grid of cards showing off blocks: a callout, buttons, type, a quote, code and an accordion.

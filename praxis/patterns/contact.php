@@ -37,7 +37,7 @@ $praxis_details = array(
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"textColor":"muted","fontSize":"large"} -->
-			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Questions about a project, a plan or the theme itself? We usually reply within one working day.', 'praxis' ); ?></p>
+			<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'Questions about a project, a quote or how we work? We usually reply within one working day.', 'praxis' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:group {"style":{"spacing":{"blockGap":"0","margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"default"}} -->

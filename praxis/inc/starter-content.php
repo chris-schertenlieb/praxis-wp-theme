@@ -3,7 +3,7 @@
  * Sample content installed on theme activation.
  *
  * When Praxis (or a child theme) is activated on an empty site, this creates
- * Home, About, Blog, Contact and Pattern demo pages, Primary and Footer Navigation menus
+ * Home, About, Blog, Contact and a private Pattern demo page, Primary and Footer Navigation menus
  * (wp_navigation posts) that the header and footer patterns point at, and
  * makes Home, built from the Landing page pattern, the static front page.
  * Everything created is ordinary, Site-Editor-editable content flagged with
@@ -44,9 +44,11 @@ add_action( 'after_switch_theme', 'praxis_maybe_install_sample_content' );
  *
  * Filtered by `praxis_starter_pages`, so a child theme can drop pages, change
  * their titles or build them from its own page patterns. Pages other than
- * home, about, blog, contact and demo are created but not added to the menus.
+ * home, about, blog and contact are created but not added to the menus. The
+ * Pattern demo page is private, so only logged-in editors see it.
  *
- * @return array[] Each with a 'title' and the 'pattern' its content comes from.
+ * @return array[] Each with a 'title', the 'pattern' its content comes from
+ *                 and an optional post 'status' (default 'publish').
  */
 function praxis_starter_pages() {
 	$pages = array(
@@ -69,14 +71,17 @@ function praxis_starter_pages() {
 		'demo'    => array(
 			'title'   => __( 'Pattern demo', 'praxis' ),
 			'pattern' => 'praxis/page-demo',
+			// Private: placeholder logos and quotes, for logged-in previews only.
+			'status'  => 'private',
 		),
 	);
 
 	/**
 	 * Filters the sample pages created by the starter content.
 	 *
-	 * @param array[] $pages Pages keyed by name, each with a 'title' and a
-	 *                       'pattern' slug ('' for an empty page).
+	 * @param array[] $pages Pages keyed by name, each with a 'title', a
+	 *                       'pattern' slug ('' for an empty page) and an
+	 *                       optional 'status' ('publish' or 'private').
 	 */
 	return (array) apply_filters( 'praxis_starter_pages', $pages );
 }
@@ -127,7 +132,7 @@ function praxis_install_starter_content( $reset = false ) {
 		wp_update_post(
 			array(
 				'ID'           => $starter['pages'][ $key ],
-				'post_status'  => 'publish',
+				'post_status'  => isset( $page['status'] ) ? $page['status'] : 'publish',
 				'post_content' => wp_slash( praxis_get_pattern_markup( $page['pattern'] ) ),
 			)
 		);
@@ -139,7 +144,7 @@ function praxis_install_starter_content( $reset = false ) {
 	$menus = array(
 		'footer'  => array(
 			'title' => __( 'Footer', 'praxis' ),
-			'links' => array( 'about', 'blog', 'contact', 'demo' ),
+			'links' => array( 'about', 'blog', 'contact' ),
 		),
 		'primary' => array(
 			'title' => __( 'Primary', 'praxis' ),
@@ -177,10 +182,6 @@ function praxis_install_starter_content( $reset = false ) {
 		update_option( 'show_on_front', 'page' );
 		update_option( 'page_on_front', $starter['pages']['home'] );
 		update_option( 'page_for_posts', isset( $starter['pages']['blog'] ) ? $starter['pages']['blog'] : 0 );
-	}
-
-	if ( '' === get_option( 'blogdescription' ) || 'Just another WordPress site' === get_option( 'blogdescription' ) ) {
-		update_option( 'blogdescription', __( 'A site built with the Praxis block theme', 'praxis' ) );
 	}
 
 	update_option( PRAXIS_STARTER_OPTION, $starter );
