@@ -8,6 +8,14 @@
  * @package Praxis
  */
 
+// Translated attributes are encoded so any translation keeps the block valid.
+$praxis_search_attrs = array(
+	'label'       => __( 'Search', 'praxis' ),
+	'showLabel'   => false,
+	'placeholder' => __( 'Search this site…', 'praxis' ),
+	'buttonText'  => __( 'Search', 'praxis' ),
+);
+
 ?>
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group">
@@ -23,7 +31,7 @@
 	<p class="has-muted-color has-text-color has-large-font-size"><?php esc_html_e( 'The page you were looking for has moved or no longer exists. Try a search, or head back home.', 'praxis' ); ?></p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:search {"label":"<?php echo esc_attr__( 'Search', 'praxis' ); ?>","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search this site…', 'praxis' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'praxis' ); ?>"} /-->
+	<!-- wp:search <?php echo serialize_block_attributes( $praxis_search_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Encoded for a block comment. ?> /-->
 
 	<!-- wp:buttons -->
 	<div class="wp-block-buttons">

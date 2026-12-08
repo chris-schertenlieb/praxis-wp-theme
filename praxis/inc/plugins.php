@@ -8,6 +8,10 @@
  * @package Praxis
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Returns the recommended plugins, sorted by name.
  *

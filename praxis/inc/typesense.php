@@ -23,17 +23,26 @@
  * @package Praxis
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Whether Search with Typesense is active and set up for searching.
+ *
+ * Checks for the plugin's settings methods themselves, not just its class,
+ * so a plugin update that renames them turns the integration off instead of
+ * breaking pages.
  *
  * @return bool
  */
 function praxis_typesense_is_ready() {
-	if ( ! class_exists( '\Codemanas\Typesense\Backend\Admin' ) ) {
+	$admin = 'Codemanas\Typesense\Backend\Admin';
+	if ( ! is_callable( array( $admin, 'get_default_settings' ) ) || ! is_callable( array( $admin, 'get_search_config_settings' ) ) ) {
 		return false;
 	}
-	$settings = \Codemanas\Typesense\Backend\Admin::get_default_settings();
-	$config   = \Codemanas\Typesense\Backend\Admin::get_search_config_settings();
+	$settings = call_user_func( array( $admin, 'get_default_settings' ) );
+	$config   = call_user_func( array( $admin, 'get_search_config_settings' ) );
 
 	return ! empty( $settings['node'] ) && ! empty( $settings['search_api_key'] ) && ! empty( $config['enabled_post_types'] );
 }
@@ -146,10 +155,36 @@ function praxis_typesense_assets() {
 	$path = PRAXIS_DIR . '/assets/css/typesense.css';
 	wp_enqueue_style( 'praxis-typesense', PRAXIS_URI . '/assets/css/typesense.css', array( 'cm-typesense-frontend-style' ), PRAXIS_VERSION );
 	wp_style_add_data( 'praxis-typesense', 'path', $path );
+}
+add_action( 'wp_enqueue_scripts', 'praxis_typesense_assets', 20 );
 
-	if ( wp_script_is( 'cm-typesense-popup', 'registered' ) ) {
+/**
+ * Loads the popup and filter-panel accessibility scripts
+ * (src/js/typesense-popup.js and typesense-facets.js) after the plugin's
+ * own, only on pages where the plugin uses them. Runs in the footer, before
+ * footer scripts print, because the plugin may enqueue its scripts while
+ * the page renders; enqueueing earlier with the plugin's handle as a
+ * dependency would load its scripts everywhere.
+ */
+function praxis_typesense_scripts() {
+	$scripts = array(
+		'typesense-popup'  => 'cm-typesense-popup',
+		'typesense-facets' => 'cm-typesense-instant-search',
+	);
+
+	foreach ( $scripts as $name => $plugin_handle ) {
+		$asset_file = PRAXIS_DIR . '/build/js/' . $name . '.asset.php';
+		if ( ! wp_script_is( $plugin_handle, 'enqueued' ) || ! file_exists( $asset_file ) ) {
+			continue;
+		}
+
+		$asset = require $asset_file;
+		wp_enqueue_script( 'praxis-' . $name, PRAXIS_URI . '/build/js/' . $name . '.js', array_merge( $asset['dependencies'], array( $plugin_handle ) ), $asset['version'], true );
+	}
+
+	if ( wp_script_is( 'praxis-typesense-popup', 'enqueued' ) ) {
 		wp_add_inline_script(
-			'cm-typesense-popup',
+			'praxis-typesense-popup',
 			sprintf(
 				'window.praxisTypesensePopup = %s;',
 				wp_json_encode(
@@ -161,108 +196,9 @@ function praxis_typesense_assets() {
 			),
 			'before'
 		);
-		wp_add_inline_script( 'cm-typesense-popup', praxis_typesense_popup_script() );
-	}
-
-	if ( wp_script_is( 'cm-typesense-instant-search', 'registered' ) ) {
-		wp_add_inline_script( 'cm-typesense-instant-search', praxis_typesense_facets_script() );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'praxis_typesense_assets', 20 );
-
-/**
- * The popup's accessibility script: dialog role and label, a named close
- * button, the page behind made inert while it's open (which also keeps
- * keyboard focus inside), and focus returned to where it was on close.
- *
- * @return string
- */
-function praxis_typesense_popup_script() {
-	return <<<'JS'
-( () => {
-	const popup = document.querySelector( '.cmswt-InstantSearchPopup' );
-	if ( ! popup ) {
-		return;
-	}
-	const text = window.praxisTypesensePopup || {};
-	const panel = popup.querySelector( '.cmswt-InstantSearchPopup--results' ) || popup;
-	panel.setAttribute( 'role', 'dialog' );
-	panel.setAttribute( 'aria-modal', 'true' );
-	panel.setAttribute( 'aria-label', text.label || 'Search' );
-
-	const close = popup.querySelector( '.cmswt-InstantSearchPopup--closeIcon' );
-	if ( close ) {
-		close.setAttribute( 'role', 'button' );
-		close.setAttribute( 'aria-label', text.close || 'Close' );
-		close.removeAttribute( 'title' );
-		const icon = close.querySelector( 'svg' );
-		if ( icon ) {
-			icon.setAttribute( 'aria-hidden', 'true' );
-			icon.setAttribute( 'focusable', 'false' );
-		}
-	}
-
-	const isOpen = () => popup.classList.contains( 'cmswt-InstantSearchPopup--active' );
-	let opener = null;
-	document.addEventListener( 'focusin', ( event ) => {
-		if ( ! isOpen() && ! popup.contains( event.target ) ) {
-			opener = event.target;
-		}
-	} );
-	document.addEventListener( 'pointerdown', ( event ) => {
-		if ( ! isOpen() && ! popup.contains( event.target ) ) {
-			opener = event.target.closest( 'input, button, a' ) || opener;
-		}
-	} );
-
-	// Everything else on the page (site, skip link, admin bar) goes inert.
-	let made = [];
-	let wasOpen = false;
-	new window.MutationObserver( () => {
-		const open = isOpen();
-		if ( open === wasOpen ) {
-			return;
-		}
-		wasOpen = open;
-		if ( open ) {
-			made = [ ...document.body.children ].filter(
-				( el ) => ! el.contains( popup ) && ! el.inert && ! [ 'SCRIPT', 'STYLE', 'TEMPLATE' ].includes( el.tagName )
-			);
-			made.forEach( ( el ) => ( el.inert = true ) );
-			return;
-		}
-		made.forEach( ( el ) => ( el.inert = false ) );
-		made = [];
-		if ( opener && document.contains( opener ) ) {
-			opener.focus();
-		}
-	} ).observe( popup, { attributes: true, attributeFilter: [ 'class' ] } );
-} )();
-JS;
-}
-
-/**
- * Names the filter panels' collapse buttons after their headings (the plugin
- * renders them icon-only). Re-runs as instant search re-renders the panels.
- *
- * @return string
- */
-function praxis_typesense_facets_script() {
-	return <<<'JS'
-( () => {
-	const label = () => {
-		document.querySelectorAll( '.ais-Panel-collapseButton:not([aria-label])' ).forEach( ( button ) => {
-			const heading = button.closest( '.ais-Panel-header' )?.textContent.trim();
-			if ( heading ) {
-				button.setAttribute( 'aria-label', heading );
-			}
-		} );
-	};
-	new window.MutationObserver( label ).observe( document.body, { childList: true, subtree: true } );
-	label();
-} )();
-JS;
-}
+add_action( 'wp_footer', 'praxis_typesense_scripts', 5 );
 
 /*
  * ------------------------------------------------------------------------

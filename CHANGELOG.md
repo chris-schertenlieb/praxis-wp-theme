@@ -31,6 +31,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Per-block accent colors are no longer lost when a post is edited and saved while block accents are turned off. The editor script that registers the `praxisAccent` attribute now always loads, and only shows the Accent color control while accents are on.
+- The Search with Typesense integration checks for the plugin's settings methods, not just its class, so a plugin update that renames them turns the integration off instead of breaking search pages. Its popup and filter-panel scripts are now built and linted files (`src/js/typesense-popup.js`, `typesense-facets.js`) instead of inline PHP strings, and still load only where the plugin uses its own scripts.
+- Translated attributes in the 404, Sidebar and Post navigation patterns are encoded properly, so a translation with quotes or other special characters can't break the block.
+- `inc/plugins.php` and `inc/typesense.php` can no longer be loaded directly.
 
 ## [0.3.0] - 2026-12-05
 

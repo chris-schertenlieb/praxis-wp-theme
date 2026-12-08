@@ -8,10 +8,20 @@
  * @package Praxis
  */
 
+// Translated attributes are encoded so any translation keeps the block valid.
+$praxis_search_attrs = array(
+	'label'          => __( 'Search', 'praxis' ),
+	'showLabel'      => false,
+	'placeholder'    => __( 'Search…', 'praxis' ),
+	'buttonText'     => __( 'Search', 'praxis' ),
+	'buttonPosition' => 'button-inside',
+	'buttonUseIcon'  => true,
+);
+
 ?>
 <!-- wp:group {"tagName":"aside","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <aside class="wp-block-group">
-	<!-- wp:search {"label":"<?php echo esc_attr__( 'Search', 'praxis' ); ?>","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search…', 'praxis' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'praxis' ); ?>","buttonPosition":"button-inside","buttonUseIcon":true} /-->
+	<!-- wp:search <?php echo serialize_block_attributes( $praxis_search_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Encoded for a block comment. ?> /-->
 
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">
