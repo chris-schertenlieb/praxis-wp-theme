@@ -22,6 +22,7 @@ require_once PRAXIS_DIR . '/inc/headings.php';
 require_once PRAXIS_DIR . '/inc/patterns.php';
 require_once PRAXIS_DIR . '/inc/starter-content.php';
 require_once PRAXIS_DIR . '/inc/typesense.php';
+require_once PRAXIS_DIR . '/inc/plugins.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once PRAXIS_DIR . '/inc/cli.php';

@@ -3,9 +3,11 @@
  *
  * Reads and saves the `praxis_settings` option (block accents, the overlay
  * header) through the core /wp/v2/settings endpoint, and installs or resets the sample content
- * through praxis/v1/starter-content. Versions, links and the sample content
- * status come from window.praxisSettingsPage.
+ * through praxis/v1/starter-content. Recommended plugins install and activate
+ * through core's /wp/v2/plugins. Versions, links, the sample content status
+ * and the recommended plugins' status come from window.praxisSettingsPage.
  */
+import { speak } from '@wordpress/a11y';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	BaseControl,
@@ -33,6 +35,7 @@ const {
 	versions = [],
 	links = {},
 	starter = { installed: false, pages: [] },
+	recommended = {},
 } = window.praxisSettingsPage || {};
 
 const inlineList = {
@@ -493,6 +496,334 @@ function SampleContent() {
 	);
 }
 
+const pluginStatusLabels = {
+	'not-installed': __( 'Not installed', 'praxis' ),
+	inactive: __( 'Installed, not active', 'praxis' ),
+	active: __( 'Active', 'praxis' ),
+};
+
+/**
+ * Recommended plugins: tick some, then install and activate them one at a
+ * time through core's /wp/v2/plugins endpoint, which checks capabilities and
+ * DISALLOW_FILE_MODS itself. Statuses come from the server, then from each
+ * response, then from GET /wp/v2/plugins once the run ends.
+ */
+function RecommendedPlugins() {
+	const {
+		plugins: initialPlugins = [],
+		canInstall = false,
+		canActivate = false,
+		fileMods = true,
+	} = recommended;
+	const [ plugins, setPlugins ] = useState( initialPlugins );
+	const [ selected, setSelected ] = useState( [] );
+	const [ progress, setProgress ] = useState( {} );
+	const [ isBusy, setIsBusy ] = useState( false );
+	const [ notice, setNotice ] = useState( null );
+
+	if ( ! plugins.length ) {
+		return null;
+	}
+
+	const canSelect = ( plugin ) =>
+		! plugin.coming_soon &&
+		( ( plugin.status === 'not-installed' && canInstall ) ||
+			( plugin.status === 'inactive' && canActivate ) );
+
+	const updatePlugin = ( slug, changes ) =>
+		setPlugins( ( current ) =>
+			current.map( ( plugin ) =>
+				plugin.slug === slug ? { ...plugin, ...changes } : plugin
+			)
+		);
+
+	const setRow = ( slug, row ) =>
+		setProgress( ( current ) => ( { ...current, [ slug ]: row } ) );
+
+	const toStatus = ( status ) =>
+		status === 'inactive' ? 'inactive' : 'active';
+
+	const refresh = () =>
+		apiFetch( { path: '/wp/v2/plugins?_fields=plugin,status' } )
+			.then( ( installed ) => {
+				const byDir = Object.fromEntries(
+					installed.map( ( item ) => [
+						item.plugin.split( '/' )[ 0 ],
+						item,
+					] )
+				);
+				setPlugins( ( current ) =>
+					current.map( ( plugin ) => {
+						const item = plugin.slug && byDir[ plugin.slug ];
+						return item
+							? {
+									...plugin,
+									plugin: item.plugin,
+									status: toStatus( item.status ),
+							  }
+							: {
+									...plugin,
+									plugin: '',
+									status: 'not-installed',
+							  };
+					} )
+				);
+			} )
+			.catch( () => {} );
+
+	const run = async () => {
+		const queue = plugins.filter( ( plugin ) =>
+			selected.includes( plugin.slug )
+		);
+		let failed = 0;
+
+		setIsBusy( true );
+		setNotice( null );
+		setProgress( {} );
+
+		for ( const [ index, plugin ] of queue.entries() ) {
+			const activateOnly = plugin.status === 'inactive';
+			setRow( plugin.slug, {
+				state: activateOnly ? 'activating' : 'installing',
+			} );
+			speak(
+				activateOnly
+					? sprintf(
+							/* translators: 1: Plugin name, 2: Position in the queue, 3: Number of plugins. */
+							__( 'Activating %1$s (%2$d of %3$d)…', 'praxis' ),
+							plugin.name,
+							index + 1,
+							queue.length
+					  )
+					: sprintf(
+							/* translators: 1: Plugin name, 2: Position in the queue, 3: Number of plugins. */
+							__( 'Installing %1$s (%2$d of %3$d)…', 'praxis' ),
+							plugin.name,
+							index + 1,
+							queue.length
+					  )
+			);
+
+			try {
+				const response = await apiFetch(
+					activateOnly
+						? {
+								path: `/wp/v2/plugins/${ plugin.plugin }`,
+								method: 'POST',
+								data: { status: 'active' },
+						  }
+						: {
+								path: '/wp/v2/plugins',
+								method: 'POST',
+								data: { slug: plugin.slug, status: 'active' },
+						  }
+				);
+				updatePlugin( plugin.slug, {
+					plugin: response.plugin,
+					status: toStatus( response.status ),
+				} );
+				setRow( plugin.slug, { state: 'done' } );
+			} catch ( error ) {
+				failed++;
+				setRow( plugin.slug, {
+					state: 'error',
+					message: error.message,
+				} );
+			}
+		}
+
+		await refresh();
+		setSelected( [] );
+		setIsBusy( false );
+
+		const message = failed
+			? sprintf(
+					/* translators: 1: Number of plugins that failed, 2: Number of plugins. */
+					__(
+						'%1$d of %2$d plugins couldn’t be installed or activated. See the list for details.',
+						'praxis'
+					),
+					failed,
+					queue.length
+			  )
+			: __( 'The selected plugins are installed and active.', 'praxis' );
+		setNotice( { status: failed ? 'error' : 'success', message } );
+		speak( message );
+	};
+
+	const rowText = ( plugin ) => {
+		if ( plugin.coming_soon ) {
+			return __( 'Coming soon', 'praxis' );
+		}
+		const row = progress[ plugin.slug ];
+		if ( row?.state === 'installing' ) {
+			return __( 'Installing…', 'praxis' );
+		}
+		if ( row?.state === 'activating' ) {
+			return __( 'Activating…', 'praxis' );
+		}
+		if ( row?.state === 'error' ) {
+			return sprintf(
+				/* translators: %s: Error message. */
+				__( 'Failed: %s', 'praxis' ),
+				row.message
+			);
+		}
+		return pluginStatusLabels[ plugin.status ];
+	};
+
+	let restriction = null;
+	if ( ! fileMods ) {
+		restriction = __(
+			'File changes are turned off on this site (DISALLOW_FILE_MODS), so plugins can’t be installed from here. Installed plugins can still be activated.',
+			'praxis'
+		);
+	} else if ( ! canInstall ) {
+		restriction = canActivate
+			? __(
+					'Your account can’t install plugins on this site, but it can activate installed ones.',
+					'praxis'
+			  )
+			: __(
+					'Your account can’t install or activate plugins on this site.',
+					'praxis'
+			  );
+	}
+
+	return (
+		<Card>
+			<CardTitle>{ __( 'Recommended plugins', 'praxis' ) }</CardTitle>
+			<CardBody>
+				<p style={ { marginTop: 0 } }>
+					{ __(
+						'Plugins the Praxis author uses on client sites. Praxis isn’t affiliated with any of them, and none is required. Nothing is installed until you choose.',
+						'praxis'
+					) }
+				</p>
+
+				{ restriction && (
+					<div style={ { marginBottom: '1rem' } }>
+						<Notice status="info" isDismissible={ false }>
+							{ restriction }
+						</Notice>
+					</div>
+				) }
+
+				<CardNotice
+					notice={ notice }
+					onRemove={ () => setNotice( null ) }
+				/>
+
+				<ul
+					style={ {
+						display: 'grid',
+						gap: '1rem',
+						margin: 0,
+						padding: 0,
+						listStyle: 'none',
+					} }
+				>
+					{ plugins.map( ( plugin ) => {
+						const key = plugin.slug || plugin.name;
+						const isError =
+							progress[ plugin.slug ]?.state === 'error';
+
+						return (
+							<li key={ key }>
+								<CheckboxControl
+									__nextHasNoMarginBottom
+									label={ plugin.name }
+									checked={
+										plugin.status === 'active' ||
+										selected.includes( plugin.slug )
+									}
+									disabled={ isBusy || ! canSelect( plugin ) }
+									onChange={ ( isOn ) =>
+										setSelected( ( current ) =>
+											isOn
+												? [ ...current, plugin.slug ]
+												: current.filter(
+														( slug ) =>
+															slug !== plugin.slug
+												  )
+										)
+									}
+									help={
+										<>
+											{ plugin.description }
+											<br />
+											<strong
+												style={
+													isError
+														? { color: '#cc1818' }
+														: undefined
+												}
+											>
+												{ rowText( plugin ) }
+											</strong>
+											{ plugin.url && (
+												<>
+													{ ' · ' }
+													<a
+														href={ plugin.url }
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														{ __(
+															'WordPress.org',
+															'praxis'
+														) }
+														<span aria-hidden="true">
+															{ ' ' }
+															↗
+														</span>
+														<VisuallyHidden as="span">
+															{ sprintf(
+																/* translators: %s: Plugin name. */
+																__(
+																	'(%s, opens in a new tab)',
+																	'praxis'
+																),
+																plugin.name
+															) }
+														</VisuallyHidden>
+													</a>
+												</>
+											) }
+										</>
+									}
+								/>
+							</li>
+						);
+					} ) }
+				</ul>
+			</CardBody>
+			{ ( canInstall || canActivate ) && (
+				<CardFooter>
+					<Button
+						variant="primary"
+						onClick={ run }
+						isBusy={ isBusy }
+						disabled={ isBusy || ! selected.length }
+						accessibleWhenDisabled
+					>
+						{ selected.length
+							? sprintf(
+									/* translators: %d: Number of selected plugins. */
+									__(
+										'Install & activate selected (%d)',
+										'praxis'
+									),
+									selected.length
+							  )
+							: __( 'Install & activate selected', 'praxis' ) }
+					</Button>
+				</CardFooter>
+			) }
+		</Card>
+	);
+}
+
 function Links() {
 	const { siteEditor, editor = [], docs = [] } = links;
 
@@ -621,6 +952,7 @@ function SettingsPage() {
 			<BlockAccents { ...cardProps } />
 			<HeaderSettings { ...cardProps } />
 			<SampleContent />
+			<RecommendedPlugins />
 			<Links />
 			<Versions />
 		</div>

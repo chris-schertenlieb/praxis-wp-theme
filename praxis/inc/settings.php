@@ -167,9 +167,9 @@ function praxis_enqueue_settings_page( $hook_suffix ) {
 		'praxis-settings',
 		'window.praxisSettingsPage = ' . wp_json_encode(
 			array(
-				'palette'   => praxis_get_palette(),
-				'defaults'  => praxis_default_settings(),
-				'postTypes' => array_values(
+				'palette'     => praxis_get_palette(),
+				'defaults'    => praxis_default_settings(),
+				'postTypes'   => array_values(
 					array_map(
 						function ( $type ) {
 							return array(
@@ -180,9 +180,10 @@ function praxis_enqueue_settings_page( $hook_suffix ) {
 						praxis_overlay_public_post_types()
 					)
 				),
-				'versions'  => praxis_get_versions(),
-				'links'     => praxis_get_settings_links(),
-				'starter'   => praxis_get_starter_content_status(),
+				'versions'    => praxis_get_versions(),
+				'links'       => praxis_get_settings_links(),
+				'starter'     => praxis_get_starter_content_status(),
+				'recommended' => praxis_get_recommended_plugins_status(),
 			)
 		) . ';',
 		'before'

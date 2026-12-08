@@ -125,11 +125,12 @@ Page patterns appear in the **Choose a pattern** dialog when you add a new page.
 
 ## Theme settings & block accents
 
-**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has five sections:
+**Appearance → Praxis** (administrators only) holds the theme behaviour that has no home in the Site Editor. Design stays in **Styles**. The page has six sections:
 
 - **Block accents:** see below.
 - **Header:** the overlay header, see below.
 - **Sample content:** lists the sample pages that still exist, with view and edit links, and has a button to install or reset them. Resetting does the same as `wp praxis starter-content --force`: the sample pages and menus go back to the theme's current patterns (edits to them are lost), missing ones are recreated and Home becomes the front page. Nothing else on the site changes. It asks for confirmation first.
+- **Recommended plugins:** see below.
 - **Site Editor and docs:** shortcuts to Styles, Templates, Patterns and Navigation, plus links to this README and the [child theme guide](praxis-child/README.md).
 - **Versions:** Praxis, the active child theme (if any) and WordPress.
 
@@ -161,6 +162,16 @@ Turn on **Overlay the header on pages that open with a hero** (off by default) a
 While the setting is off, the editor panel is hidden. Contrast over photos depends on the photo: the scrim helps, but check busy or mid-tone images, or raise the Cover's overlay opacity.
 
 For developers: the body gets `has-overlay-header` plus `has-overlay-header--dark` or `--light` (`praxis/inc/overlay-header.php`, the overlay section at the end of `praxis/assets/css/theme.css`). The per-post switch is the `praxis_header_overlay` post meta (boolean, default `true`, in the REST API). The `praxis_header_overlay` filter has the final say for each page view.
+
+### Recommended plugins
+
+A curated list of plugins to set up a new site with: spam protection, cookie consent, forms, redirects, search, image optimization, an activity log, an announcement bar, security, email delivery, post duplication and SEO. Praxis isn't affiliated with any of them, and none is required. Each row shows a short description, a WordPress.org link and the plugin's status (Not installed, Installed but not active, or Active). Tick the ones you want and click **Install & activate selected**. They're installed from WordPress.org and activated one at a time, with progress and any error shown on each row. Nothing is installed until you click.
+
+It uses core's plugins REST endpoint (`/wp/v2/plugins`), so core's rules apply:
+- Installing needs the `install_plugins` capability. With only `activate_plugins`, installed plugins can still be activated.
+- With `DISALLOW_FILE_MODS`, the section explains why installing is off.
+
+Praxis Environment Indicator shows as "Coming soon" until it's published. Child themes can add, remove or change plugins with the `praxis_recommended_plugins` filter (`praxis/inc/plugins.php`).
 
 ## Custom blocks
 
@@ -215,6 +226,7 @@ Filters:
 | `praxis_block_accents` | `bool` | Force block accents on or off, whatever the settings page says |
 | `praxis_accent_blocks` | `string[]` block names | Choose which blocks get the Accent color setting |
 | `praxis_header_overlay` | `'dark'`, `'light'` or `null`, plus the `WP_Post` (or `null`) | Force the overlay header on (`'dark'`: light text, `'light'`: dark text) or off (`null`) for a page view |
+| `praxis_recommended_plugins` | `array[]` plugins, each with `slug` (WordPress.org), `name`, `description` and optional `coming_soon` | Add, remove or reword the Recommended plugins on Appearance → Praxis (a plugin without a slug shows as "Coming soon") |
 | `praxis_typesense_search_page` | `bool` | Turn off Typesense instant search on the search results page (default: on when Search with Typesense is set up) |
 | `praxis_preload_fonts` | `string[]` font URLs | Change the preloaded fonts (empty array: no preloading) |
 | `praxis_block_metadata` | `array` block.json data, plus the block name | Change a Praxis block's supports or attributes before it's registered |

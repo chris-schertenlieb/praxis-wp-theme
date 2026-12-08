@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T20:56:04+00:00\n"
+"POT-Creation-Date: 2026-12-08T00:59:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
@@ -179,41 +179,97 @@ msgstr ""
 msgid "© %1$s %2$s. Built with Praxis."
 msgstr ""
 
+#: inc/plugins.php:22
+msgid "Blocks comment spam without CAPTCHAs or an outside account."
+msgstr ""
+
+#: inc/plugins.php:27
+msgid "Cookie consent and privacy documents, for sites with analytics or embeds."
+msgstr ""
+
+#: inc/plugins.php:32
+msgid "Contact forms."
+msgstr ""
+
+#: inc/plugins.php:37
+msgid "Saves Contact Form 7 messages in wp-admin."
+msgstr ""
+
+#: inc/plugins.php:42
+msgid "Shows which environment (local, staging or production) you’re working in."
+msgstr ""
+
+#: inc/plugins.php:48
+msgid "Manages redirects and logs pages that aren’t found."
+msgstr ""
+
+#: inc/plugins.php:53
+msgid "Fast, typo-tolerant search, styled by Praxis. Needs a Typesense server (Typesense Cloud or self-hosted)."
+msgstr ""
+
+#: inc/plugins.php:58
+msgid "Compresses images and creates WebP and AVIF versions."
+msgstr ""
+
+#: inc/plugins.php:63
+msgid "Logs who changed what in wp-admin."
+msgstr ""
+
+#: inc/plugins.php:68
+msgid "A dismissible announcement bar at the top of the site, with scheduling."
+msgstr ""
+
+#: inc/plugins.php:73
+msgid "Firewall, malware scanner and login security."
+msgstr ""
+
+#: inc/plugins.php:78
+msgid "Sends site email through an SMTP or email service, so it arrives."
+msgstr ""
+
+#: inc/plugins.php:83
+msgid "Copies posts and pages, or rewrites and republishes them."
+msgstr ""
+
+#: inc/plugins.php:88
+msgid "SEO titles and descriptions, XML sitemaps and structured data."
+msgstr ""
+
 #: inc/settings.php:59
 msgid "Praxis theme settings."
 msgstr ""
 
 #. translators: %s: Child theme name.
-#: inc/settings.php:211
+#: inc/settings.php:212
 #, php-format
 msgid "%s (child theme)"
 msgstr ""
 
-#: inc/settings.php:217
+#: inc/settings.php:218
 msgid "WordPress"
 msgstr ""
 
-#: inc/settings.php:233
+#: inc/settings.php:234
 msgid "Styles"
 msgstr ""
 
-#: inc/settings.php:237
+#: inc/settings.php:238
 msgid "Templates"
 msgstr ""
 
-#: inc/settings.php:241
+#: inc/settings.php:242
 msgid "Patterns"
 msgstr ""
 
-#: inc/settings.php:245
+#: inc/settings.php:246
 msgid "Navigation"
 msgstr ""
 
-#: inc/settings.php:255
+#: inc/settings.php:256
 msgid "Praxis documentation"
 msgstr ""
 
-#: inc/settings.php:259
+#: inc/settings.php:260
 msgid "Child theme guide"
 msgstr ""
 
@@ -1613,26 +1669,118 @@ msgid "Install"
 msgstr ""
 
 #: build/js/settings.js:4
+msgid "Not installed"
+msgstr ""
+
+#: build/js/settings.js:4
+msgid "Installed, not active"
+msgstr ""
+
+#: build/js/settings.js:4
+msgid "Active"
+msgstr ""
+
+#: build/js/settings.js:4
+msgid "Coming soon"
+msgstr ""
+
+#: build/js/settings.js:4
+msgid "Installing…"
+msgstr ""
+
+#: build/js/settings.js:4
+msgid "Activating…"
+msgstr ""
+
+#. translators: %s: Error message.
+#: build/js/settings.js:5
+#, js-format
+msgid "Failed: %s"
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "Your account can’t install plugins on this site, but it can activate installed ones."
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "Your account can’t install or activate plugins on this site."
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "File changes are turned off on this site (DISALLOW_FILE_MODS), so plugins can’t be installed from here. Installed plugins can still be activated."
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "Recommended plugins"
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "Plugins the Praxis author uses on client sites. Praxis isn’t affiliated with any of them, and none is required. Nothing is installed until you choose."
+msgstr ""
+
+#: build/js/settings.js:5
+msgid "WordPress.org"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/js/settings.js:6
+#, js-format
+msgid "(%s, opens in a new tab)"
+msgstr ""
+
+#. translators: 1: Plugin name, 2: Position in the queue, 3: Number of plugins.
+#: build/js/settings.js:7
+#, js-format
+msgid "Activating %1$s (%2$d of %3$d)…"
+msgstr ""
+
+#. translators: 1: Plugin name, 2: Position in the queue, 3: Number of plugins.
+#: build/js/settings.js:8
+#, js-format
+msgid "Installing %1$s (%2$d of %3$d)…"
+msgstr ""
+
+#. translators: 1: Number of plugins that failed, 2: Number of plugins.
+#: build/js/settings.js:9
+#, js-format
+msgid "%1$d of %2$d plugins couldn’t be installed or activated. See the list for details."
+msgstr ""
+
+#: build/js/settings.js:9
+msgid "The selected plugins are installed and active."
+msgstr ""
+
+#. translators: %d: Number of selected plugins.
+#: build/js/settings.js:10
+#, js-format
+msgid "Install & activate selected (%d)"
+msgstr ""
+
+#: build/js/settings.js:10
+msgid "Install & activate selected"
+msgstr ""
+
+#: build/js/settings.js:10
 msgid "Site Editor and docs"
 msgstr ""
 
-#: build/js/settings.js:4
+#: build/js/settings.js:10
 msgid "Colors, fonts, templates, patterns and menus are all edited in the Site Editor."
 msgstr ""
 
-#: build/js/settings.js:4
+#: build/js/settings.js:10
 msgid "Open the Site Editor"
 msgstr ""
 
-#: build/js/settings.js:4
+#: build/js/settings.js:10
 msgid "Documentation"
 msgstr ""
 
-#: build/js/settings.js:4
+#: build/js/settings.js:10
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: build/js/settings.js:4
+#: build/js/settings.js:10
 msgid "Versions"
 msgstr ""
 
