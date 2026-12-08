@@ -25,6 +25,7 @@ npm run lint         # JS + SCSS (wp-scripts)
 composer install
 composer lint        # PHP (WPCS + PHPCompatibilityWP)
 composer format      # auto-fix PHP where possible
+composer test        # PHP unit tests in tests/php (no WordPress install needed)
 ```
 
 No PHP installed? Run the same commands through the official Composer image:
@@ -52,7 +53,7 @@ docker run --rm -v "$PWD":/app -w /app composer:2 lint
 ## Pull requests
 
 1. Branch from `main` (`feature/…`, `fix/…`).
-2. Keep each PR focused, and make sure `npm run build`, `npm run lint` and `composer lint` pass.
+2. Keep each PR focused, and make sure `npm run build`, `npm run lint`, `composer lint` and `composer test` pass. The [CI workflow](.github/workflows/ci.yml) runs them on every push to `main` or a `feature/*` branch, and on pull requests.
 3. Check your change in the Site Editor and on the front end.
 4. Add an entry under **Unreleased** in `CHANGELOG.md`.
 

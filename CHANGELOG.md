@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Recommended plugins** section in Appearance → Praxis: a curated list of plugins for a new site, with each one's status and WordPress.org link. Tick the ones you want, and one click installs and activates them through core's plugins REST endpoint, which respects capabilities and `DISALLOW_FILE_MODS`. Filter: `praxis_recommended_plugins`.
 - **Effects** panel in the Styles tab of Groups and Columns, with **Animate on scroll** and (Groups only) **Aurora background** switches, so these effects no longer need class names typed under Advanced. Blocks that already have the `praxis-reveal` or `praxis-aurora` class show the switch on.
 - **Plain list** block style for Categories and Latest Posts, used by the footer and sidebar patterns. The `praxis-plain-list` class still works.
+- CI workflow (`.github/workflows/ci.yml`) that lints and builds the JS and CSS, lints the PHP and runs the unit tests on every push to `main` or a `feature/*` branch and on pull requests.
+- PHP unit tests (`composer test`, PHPUnit with Brain Monkey, no WordPress install needed) for overlay header hero detection, heading ids and the Table of Contents list, and settings sanitization.
 
 ### Changed
 

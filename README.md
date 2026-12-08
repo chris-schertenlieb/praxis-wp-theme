@@ -24,6 +24,7 @@ npm run start        # watch mode while developing blocks
 npm run start:js --workspace=praxis  # watch the settings page and editor scripts
 npm run lint         # lint block JS + SCSS
 composer lint        # lint PHP (after `composer install`)
+composer test        # PHP unit tests (PHPUnit + Brain Monkey, no WordPress needed)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for coding standards and the PR workflow.
