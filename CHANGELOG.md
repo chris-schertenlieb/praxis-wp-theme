@@ -21,8 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - New patterns: **Related posts** (posts sharing the current post's categories or tags, through a `praxisRelated` flag on the Query block), **Author bio**, **Newsletter** and **Process steps**.
 - Single posts end with the Author bio and Related posts. A new **Author** archive template shows the author's biography under the title.
 - **Create Block Theme** in the Recommended plugins list, for saving Site Editor changes into theme files or exporting a theme with no code.
+- Theme updates from GitHub Releases. The new `Update URI` header in `style.css` and `inc/updates.php` make Dashboard → Updates and Appearance → Themes offer each new release's `praxis-<version>.zip`, with auto-updates, and no plugin. Drafts and pre-releases are skipped. Filter: `praxis_github_updates`.
 - CI workflow (`.github/workflows/ci.yml`) that lints and builds the JS and CSS, lints the PHP and runs the unit tests on every push to `main` or a `feature/*` branch and on pull requests.
-- PHP unit tests (`composer test`, PHPUnit with Brain Monkey, no WordPress install needed) for overlay header hero detection, heading ids and the Table of Contents list, and settings sanitization.
+- PHP unit tests (`composer test`, PHPUnit with Brain Monkey, no WordPress install needed) for overlay header hero detection, heading ids and the Table of Contents list, settings sanitization and the update check.
 
 ### Changed
 

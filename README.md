@@ -239,6 +239,7 @@ Filters:
 | `praxis_preload_fonts` | `string[]` font URLs | Change the preloaded fonts (empty array: no preloading) |
 | `praxis_block_metadata` | `array` block.json data, plus the block name | Change a Praxis block's supports or attributes before it's registered |
 | `praxis_block_render_template` | `string` path (`''` = the block's own), plus the block name | Render a dynamic Praxis block from another `render.php` (a child theme's `blocks/<name>/render.php` is picked up without it) |
+| `praxis_github_updates` | `bool` | Stop the theme checking GitHub Releases for updates (default: on) |
 
 Actions:
 
@@ -269,6 +270,16 @@ npm run bump -- minor   # or major, patch, or an exact version such as 0.3.0
 - **Publishing:** push a tag that matches the version (`git tag v0.3.0`, then `git push origin v0.3.0`). The [Release workflow](.github/workflows/release.yml) checks that the tag matches both `style.css` headers, runs `npm ci`, lint and `npm run release`, and publishes a GitHub Release with both zips and that version's `CHANGELOG.md` section as its notes. Tags with a suffix (`v1.0.0-rc.1`) are published as pre-releases.
 
 To check a zip before you tag, install it on a test site from **Appearance → Themes → Add New → Upload Theme**.
+
+### Updates on client sites
+
+Sites running Praxis get updates from GitHub Releases like any other theme: **Dashboard → Updates** and **Appearance → Themes** show "Update available", and the theme's auto-update switch works. No plugin is needed.
+
+- **How:** the `Update URI` header in `praxis/style.css` tells WordPress the theme isn't from WordPress.org. Core then asks `inc/updates.php`, which reads the repository's latest release from the GitHub API and offers its `praxis-<version>.zip` when the tag is newer than the installed `Version`. Drafts and pre-releases are skipped, so a `-rc` tag never reaches client sites.
+- **Requests:** at most one unauthenticated GitHub API request per site every six hours (one hour after a failure). **Check again** on Dashboard → Updates skips the wait. Only the active theme is checked.
+- **Forks:** point `Update URI` at your own repository (`https://github.com/<owner>/<repo>`) and publish releases with the same workflow. Remove the header, or return `false` from `praxis_github_updates`, to turn updates off.
+- **Praxis Child** has no `Update URI` and is never updated: it's the site's own theme.
+- **WordPress.org:** a build submitted to the theme directory must drop the `Update URI` header and `inc/updates.php`, since WordPress.org delivers its own updates.
 
 ## License
 

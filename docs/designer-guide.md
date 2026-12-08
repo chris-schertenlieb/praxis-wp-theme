@@ -94,4 +94,4 @@ Select a block and open the **Styles** tab in its sidebar:
 
 ## 7. Keeping your work safe
 
-Changes made in the Site Editor (styles, templates, template parts) are stored in the database, so theme updates don't overwrite them. To make them part of a theme, use Create Block Theme, ideally with the included **Praxis Child** theme active.
+New versions of Praxis appear under **Dashboard → Updates** like any other theme, and **Appearance → Themes** has an auto-update switch for it. Changes made in the Site Editor (styles, templates, template parts) are stored in the database, so theme updates don't overwrite them. To make them part of a theme, use Create Block Theme, ideally with the included **Praxis Child** theme active.

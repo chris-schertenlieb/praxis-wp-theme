@@ -87,6 +87,7 @@ abstract class TestCase extends BaseTestCase {
 		require_once PRAXIS_DIR . '/inc/settings.php';
 		require_once PRAXIS_DIR . '/inc/overlay-header.php';
 		require_once PRAXIS_DIR . '/inc/headings.php';
+		require_once PRAXIS_DIR . '/inc/updates.php';
 	}
 
 	/**
