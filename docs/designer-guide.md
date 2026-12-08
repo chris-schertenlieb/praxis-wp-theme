@@ -49,7 +49,8 @@ The footer's copyright line ("© 2026 Site name") updates its year by itself. It
 ## 3. Pages and patterns
 
 - **Page patterns:** when you add a page, the **Choose a pattern** dialog offers complete layouts (Landing, About, Services and pricing, Contact). Use them with the **Page (No Title)** template, so the page opens with its hero.
-- **Section patterns:** in the inserter under **Praxis: …** (Heroes, Features, Social proof, Pricing, FAQ, Team, Contact, Calls to action, Posts). Insert one, then change the words and images.
+- **Section patterns:** in the inserter under **Praxis: …** (Heroes, Features, Social proof, Pricing, FAQ, Team, Contact, Calls to action, Posts). These include Process steps, Newsletter, Related posts and Author bio. Insert one, then change the words and images.
+- **Posts:** single posts end with the author's bio (from their profile, under Users) and three related posts from the same category. Edit the Single template to move or remove them.
 - **Praxis: Demo:** showcases of the theme itself. Use them for exploring, not on client pages.
 - **Sample content:** a fresh site gets Home, About, Blog and Contact pages, menus, and a private Pattern demo page. **Appearance → Praxis → Sample content** can install or reset them. A reset loses any edits made to those pages.
 
@@ -59,7 +60,12 @@ Other page templates, chosen in the editor's **Template** panel: **Wide**, **Wit
 
 Select a block and open the **Styles** tab in its sidebar:
 
-- **Section styles** on Groups, Columns and Covers recolor a whole band of a page in one click. **Inverse** gives the dark look used by the footer and banners. Style variations recolor these too.
+- **Section styles** on Groups, Columns and Covers recolor a whole band of a page in one click:
+  - **Inverse:** the dark look used by the footer and banners.
+  - **Primary:** your brand color.
+  - **Surface** and **Tint:** soft background bands.
+
+  They all follow the palette, so style variations recolor them too.
 - **Block styles:**
   - **Card** (Group, Column)
   - **Eyebrow** (Paragraph)

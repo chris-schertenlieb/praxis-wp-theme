@@ -31,6 +31,6 @@
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 7.2-5.5 6a1 1 0 0 1-1.4.1l-2.5-2.3a1 1 0 1 1 1.4-1.5l1.7 1.6 4.8-5.2a1 1 0 0 1 1.5 1.3z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.is-style-section-inverse .wp-block-list.is-style-praxis-checklist li::before {
+:is(.is-style-section-inverse, .is-style-section-primary) .wp-block-list.is-style-praxis-checklist li::before {
 	background-color: currentcolor;
 }

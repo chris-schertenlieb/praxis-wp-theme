@@ -167,6 +167,46 @@ function praxis_enqueue_block_effects() {
 add_action( 'enqueue_block_editor_assets', 'praxis_enqueue_block_effects' );
 
 /**
+ * Turns a Query block flagged `praxisRelated` (the Related posts pattern)
+ * into related posts on single views: posts of the same type that share the
+ * current post's categories, or its tags when it only has the default
+ * category, leaving out the current post. With nothing in common it shows
+ * the latest posts.
+ *
+ * @param array    $query Query vars built from the Query block.
+ * @param WP_Block $block The Post Template block.
+ * @return array
+ */
+function praxis_related_posts_query( $query, $block ) {
+	if ( empty( $block->context['query']['praxisRelated'] ) || ! is_singular() ) {
+		return $query;
+	}
+
+	$post = get_queried_object();
+	if ( ! $post instanceof WP_Post ) {
+		return $query;
+	}
+
+	$query['post_type']           = $post->post_type;
+	$query['ignore_sticky_posts'] = true;
+	$query['post__not_in']        = array_merge( isset( $query['post__not_in'] ) ? (array) $query['post__not_in'] : array(), array( $post->ID ) );
+
+	$categories = array_values( array_diff( wp_get_post_categories( $post->ID ), array( (int) get_option( 'default_category' ) ) ) );
+	if ( $categories ) {
+		$query['category__in'] = $categories;
+		return $query;
+	}
+
+	$tags = wp_get_post_tags( $post->ID, array( 'fields' => 'ids' ) );
+	if ( $tags && ! is_wp_error( $tags ) ) {
+		$query['tag__in'] = $tags;
+	}
+
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'praxis_related_posts_query', 10, 2 );
+
+/**
  * Adds a "Praxis" category to the block inserter.
  *
  * @param array $categories Existing block categories.

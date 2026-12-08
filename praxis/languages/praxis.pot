@@ -9,17 +9,17 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T17:53:05+00:00\n"
+"POT-Creation-Date: 2026-12-08T18:00:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: praxis\n"
 
 #. Theme Name of the theme
 #: style.css:2
-#: inc/blocks.php:180
+#: inc/blocks.php:220
 #: inc/settings.php:139
 #: inc/settings.php:140
-#: inc/settings.php:155
+#: inc/settings.php:156
 msgid "Praxis"
 msgstr ""
 
@@ -85,7 +85,7 @@ msgstr ""
 msgid "Plain list"
 msgstr ""
 
-#: inc/blocks.php:198
+#: inc/blocks.php:238
 msgid "Praxis: custom blocks have not been built. Run `npm install && npm run build` in the theme directory."
 msgstr ""
 
@@ -130,7 +130,7 @@ msgid "Praxis: FAQ"
 msgstr ""
 
 #: inc/patterns.php:27
-msgid "Frequently asked questions built with the Details block."
+msgid "Frequently asked questions built with the Accordion block."
 msgstr ""
 
 #: inc/patterns.php:28
@@ -210,46 +210,50 @@ msgid "Contact forms."
 msgstr ""
 
 #: inc/plugins.php:41
-msgid "Saves Contact Form 7 messages in wp-admin."
+msgid "Saves Site Editor changes into the theme’s files, or exports the theme as a zip, with no code."
 msgstr ""
 
 #: inc/plugins.php:46
+msgid "Saves Contact Form 7 messages in wp-admin."
+msgstr ""
+
+#: inc/plugins.php:51
 msgid "Shows which environment (local, staging or production) you’re working in."
 msgstr ""
 
-#: inc/plugins.php:52
+#: inc/plugins.php:57
 msgid "Manages redirects and logs pages that aren’t found."
 msgstr ""
 
-#: inc/plugins.php:57
+#: inc/plugins.php:62
 msgid "Fast, typo-tolerant search, styled by Praxis. Needs a Typesense server (Typesense Cloud or self-hosted)."
 msgstr ""
 
-#: inc/plugins.php:62
+#: inc/plugins.php:67
 msgid "Compresses images and creates WebP and AVIF versions."
 msgstr ""
 
-#: inc/plugins.php:67
+#: inc/plugins.php:72
 msgid "Logs who changed what in wp-admin."
 msgstr ""
 
-#: inc/plugins.php:72
+#: inc/plugins.php:77
 msgid "A dismissible announcement bar at the top of the site, with scheduling."
 msgstr ""
 
-#: inc/plugins.php:77
+#: inc/plugins.php:82
 msgid "Firewall, malware scanner and login security."
 msgstr ""
 
-#: inc/plugins.php:82
+#: inc/plugins.php:87
 msgid "Sends site email through an SMTP or email service, so it arrives."
 msgstr ""
 
-#: inc/plugins.php:87
+#: inc/plugins.php:92
 msgid "Copies posts and pages, or rewrites and republishes them."
 msgstr ""
 
-#: inc/plugins.php:92
+#: inc/plugins.php:97
 msgid "SEO titles and descriptions, XML sitemaps and structured data."
 msgstr ""
 
@@ -257,38 +261,110 @@ msgstr ""
 msgid "Praxis theme settings."
 msgstr ""
 
+#: inc/settings.php:157
+msgid "The settings page could not load. If you installed Praxis from its source code, run npm run build in the theme folder, or install it from a release zip instead."
+msgstr ""
+
 #. translators: %s: Child theme name.
-#: inc/settings.php:224
+#: inc/settings.php:226
 #, php-format
 msgid "%s (child theme)"
 msgstr ""
 
-#: inc/settings.php:230
+#: inc/settings.php:232
 msgid "WordPress"
 msgstr ""
 
-#: inc/settings.php:246
+#: inc/settings.php:248
 msgid "Styles"
 msgstr ""
 
-#: inc/settings.php:250
+#: inc/settings.php:252
 msgid "Templates"
 msgstr ""
 
-#: inc/settings.php:254
+#: inc/settings.php:256
 msgid "Patterns"
 msgstr ""
 
-#: inc/settings.php:258
+#: inc/settings.php:260
 msgid "Navigation"
 msgstr ""
 
-#: inc/settings.php:268
-msgid "Praxis documentation"
+#: inc/settings.php:272
+msgid "Designer guide"
 msgstr ""
 
-#: inc/settings.php:272
+#: inc/settings.php:276
+msgid "Developer docs"
+msgstr ""
+
+#: inc/settings.php:280
 msgid "Child theme guide"
+msgstr ""
+
+#: inc/settings.php:302
+msgid "Pick a look"
+msgstr ""
+
+#: inc/settings.php:303
+msgid "Choose a style variation, then adjust the palette and fonts. Every page follows."
+msgstr ""
+
+#: inc/settings.php:305
+msgid "Open Styles"
+msgstr ""
+
+#: inc/settings.php:308
+msgid "Choose a header and footer"
+msgstr ""
+
+#: inc/settings.php:309
+msgid "In a template, select the header or footer and choose Replace in its toolbar to try the other designs."
+msgstr ""
+
+#: inc/settings.php:311
+msgid "Open template parts"
+msgstr ""
+
+#: inc/settings.php:314
+msgid "Make the pages yours"
+msgstr ""
+
+#: inc/settings.php:315
+msgid "The sample pages are built from patterns: change the words and images, or start a new page from a page pattern."
+msgstr ""
+
+#: inc/settings.php:317
+msgid "Open Pages"
+msgstr ""
+
+#: inc/settings.php:320
+msgid "Style sections and blocks"
+msgstr ""
+
+#: inc/settings.php:321
+msgid "Select a block and open the Styles tab: section styles like Inverse recolor whole bands, and Groups have Effects such as Animate on scroll."
+msgstr ""
+
+#: inc/settings.php:324
+msgid "Set up the menus"
+msgstr ""
+
+#: inc/settings.php:325
+msgid "Edit the Primary and Footer menus that the header and footer use."
+msgstr ""
+
+#: inc/settings.php:327
+msgid "Open Navigation"
+msgstr ""
+
+#: inc/settings.php:330
+msgid "Add the plugins you need"
+msgstr ""
+
+#: inc/settings.php:331
+msgid "Install any of the recommended plugins below in one click."
 msgstr ""
 
 #: inc/starter-content.php:56
@@ -368,6 +444,20 @@ msgstr ""
 
 #: patterns/404.php:39
 msgid "Back to home"
+msgstr ""
+
+#: patterns/author-bio.php:3
+msgctxt "Pattern title"
+msgid "Author bio"
+msgstr ""
+
+#: patterns/author-bio.php:8
+msgctxt "Pattern description"
+msgid "The post author's photo, name and biography in a soft card, with a link to their other posts. Used by the single post and author templates."
+msgstr ""
+
+#: patterns/author-bio.php:24
+msgid "Written by"
 msgstr ""
 
 #: patterns/blog-heading.php:3
@@ -920,6 +1010,36 @@ msgstr ""
 msgid "Logo placeholder"
 msgstr ""
 
+#: patterns/newsletter.php:3
+msgctxt "Pattern title"
+msgid "Newsletter"
+msgstr ""
+
+#: patterns/newsletter.php:8
+msgctxt "Pattern description"
+msgid "A tinted band inviting readers to subscribe, with a heading, a short pitch, a button and a privacy note."
+msgstr ""
+
+#: patterns/newsletter.php:20
+msgid "Newsletter"
+msgstr ""
+
+#: patterns/newsletter.php:24
+msgid "Ideas in your inbox, once a month"
+msgstr ""
+
+#: patterns/newsletter.php:28
+msgid "Short notes on what we’re learning, new work and the occasional useful link. No spam, ever."
+msgstr ""
+
+#: patterns/newsletter.php:34
+msgid "Subscribe"
+msgstr ""
+
+#: patterns/newsletter.php:40
+msgid "Unsubscribe any time with one click."
+msgstr ""
+
 #: patterns/page-about.php:3
 msgctxt "Pattern title"
 msgid "About page"
@@ -1150,6 +1270,56 @@ msgstr ""
 msgid "Most popular"
 msgstr ""
 
+#: patterns/process.php:3
+msgctxt "Pattern title"
+msgid "Process steps"
+msgstr ""
+
+#: patterns/process.php:8
+msgctxt "Pattern description"
+msgid "A heading above four numbered steps in columns, each with a short title and description."
+msgstr ""
+
+#: patterns/process.php:14
+msgid "Listen"
+msgstr ""
+
+#: patterns/process.php:14
+msgid "A kickoff call to understand your goals, your audience and what success looks like."
+msgstr ""
+
+#: patterns/process.php:15
+msgid "Plan"
+msgstr ""
+
+#: patterns/process.php:15
+msgid "A clear scope, timeline and budget, agreed before any work begins."
+msgstr ""
+
+#: patterns/process.php:16
+msgid "Design and build"
+msgstr ""
+
+#: patterns/process.php:16
+msgid "Regular check-ins as the work takes shape, so there are no surprises."
+msgstr ""
+
+#: patterns/process.php:17
+msgid "Launch and support"
+msgstr ""
+
+#: patterns/process.php:17
+msgid "A smooth launch, training for your team, and help whenever you need it."
+msgstr ""
+
+#: patterns/process.php:26
+msgid "How it works"
+msgstr ""
+
+#: patterns/process.php:30
+msgid "Four steps from idea to launch"
+msgstr ""
+
 #: patterns/query-loop.php:3
 msgctxt "Pattern title"
 msgid "Query Loop"
@@ -1162,6 +1332,20 @@ msgstr ""
 
 #: patterns/query-loop.php:33
 msgid "There are no posts here yet."
+msgstr ""
+
+#: patterns/related-posts.php:3
+msgctxt "Pattern title"
+msgid "Related posts"
+msgstr ""
+
+#: patterns/related-posts.php:9
+msgctxt "Pattern description"
+msgid "Three more posts from the same category as the one being read, as cards. Made for the single post template."
+msgstr ""
+
+#: patterns/related-posts.php:22
+msgid "Keep reading"
 msgstr ""
 
 #: patterns/search-results.php:3
@@ -1459,6 +1643,7 @@ msgid "Confirm that something worked or is done."
 msgstr ""
 
 #: build/blocks/table-of-contents/index.js:1
+#: build/js/settings.js:10
 msgid "Getting started"
 msgstr ""
 
@@ -1824,6 +2009,14 @@ msgid "Install & activate selected"
 msgstr ""
 
 #: build/js/settings.js:10
+msgid "Read the designer guide"
+msgstr ""
+
+#: build/js/settings.js:10
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: build/js/settings.js:10
 msgid "Site Editor and docs"
 msgstr ""
 
@@ -1837,10 +2030,6 @@ msgstr ""
 
 #: build/js/settings.js:10
 msgid "Documentation"
-msgstr ""
-
-#: build/js/settings.js:10
-msgid "(opens in a new tab)"
 msgstr ""
 
 #: build/js/settings.js:10
@@ -2284,6 +2473,21 @@ msgstr ""
 #: styles/sections/section-inverse.json
 msgctxt "Style variation name"
 msgid "Inverse"
+msgstr ""
+
+#: styles/sections/section-primary.json
+msgctxt "Style variation name"
+msgid "Primary"
+msgstr ""
+
+#: styles/sections/section-surface.json
+msgctxt "Style variation name"
+msgid "Surface"
+msgstr ""
+
+#: styles/sections/section-tint.json
+msgctxt "Style variation name"
+msgid "Tint"
 msgstr ""
 
 #: styles/typography/editorial.json

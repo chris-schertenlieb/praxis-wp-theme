@@ -36,6 +36,11 @@ function praxis_recommended_plugins() {
 			'description' => __( 'Contact forms.', 'praxis' ),
 		),
 		array(
+			'slug'        => 'create-block-theme',
+			'name'        => 'Create Block Theme',
+			'description' => __( 'Saves Site Editor changes into the theme’s files, or exports the theme as a zip, with no code.', 'praxis' ),
+		),
+		array(
 			'slug'        => 'flamingo',
 			'name'        => 'Flamingo',
 			'description' => __( 'Saves Contact Form 7 messages in wp-admin.', 'praxis' ),

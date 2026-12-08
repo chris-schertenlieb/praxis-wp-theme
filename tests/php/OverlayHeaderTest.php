@@ -116,6 +116,36 @@ class OverlayHeaderTest extends TestCase {
 		);
 	}
 
+	public function test_section_styles_count_as_their_background_color() {
+		$this->assertSame(
+			'dark',
+			praxis_overlay_hero_tone(
+				$this->block(
+					'core/group',
+					array(
+						'align'     => 'full',
+						'className' => 'is-style-section-primary',
+					)
+				)
+			)
+		);
+
+		// An explicit background color wins over the section style.
+		$this->assertSame(
+			'light',
+			praxis_overlay_hero_tone(
+				$this->block(
+					'core/group',
+					array(
+						'align'           => 'full',
+						'className'       => 'is-style-section-primary',
+						'backgroundColor' => 'base',
+					)
+				)
+			)
+		);
+	}
+
 	public function test_group_without_a_background_is_not_a_hero() {
 		$this->assertNull( praxis_overlay_hero_tone( $this->block( 'core/group', array( 'align' => 'full' ) ) ) );
 	}

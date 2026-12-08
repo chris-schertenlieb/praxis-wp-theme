@@ -77,7 +77,9 @@ Besides the default templates, pages and posts can pick one of these in the edit
 - **Wide**: the content column widens to the theme's wide size.
 - **With Sidebar**: content beside a sidebar (search, recent posts, topics). The sidebar is its own template part, so it can be edited in the Site Editor.
 
-The dark footer band is the **Inverse** section style (`praxis/styles/sections/section-inverse.json`). Apply it to any Group, Columns or Cover block from the block's Styles panel, and style variations such as Dark recolor it automatically.
+Single posts end with an **Author bio** (photo, name and biography from the author's profile) and **Related posts**: three posts that share the post's categories, or its tags when it only has the default category. Related posts come from a Query block with the `praxisRelated` flag in its query, which `praxis/inc/blocks.php` turns into the related query; insert the Related posts pattern to use it elsewhere. Author archives (`author.html`) show the author's biography under the title.
+
+The dark footer band is the **Inverse** section style (`praxis/styles/sections/section-inverse.json`). Apply it to any Group, Columns or Cover block from the block's Styles panel, and style variations such as Dark recolor it automatically. Three more section styles follow the palette the same way: **Surface** and **Tint** (the Surface and Secondary colors, for soft bands) and **Primary** (the brand color, with Base text, links and buttons).
 
 When the theme is activated on an empty site, `praxis/inc/starter-content.php` runs once and creates:
 
@@ -108,11 +110,11 @@ Praxis ships a pattern library under **Praxis: …** categories in the inserter 
 | Category | Patterns |
 |---|---|
 | Heroes | Centered, Aurora (dark, animated glows), Text and image |
-| Features | Features grid, Image and checklist |
+| Features | Features grid, Image and checklist, Process steps |
 | Social proof | Logo wall, Stats, Testimonials |
 | Pricing, FAQ, Team, Contact | Pricing table, FAQ (core Accordion block), Team grid, Contact details |
-| Calls to action | Banner, Split |
-| Posts | Latest posts |
+| Calls to action | Banner, Split, Newsletter |
+| Posts | Latest posts, Related posts, Author bio |
 | Pages | Landing, About, Services and pricing, Contact |
 | Demo | Block showcase (bento grid), Style variations showcase, Pattern demo page: showcases of the theme itself, for exploring Praxis rather than client pages |
 
@@ -159,7 +161,7 @@ For developers: everything reads the `--praxis-accent` CSS custom property (`pra
 
 Turn on **Overlay the header on pages that open with a hero** (off by default) and the header floats on top of a page's opening section instead of sitting above it. There's nothing else to set up, with any header design: the theme looks at what each page opens with and decides.
 
-- **What counts as a hero:** a full-width Cover, or a full-width Group with a background color, gradient or image, or the Inverse style. The template's opening block is checked first; the Hero template, for example, opens with its Cover. When the template starts with the post content, as Page (No Title) does, the post's first block decides. Empty paragraphs are skipped, and plain wrapper Groups and patterns are looked inside. Templates that open with the title, like the default Page and Single templates, keep the normal header.
+- **What counts as a hero:** a full-width Cover, or a full-width Group with a background color, gradient or image, or a section style (Inverse, Primary, Surface, Tint). The template's opening block is checked first; the Hero template, for example, opens with its Cover. When the template starts with the post content, as Page (No Title) does, the post's first block decides. Empty paragraphs are skipped, and plain wrapper Groups and patterns are looked inside. Templates that open with the title, like the default Page and Single templates, keep the normal header.
 - **Light or dark text:** the header's text and button follow the hero. A dark Cover, a dark background or the Inverse style gives light text; a light Cover or background gives dark text. Header colors come from the palette's Base and Contrast, whichever reads on the hero. A soft scrim behind the header keeps it readable over busy images; set its strength (None, Light, Normal, Strong) under Appearance → Praxis → Header.
 - **Sticky header style:** the header starts transparent over the hero and fades into its normal frosted bar over the first 40% of the screen. Browsers without scroll-driven animations get a header that scrolls away instead, never a transparent one over the page content.
 - **Per page:** every page and post gets a **Header** panel in the editor's sidebar with an **Overlay header** switch (on by default) and a note saying what will happen and why, for example "make the first block a full-width Cover…". If the overlay doesn't suit a page, turn the switch off or change the first block.

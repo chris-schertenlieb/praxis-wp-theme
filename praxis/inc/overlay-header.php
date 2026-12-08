@@ -141,6 +141,20 @@ function praxis_overlay_is_dark( $hex ) {
 }
 
 /**
+ * Returns the section styles (besides Inverse) and the palette color each
+ * uses as its background. Kept in step with src/js/overlay-header.js.
+ *
+ * @return array<string, string> Section style slug => palette slug.
+ */
+function praxis_overlay_section_backgrounds() {
+	return array(
+		'section-primary' => 'primary',
+		'section-surface' => 'surface',
+		'section-tint'    => 'secondary',
+	);
+}
+
+/**
  * Checks whether a block is a hero the header can overlay, and which text
  * color the header needs on it.
  *
@@ -174,6 +188,14 @@ function praxis_overlay_hero_tone( $block ) {
 		$background = $attrs['backgroundColor'];
 	} elseif ( ! empty( $style['color']['background'] ) ) {
 		$background = $style['color']['background'];
+	} else {
+		// The other section styles, by the palette color they use as background.
+		foreach ( praxis_overlay_section_backgrounds() as $section => $color ) {
+			if ( false !== strpos( $classes, ' is-style-' . $section . ' ' ) ) {
+				$background = $color;
+				break;
+			}
+		}
 	}
 
 	$has_image_or_gradient = ! empty( $style['background']['backgroundImage'] ) || ! empty( $attrs['gradient'] ) || ! empty( $style['color']['gradient'] );

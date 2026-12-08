@@ -15,10 +15,10 @@
  * which use zero-specificity :where().
  */
 
-/* On dark Inverse sections, blend the palette's Accent with the band's
+/* On Inverse and Primary sections, blend the palette's Accent with the band's
  * text color so marks stay visible whatever the variation. A block inside
  * that picks its own accent still wins. */
-.is-style-section-inverse {
+:is(.is-style-section-inverse, .is-style-section-primary) {
 	--praxis-accent: color-mix(in srgb, var(--wp--preset--color--accent) 70%, currentcolor);
 }
 

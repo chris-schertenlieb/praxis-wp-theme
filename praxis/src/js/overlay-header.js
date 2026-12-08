@@ -68,6 +68,12 @@ function isDark( hex ) {
 	return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.179;
 }
 
+const SECTION_BACKGROUNDS = {
+	'section-primary': 'primary',
+	'section-surface': 'surface',
+	'section-tint': 'secondary',
+};
+
 /**
  * @param {Object}   block            Block from the editor.
  * @param {string}   block.name       Block name.
@@ -91,8 +97,16 @@ function heroTone( { name, attributes: attrs = {} }, palette ) {
 		return 'dark';
 	}
 
+	// The other section styles, by the palette color they use as background
+	// (kept in step with praxis_overlay_section_backgrounds() in PHP).
+	const sectionBackground = Object.entries( SECTION_BACKGROUNDS ).find(
+		( [ section ] ) =>
+			` ${ attrs.className || '' } `.includes( ` is-style-${ section } ` )
+	)?.[ 1 ];
+
 	const style = attrs.style || {};
-	const background = attrs.backgroundColor || style.color?.background;
+	const background =
+		attrs.backgroundColor || style.color?.background || sectionBackground;
 	const imageOrGradient =
 		style.background?.backgroundImage ||
 		attrs.gradient ||

@@ -17,6 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Plain list** block style for Categories and Latest Posts, used by the footer and sidebar patterns. The `praxis-plain-list` class still works.
 - **Designer guide** (`docs/designer-guide.md`) covering everything that can be changed in wp-admin, with no code: style variations and the palette, header and footer designs, the overlay header, pages and patterns, section and block styles, effects, accents, the Praxis blocks and plugins.
 - **Getting started** section at the top of Appearance → Praxis: six short steps for a new site, with links to Styles, template parts, Pages and Navigation, and to the designer guide.
+- **Primary**, **Surface** and **Tint** section styles for Groups, Columns, Column and Cover, alongside Inverse. They follow the palette in every style variation; Primary also recolors links, buttons, eyebrows, checklist marks and accents so they stay visible. The overlay header treats full-width Groups with them as heroes.
+- New patterns: **Related posts** (posts sharing the current post's categories or tags, through a `praxisRelated` flag on the Query block), **Author bio**, **Newsletter** and **Process steps**.
+- Single posts end with the Author bio and Related posts. A new **Author** archive template shows the author's biography under the title.
+- **Create Block Theme** in the Recommended plugins list, for saving Site Editor changes into theme files or exporting a theme with no code.
 - CI workflow (`.github/workflows/ci.yml`) that lints and builds the JS and CSS, lints the PHP and runs the unit tests on every push to `main` or a `feature/*` branch and on pull requests.
 - PHP unit tests (`composer test`, PHPUnit with Brain Monkey, no WordPress install needed) for overlay header hero detection, heading ids and the Table of Contents list, and settings sanitization.
 

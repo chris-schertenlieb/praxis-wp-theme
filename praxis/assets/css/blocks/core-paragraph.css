@@ -3,6 +3,6 @@
  * On Inverse sections, follow the band's text color instead so they stay
  * readable whatever color the section is.
  */
-.is-style-section-inverse .is-style-eyebrow {
+:is(.is-style-section-inverse, .is-style-section-primary) .is-style-eyebrow {
 	color: color-mix(in srgb, currentcolor 72%, transparent);
 }
