@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
 ### Added
 
 - Overlay header. A new **Header** section in Appearance → Praxis turns it on (off by default). On pages that open with a full-width Cover, or a full-width Group with a background color, gradient, image or the Inverse style, the header floats over that section, with light or dark text to match. The Sticky header fades into its solid bar as you scroll. Each page and post gets an **Overlay header** switch in a new Header panel in the editor, which also says why the header will or won't overlay. A Post types accordion on the settings page turns it off for whole post types. Filter: `praxis_header_overlay`.
@@ -158,6 +160,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Praxis Child starter theme.
 - npm workspace with `@wordpress/scripts` build and `@wordpress/env` local environment.
 
-[Unreleased]: https://github.com/chris-schertenlieb/praxis-wp-theme/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/chris-schertenlieb/praxis-wp-theme/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/chris-schertenlieb/praxis-wp-theme/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/chris-schertenlieb/praxis-wp-theme/releases/tag/v0.3.0
 [0.1.0]: https://github.com/chris-schertenlieb/praxis-wp-theme/releases/tag/v0.1.0
